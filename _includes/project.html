@@ -1,0 +1,98 @@
+{%- comment -%}
+  Affiche un projet financé ou une collaboration.
+  Paramètres : item (entrée de _data/projects.yml ou _data/collaborations.yml)
+               kind = "project" | "collaboration"
+               mode = "summary" (accueil) | "full" (future page Projets)
+  Règle : tout champ absent ou vide est omis, y compris son intitulé.
+{%- endcomment -%}
+{%- assign it = include.item -%}
+{%- assign L = page.lang -%}
+{%- assign t = site.data.i18n[L] -%}
+{%- assign full = false -%}{%- if include.mode == "full" -%}{%- assign full = true -%}{%- endif -%}
+{%- if include.kind == "collaboration" -%}
+  {%- assign label = it.type[L] -%}{%- assign heading = it.name -%}
+{%- else -%}
+  {%- assign label = it.funding[L] -%}{%- assign heading = it.acronym -%}
+{%- endif -%}
+{%- assign full_title = it.title[L] -%}
+{%- assign description = it.description[L] -%}
+{%- assign role = it.role[L] -%}
+{%- capture period -%}{%- if it.period.start and it.period.start != "" -%}{%- if it.period.end and it.period.end != "" -%}{{ it.period.start }}–{{ it.period.end }}{%- else -%}{{ it.period.start }}{%- endif -%}{%- endif -%}{%- endcapture -%}
+{%- assign period = period | strip -%}
+{%- capture status -%}{%- if it.status and it.status != "" -%}{{ t.status_labels[it.status] | default: it.status }}{%- assign note = it.status_note[L] -%}{%- if note and note != "" %}, {{ note }}{%- endif -%}{%- endif -%}{%- endcapture -%}
+{%- assign consortium = it.consortium[L] -%}
+{%- assign status = status | strip -%}
+<article class="project{% if full %} project--full{% endif %}"{% if it.id %} id="{{ include.kind }}-{{ it.id }}"{% endif %}>
+  {%- if full and it.logo and it.logo != "" %}
+  <img class="project-logo" src="{{ it.logo | relative_url }}" alt="{{ heading }}" loading="lazy">
+  {%- endif %}
+  {%- if label and label != "" %}
+  <p class="project-kind">{{ label }}</p>
+  {%- endif %}
+  <h3>{{ heading }}</h3>
+  {%- if full_title and full_title != "" %}
+  <p class="project-title">{{ full_title }}</p>
+  {%- endif %}
+  {%- if period != "" or status != "" %}
+  <p class="project-meta">{% if period != "" %}<span>{{ period }}</span>{% endif %}{% if period != "" and status != "" %}<span aria-hidden="true"> · </span>{% endif %}{% if status != "" %}<span>{{ status }}</span>{% endif %}</p>
+  {%- endif %}
+  {%- if description and description != "" %}
+  <p class="project-desc">{{ description }}</p>
+  {%- endif %}
+
+  {%- if full %}
+  {%- capture facts -%}
+    {%- if role and role != "" -%}<div><dt>{{ t.fields.role }}</dt><dd>{{ role }}</dd></div>{%- endif -%}
+    {%- if it.coordinator and it.coordinator != "" -%}<div><dt>{{ t.fields.coordinator }}</dt><dd>{{ it.coordinator }}</dd></div>{%- endif -%}
+    {%- if consortium and consortium != "" -%}<div><dt>{{ t.fields.consortium }}</dt><dd>{{ consortium }}</dd></div>{%- endif -%}
+    {%- if it.partners.size > 0 -%}<div><dt>{{ t.fields.partners }}</dt><dd>{{ it.partners | join: " · " }}</dd></div>{%- endif -%}
+    {%- if it.contacts.size > 0 -%}<div><dt>{{ t.fields.contacts }}</dt><dd>{{ it.contacts | join: " · " }}</dd></div>{%- endif -%}
+    {%- if it.budget_total and it.budget_total != "" -%}<div><dt>{{ t.fields.budget_total }}</dt><dd>{{ it.budget_total }}</dd></div>{%- endif -%}
+    {%- if it.budget_partner and it.budget_partner != "" -%}<div><dt>{{ t.fields.budget_partner }}</dt><dd>{{ it.budget_partner }}</dd></div>{%- endif -%}
+  {%- endcapture -%}
+  {%- assign facts = facts | strip -%}
+  {%- if facts != "" %}
+  <dl class="project-facts">{{ facts }}</dl>
+  {%- endif %}
+  {%- if it.publications.size > 0 %}
+  {%- capture pubs -%}
+    {%- for pid in it.publications -%}{%- for pub in site.data.publications -%}{%- if pub.id == pid -%}
+    <li><span class="project-pub-title">{{ pub.title | xml_escape }}</span> — <span class="project-pub-venue">{{ pub.venue | xml_escape }}, {{ pub.year }}</span></li>
+    {%- endif -%}{%- endfor -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign pubs = pubs | strip -%}
+  {%- if pubs != "" %}
+  <div class="project-pubs">
+    <p class="project-subhead">{{ t.fields.publications }}</p>
+    <ul>{{ pubs }}</ul>
+  </div>
+  {%- endif %}
+  {%- endif %}
+  {%- capture rel -%}
+    {%- for ax in it.axes -%}{%- for a in site.data.research_axes -%}{%- if a.id == ax -%}<a class="rel-tag" href="{{ site.data.navigation[1][L].url | append: '#' | append: a.id | relative_url }}" title="{{ a[L].title }}">{{ t.axis_label }} {{ a.number }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- for sid in it.students -%}{%- for s in site.data.supervision.phd -%}{%- if s.id == sid and s.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[4][L].url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- for pid in it.platforms -%}{%- for pf in site.data.platforms -%}{%- if pf.id == pid -%}<a class="rel-tag" href="{{ site.data.navigation[7][L].url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[L] }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+  {%- endcapture -%}
+  {%- assign rel = rel | strip -%}
+  {%- if rel != "" %}
+  <p class="project-rel">{{ rel }}</p>
+  {%- endif %}
+  {%- else %}
+  {%- if role and role != "" %}
+  <p class="project-fact"><span class="project-fact-label">{{ t.fields.role }}{{ t.colon }}</span> {{ role }}</p>
+  {%- endif %}
+  {%- if consortium and consortium != "" %}
+  <p class="project-fact"><span class="project-fact-label">{{ t.fields.consortium }}{{ t.colon }}</span> {{ consortium }}</p>
+  {%- endif %}
+  {%- endif %}
+
+  {%- assign rel = it.related[L] -%}
+  {%- capture links -%}
+    {%- if rel.url and rel.url != "" -%}<a href="{{ rel.url | relative_url }}">{{ rel.label }}<span aria-hidden="true"> →</span></a>{%- endif -%}
+    {%- if it.website and it.website != "" -%}<a href="{{ it.website }}" rel="noopener">{{ t.fields.website }}<span aria-hidden="true"> ↗</span></a>{%- endif -%}
+  {%- endcapture -%}
+  {%- assign links = links | strip -%}
+  {%- if links != "" %}
+  <p class="project-links">{{ links }}</p>
+  {%- endif %}
+</article>

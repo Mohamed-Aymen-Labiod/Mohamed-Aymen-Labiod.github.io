@@ -1,0 +1,69 @@
+# Compilation de contrôle du site — AUCUN déploiement.
+# Compile le site avec l'action officielle de GitHub Pages (même gem « github-pages »
+# que la production), vérifie les liens internes, puis publie le site compilé
+# comme artefact téléchargeable depuis l'onglet « Actions ».
+name: Compilation du site (contrôle, sans déploiement)
+
+on:
+  push:
+    branches: [redesign-v2]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compiler et vérifier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Compiler avec Jekyll (environnement GitHub Pages)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+          verbose: true
+
+      - name: Vérifier qu'aucune balise Liquid n'est restée non interprétée
+        run: |
+          if grep -RIl --include='*.html' --include='*.xml' --include='*.txt' -e '{{' -e '{%' _site; then
+            echo "::error::Balises Liquid non interprétées dans les fichiers ci-dessus."
+            exit 1
+          fi
+
+      - name: Vérifier les fichiers indispensables et la validité du plan du site
+        run: |
+          for f in index.html index-en.html 404.html sitemap.xml robots.txt assets/css/main.css assets/js/site.js; do
+            test -s "_site/$f" || { echo "::error::Fichier manquant ou vide : $f"; exit 1; }
+          done
+          python3 -c "import xml.etree.ElementTree as E; E.parse('_site/sitemap.xml'); print('sitemap.xml : XML valide')"
+
+      - name: Installer Ruby pour le contrôle des liens
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Contrôler les liens internes, images et scripts
+        run: |
+          gem install html-proofer -v '~> 5.0' --no-document
+          htmlproofer ./_site \
+            --disable-external \
+            --checks 'Links,Images,Scripts'
+
+      - name: Publier le site compilé comme artefact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-compile-${{ github.run_number }}
+          path: _site
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,9 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign n = include.item -%}
+<li class="timeline-item">
+  <time class="timeline-date" datetime="{{ n.year }}{% if n.month %}-{% if n.month < 10 %}0{% endif %}{{ n.month }}{% endif %}">{% if n.month %}{% assign mi = n.month | minus: 1 %}{{ t.months[mi] }} {% endif %}{{ n.year }}</time>
+  <div class="timeline-body">
+    <span class="timeline-type">{{ t.news_types[n.type] }}</span>
+    <p>{{ n[page.lang] }}{% assign nl = n.link[page.lang] %}{% if nl %} <a class="timeline-link" href="{{ nl | relative_url }}"><span aria-hidden="true">→</span><span class="visually-hidden">{{ site.data.i18n[page.lang].read_more }}</span></a>{% endif %}</p>
+  </div>
+</li>

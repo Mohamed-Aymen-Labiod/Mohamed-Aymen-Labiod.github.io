@@ -1,0 +1,156 @@
+# PROJETS FINANCÉS
+# Tout champ vide ("" ou []) ou absent n'est PAS affiché.
+# Sources : informations confirmées le 18/12/2026 (MED-EDGE-AI), manuscrit HDR (EDUCOVID, EDUCOVID 2,
+# EMO5G, SERENITY), ancien site (FORBATH). Les propositions non retenues ne sont pas publiées.
+# Accueil : les 3 premiers projets « featured » du fichier (ici un par axe).
+#
+# Schéma d'une entrée (tous les champs sauf acronym sont facultatifs) :
+#   - id: acronyme-en-minuscules       # référence interne
+#     acronym: "ACRONYME"
+#     title:          { fr: "Titre complet", en: "Full title" }
+#     funding:        { fr: "Programme de financement", en: "Funding programme" }
+#     period:         { start: "2025", end: "2028" }     # années ou AAAA-MM ; end vide = « depuis »
+#     status: ""                                          # submitted | selected | accepted | ongoing | completed
+#     status_note:    { fr: "décembre 2026", en: "December 2026" }   # précision affichée après le statut
+#     role:           { fr: "Coordinateur scientifique", en: "Scientific coordinator" }
+#     coordinator: ""                                     # personne ou établissement coordinateur
+#     consortium:     { fr: "France, Tunisie", en: "France, Tunisia" }  # résumé du consortium
+#     partners: []                                        # liste de partenaires (texte)
+#     budget_total: ""                                    # texte libre, ex. "1,2 M€"
+#     budget_partner: ""                                  # part de l'UPEC / du LISSI, texte libre
+#     description:    { fr: "...", en: "..." }
+#     logo: ""                                            # chemin, ex. /assets/img/projets/serenity.svg
+#     website: ""                                         # site officiel (URL complète)
+#     publications: []                                    # id de _data/selected_publications.yml
+#     related:                                            # lien interne facultatif
+#       fr: { label: "...", url: "/software.html" }
+#       en: { label: "...", url: "/software-en.html" }
+#     category: funded                                    # funded | submitted
+#     axes: [axe-01]                                      # axes de recherche
+#     domains: []                                         # domaines d'application
+#     platforms: []                                       # id de _data/platforms.yml
+#     students: []                                        # id de _data/supervision.yml
+#     draft: false                                        # true = non publié (à valider)
+#     featured: true                                      # mis en avant sur l'accueil
+#                                                         # (3 emplacements : les 3 premiers « featured » du fichier)
+- id: med-edge-ai
+  acronym: "MED-EDGE-AI"
+  title: { fr: "", en: "" }
+  funding: { fr: "PRIMA 2026 — Section 2", en: "PRIMA 2026 — Section 2" }
+  period: { start: "", end: "" }
+  status: selected
+  status_note: { fr: "décembre 2026", en: "December 2026" }
+  role: { fr: "Initiateur et coordinateur international", en: "Initiator and international coordinator" }
+  coordinator: "Université Paris-Est Créteil (UPEC)"
+  consortium: { fr: "France, Tunisie, Algérie", en: "France, Tunisia, Algeria" }
+  partners: []
+  budget_total: ""
+  budget_partner: ""
+  description:
+    fr: "Surveillance non invasive des ravageurs et des maladies dans les agro-écosystèmes méditerranéens, fondée sur une intelligence distribuée à la périphérie du réseau (Edge AI)."
+    en: "Non-invasive monitoring of pests and diseases in Mediterranean agro-ecosystems, based on distributed intelligence at the network edge (Edge AI)."
+  logo: ""
+  website: ""
+  publications: []
+  category: funded
+  axes: [axe-01]
+  domains: [agriculture-intelligente]
+  featured: true
+
+- id: serenity
+  acronym: "SERENITY"
+  title: { fr: "", en: "" }
+  funding: { fr: "AAP UPEC PMS 2025", en: "UPEC PMS 2025 call" }
+  period: { start: "2025", end: "" }
+  status: ""
+  role: { fr: "Porteur", en: "Principal investigator" }
+  coordinator: ""
+  partners: []
+  budget_total: ""
+  budget_partner: ""
+  description:
+    fr: "Intégration de mécanismes de détection fondés sur l'intelligence artificielle dans une plateforme 5G expérimentale, pour la sécurisation des réseaux 5G."
+    en: "Integrating AI-based detection mechanisms into an experimental 5G platform to secure 5G networks."
+  logo: ""
+  website: ""
+  publications: []
+  category: funded
+  axes: [axe-03]
+  platforms: [plateforme-5g-oai]
+  featured: true
+
+- id: forbath
+  acronym: "FORBATH"
+  title: { fr: "", en: "" }
+  funding: { fr: "Programme européen Eurostars", en: "European Eurostars programme" }
+  period: { start: "", end: "" }
+  status: ""
+  role: { fr: "", en: "" }
+  coordinator: ""
+  partners: []
+  budget_total: ""
+  budget_partner: ""
+  description:
+    fr: "Cadre de financement de la thèse de J. Bègue sur la relation entre qualité d'expérience subjective et signaux physiologiques (EEG, ECG) lors de l'usage de services multimédias."
+    en: "Funding framework of J. Bègue's PhD on the relationship between subjective quality of experience and physiological signals (EEG, ECG) during multimedia service use."
+  logo: ""
+  website: ""
+  publications: []
+  category: funded
+  axes: [axe-02]
+  domains: [sante-connectee]
+  platforms: [plateforme-qoe-physio]
+  students: [begue]
+  featured: false
+
+- id: emo5g
+  acronym: "EMO5G"
+  funding: { fr: "Financement d'amorçage UPEC", en: "UPEC seed funding" }
+  period: { start: "2024", end: "" }
+  description:
+    fr: "Développement d'une plateforme multimodale d'évaluation de la qualité d'expérience pour les réseaux 5G, à partir de signaux physiologiques."
+    en: "Development of a multimodal quality-of-experience assessment platform for 5G networks, based on physiological signals."
+  category: funded
+  axes: [axe-02]
+  domains: [sante-connectee]
+  platforms: [plateforme-qoe-physio]
+  students: [begue]
+  featured: true
+
+- id: educovid-2
+  acronym: "EDUCOVID 2"
+  funding: { fr: "Financement d'amorçage UPEC", en: "UPEC seed funding" }
+  period: { start: "2023", end: "" }
+  description:
+    fr: "Modélisation de la qualité d'expérience en santé connectée à partir de signaux physiologiques."
+    en: "Modelling quality of experience in connected healthcare from physiological signals."
+  category: funded
+  axes: [axe-02]
+  domains: [sante-connectee]
+  featured: false
+
+- id: educovid
+  acronym: "EDUCOVID"
+  funding: { fr: "BQR UPEC", en: "UPEC BQR grant" }
+  period: { start: "2020", end: "" }
+  role: { fr: "Co-porteur", en: "Co-principal investigator" }
+  description:
+    fr: "Suivi de l'attention et signaux physiologiques dans l'enseignement à distance ; ce projet a amorcé l'axe consacré à la qualité d'expérience et à l'informatique affective."
+    en: "Attention monitoring and physiological signals in online teaching; this project seeded the quality-of-experience and affective-computing research area."
+  category: funded
+  axes: [axe-02]
+  publications: [senova2026neurocomputing]
+  featured: false
+
+# À VALIDER avant publication : projet soumis (ANR PRC, AAPG 2027), dépôt de phase 1 le 22/10/2026.
+- id: ride-6g
+  acronym: "RIDE-6G"
+  funding: { fr: "ANR — Projet de recherche collaborative (AAPG 2027)", en: "ANR — Collaborative research project (AAPG 2027)" }
+  status: submitted
+  status_note: { fr: "phase 1, octobre 2026", en: "stage 1, October 2026" }
+  role: { fr: "Coordination", en: "Coordinator" }
+  category: submitted
+  axes: [axe-01]
+  draft: true
+  featured: false
+

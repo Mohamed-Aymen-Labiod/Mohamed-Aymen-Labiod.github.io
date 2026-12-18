@@ -1,0 +1,66 @@
+# COLLABORATIONS SCIENTIFIQUES — établissements avec lesquels des travaux sont menés.
+# Tout champ vide ou absent n'est pas affiché. « draft: true » = non publié.
+#
+# Schéma : id, name, country {fr,en}, type {fr,en}, description {fr,en}, axes [], students [],
+#          projects [], platforms [], website, featured
+- id: chu-henri-mondor
+  name: "CHU Henri-Mondor (AP-HP)"
+  country: { fr: "France", en: "France" }
+  type: { fr: "Collaboration clinique", en: "Clinical collaboration" }
+  description:
+    fr: "Partenariat de l'équipe CIR avec l'équipe de neurochirurgie, structurant pour l'axe QoE : il rapproche problématiques réseau, protocoles expérimentaux et mesures physiologiques, jusqu'au neurofeedback EEG."
+    en: "A partnership between the CIR team and the neurosurgery team that shaped the QoE area, bringing together networking questions, experimental protocols and physiological measurement, up to EEG neurofeedback."
+  axes: [axe-02]
+  students: [begue]
+  platforms: [plateforme-qoe-physio]
+  featured: false
+
+- id: guelma
+  name: "Université de Guelma"
+  country: { fr: "Algérie", en: "Algeria" }
+  type: { fr: "Cotutelle de thèse et co-publications", en: "Joint PhD supervision and co-authored papers" }
+  description:
+    fr: "Thèse en cotutelle sur les réseaux terrestres et non terrestres multi-accès pour la e-santé en temps réel, soutenue en 2025, et démonstrateur d'agriculture connectée en préparation."
+    en: "Joint PhD on multi-access terrestrial and non-terrestrial networks for real-time eHealth, defended in 2025, and a connected-agriculture demonstrator in preparation."
+  axes: [axe-01]
+  students: [elhachi]
+
+- id: khenchela
+  name: "Université de Khenchela"
+  country: { fr: "Algérie", en: "Algeria" }
+  type: { fr: "Co-encadrement doctoral", en: "Doctoral co-supervision" }
+  description:
+    fr: "Co-encadrement d'une thèse sur la surveillance des cultures par réseaux de capteurs sans fil et apprentissage profond."
+    en: "Co-supervision of a PhD on crop monitoring with wireless sensor networks and deep learning."
+  axes: [axe-01]
+  students: [abdelaziz]
+
+- id: iemn-uphf
+  name: "IEMN — Université Polytechnique Hauts-de-France"
+  country: { fr: "France", en: "France" }
+  type: { fr: "Laboratoire de thèse, co-encadrement de stages", en: "PhD laboratory, co-supervised internships" }
+  description:
+    fr: "Travaux de doctorat sur la transmission vidéo à faible latence dans les réseaux véhiculaires, prolongés par des co-encadrements de stages."
+    en: "Doctoral work on low-latency video transmission in vehicular networks, followed by co-supervised internships."
+  axes: [axe-01]
+
+- id: constantine-portsmouth
+  name: "Université Constantine 2 · University of Portsmouth"
+  country: { fr: "Algérie · Royaume-Uni", en: "Algeria · United Kingdom" }
+  type: { fr: "Co-encadrement doctoral, co-publications, jeu de données", en: "Doctoral co-supervision, co-authored papers, dataset" }
+  description:
+    fr: "Collaboration construite depuis des stages de master jusqu'à une thèse soutenue, sur la détection d'intrusion collaborative et la détection d'images synthétiques (DeepGuard, DeepGuardDB)."
+    en: "A collaboration grown from master's internships to a defended PhD, on collaborative intrusion detection and synthetic image detection (DeepGuard, DeepGuardDB)."
+  axes: [axe-03]
+  students: [chelghoum]
+  platforms: [deepguarddb]
+
+- id: ligm-cea
+  name: "LIGM, Université Gustave Eiffel · CEA-List"
+  country: { fr: "France", en: "France" }
+  type: { fr: "Co-encadrement doctoral", en: "Doctoral co-supervision" }
+  description:
+    fr: "Co-encadrement d'une thèse sur l'orchestration pilotée par intentions et la gestion zero-touch des réseaux B5G/6G."
+    en: "Co-supervision of a PhD on intent-based orchestration and zero-touch management of B5G/6G networks."
+  axes: [axe-01]
+  students: [harima]

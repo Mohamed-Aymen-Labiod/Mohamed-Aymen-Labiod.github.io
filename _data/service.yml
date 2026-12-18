@@ -1,0 +1,97 @@
+# RESPONSABILITÉS — pédagogiques, administratives et scientifiques.
+# Sources : ancien site, manuscrit HDR (sept. 2026), page ICWMC 2026.
+# Règles éditoriales : ne pas mentionner les comités de sélection, la section CNU,
+# ni la journée de formation ACD avec F. Launay. « draft: true » = non publié.
+groups:
+  - id: scientific
+    fr: "Communauté scientifique"
+    en: "Scientific community"
+    items:
+      - period: { fr: "2026", en: "2026" }
+        title: { fr: "SIG Officer — Mobile and Wireless Networks Technical Committee, IEEE ComSoc", en: "SIG Officer — Mobile and Wireless Networks Technical Committee, IEEE ComSoc" }
+        detail: { fr: "Activités techniques de l'IEEE Communications Society", en: "Technical activities of the IEEE Communications Society" }
+      - period: { fr: "auparavant", en: "previously" }
+        title: { fr: "Contributions au comité technique TC-CSR — IEEE ComSoc", en: "Contributions to the TC-CSR Technical Committee — IEEE ComSoc" }
+        detail: { fr: "Communications Switching and Routing ; articles dans la TC-CSR Newsletter (2022, 2024)", en: "Communications Switching and Routing; articles in the TC-CSR Newsletter (2022, 2024)" }
+      - period: { fr: "2026", en: "2026" }
+        title: { fr: "Membre du comité de pilotage — ICWMC 2026 (IARIA)", en: "Steering Committee member — ICWMC 2026 (IARIA)" }
+        detail: { fr: "22nd International Conference on Wireless and Mobile Communications, Valence (Espagne)", en: "22nd International Conference on Wireless and Mobile Communications, Valencia (Spain)" }
+      - period: { fr: "", en: "" }
+        title: { fr: "Co-président de symposium — IEEE ICC 2028", en: "Symposium Co-Chair — IEEE ICC 2028" }
+        draft: true   # À CONFIRMER : nomination effective ?
+
+  - id: events
+    fr: "Organisation de conférences et de workshops"
+    en: "Conference and workshop organisation"
+    items:
+      - period: { fr: "2025 – 2026", en: "2025 – 2026" }
+        title: { fr: "Co-organisateur du workshop Next-Gen Vehicular Communications: From V2X to 5G and Beyond", en: "Co-organiser, Next-Gen Vehicular Communications: From V2X to 5G and Beyond workshop" }
+        detail: { fr: "IEEE NoF 2025, Montréal · ACM MSWiM 2026, Paris", en: "IEEE NoF 2025, Montréal · ACM MSWiM 2026, Paris" }
+      - period: { fr: "2024", en: "2024" }
+        title: { fr: "Comité d'organisation — International Workshop on Telecommunications (IWT 2024)", en: "Organising Committee — International Workshop on Telecommunications (IWT 2024)" }
+        detail: { fr: "Guelma, Algérie", en: "Guelma, Algeria" }
+      - period: { fr: "2022", en: "2022" }
+        title: { fr: "Comité d'organisation — journées Saconet 2022", en: "Organising Committee — Saconet 2022" }
+        detail: { fr: "Oran, Algérie", en: "Oran, Algeria" }
+      - period: { fr: "2021", en: "2021" }
+        title: { fr: "Proceedings Chair — IEEE HPSR 2021, Paris", en: "Proceedings Chair — IEEE HPSR 2021, Paris" }
+        detail: { fr: "11 sessions, 3 workshops, 67 articles publiés dans IEEE Xplore", en: "11 sessions, 3 workshops, 67 papers published in IEEE Xplore" }
+
+  - id: editorial
+    fr: "Activité éditoriale et évaluation"
+    en: "Editorial activity and peer review"
+    items:
+      - period: { fr: "2024", en: "2024" }
+        title: { fr: "Éditeur invité — numéro spécial d'Electronics (MDPI)", en: "Guest Editor — Special Issue of Electronics (MDPI)" }
+        detail: { fr: "« Wireless Networks and Resources Management », avec le Pr A. Mellouk", en: "“Wireless Networks and Resources Management”, with Prof. A. Mellouk" }
+      - period: { fr: "2021 – 2025", en: "2021 – 2025" }
+        title: { fr: "Comités de programme et d'évaluation de conférences internationales", en: "Programme and review committees of international conferences" }
+        detail: { fr: "IEEE HPSR (2021–2025) · IEEE GLOBECOM (2023–2025) · IEEE WCNC (2024) · IEEE MedComNet (2024–2025) · IEEE HONET (2024–2025) · IEEE BCCA (2024–2025) · IEEE ICASSP (2025) · IEEE ICME (2025) · IEEE CSR (2025) · Next-GenVC (2025) · ACM MSWiM", en: "IEEE HPSR (2021–2025) · IEEE GLOBECOM (2023–2025) · IEEE WCNC (2024) · IEEE MedComNet (2024–2025) · IEEE HONET (2024–2025) · IEEE BCCA (2024–2025) · IEEE ICASSP (2025) · IEEE ICME (2025) · IEEE CSR (2025) · Next-GenVC (2025) · ACM MSWiM" }
+      - period: { fr: "en cours", en: "ongoing" }
+        title: { fr: "Relecteur pour des revues internationales", en: "Reviewer for international journals" }
+        detail: { fr: "IEEE Transactions on Multimedia · IEEE Transactions on Mobile Computing · IEEE Transactions on Affective Computing · IEEE Communications Surveys & Tutorials · Vehicular Communications · Computer Networks · Transactions on Emerging Telecommunications Technologies · International Journal of Electronics and Communications · IEEE Access · MDPI", en: "IEEE Transactions on Multimedia · IEEE Transactions on Mobile Computing · IEEE Transactions on Affective Computing · IEEE Communications Surveys & Tutorials · Vehicular Communications · Computer Networks · Transactions on Emerging Telecommunications Technologies · International Journal of Electronics and Communications · IEEE Access · MDPI" }
+
+  - id: outreach
+    fr: "Diffusion et médiation scientifique"
+    en: "Science outreach"
+    items:
+      - period: { fr: "2024", en: "2024" }
+        title: { fr: "Intervention — Blockchain & Networking Day", en: "Talk — Blockchain & Networking Day" }
+        detail: { fr: "Université Paris Cité", en: "Université Paris Cité" }
+      - period: { fr: "2022 – 2024", en: "2022 – 2024" }
+        title: { fr: "Présentation des travaux de l'équipe — Journées de la recherche de l'IUT de Créteil-Vitry", en: "Presenting the team's work — IUT de Créteil-Vitry research days" }
+      - period: { fr: "2022", en: "2022" }
+        title: { fr: "Intervention — Smart e-health-Tech International", en: "Talk — Smart e-health-Tech International" }
+        detail: { fr: "Oran : apport de l'IA et de l'IoT à la santé connectée", en: "Oran: AI and IoT for connected healthcare" }
+      - period: { fr: "en cours", en: "ongoing" }
+        title: { fr: "Apprentis Chercheurs et Fête de la science", en: "Apprentis Chercheurs programme and Fête de la science" }
+
+  - id: academic
+    fr: "Responsabilités pédagogiques et administratives"
+    en: "Teaching and administrative responsibilities"
+    items:
+      - period: { fr: "depuis 2023", en: "since 2023" }
+        title: { fr: "Directeur des études — 1re année du BUT R&T", en: "Director of Studies — first year of the BUT R&T" }
+        detail: { fr: "Suivi personnalisé des étudiants, coordination des équipes pédagogiques, dispositifs d'accompagnement (remédiation, tutorat) · IUT de Créteil-Vitry", en: "Individual student follow-up, coordination of teaching teams, support schemes (remediation, tutoring) · IUT de Créteil-Vitry" }
+      - period: { fr: "en cours", en: "ongoing" }
+        title: { fr: "Responsable du module Services multimédias — BUT R&T", en: "Module leader, Multimedia Services — BUT R&T" }
+        detail: { fr: "Compression, transmission et évaluation des flux audio et vidéo ; streaming adaptatif, protocoles temps réel, QoS et QoE", en: "Compression, transmission and assessment of audio and video streams; adaptive streaming, real-time protocols, QoS and QoE" }
+      - period: { fr: "depuis 2022", en: "since 2022" }
+        title: { fr: "Responsable du recrutement hors Parcoursup — département R&T", en: "Admissions officer (outside Parcoursup) — R&T department" }
+        detail: { fr: "Réorientations en S1, admissions en BUT 2 et BUT 3, candidatures internationales (Campus France)", en: "First-semester reorientations, admissions into years 2 and 3, international applications (Campus France)" }
+      - period: { fr: "depuis 2024", en: "since 2024" }
+        title: { fr: "Co-responsable du groupe de travail « parcours ROM » — ACD R&T nationale", en: "Co-chair, “ROM pathway” working group — national R&T ACD" }
+        detail: { fr: "Avec Yamina Amzal (IUT de Villetaneuse) · évolutions nationales du programme R&T", en: "With Yamina Amzal (IUT de Villetaneuse) · national R&T curriculum developments" }
+      - period: { fr: "2022 – 2024", en: "2022 – 2024" }
+        title: { fr: "Responsable de la communication — département ITS, EPISEN", en: "Communications officer — ITS department, EPISEN" }
+        detail: { fr: "Promotion du département auprès des IUT et licences d'Île-de-France · forums de réorientation avec les étudiants ITS", en: "Promoting the department to IUTs and bachelor programmes in Île-de-France · reorientation forums with ITS students" }
+      - period: { fr: "2021 – 2024", en: "2021 – 2024" }
+        title: { fr: "Responsable du recrutement CPGE — département ITS, EPISEN", en: "CPGE recruitment officer — ITS department, EPISEN" }
+        detail: { fr: "Partenariats avec les classes préparatoires (filière TSI), sélection des candidats, relations avec les établissements", en: "Partnerships with preparatory classes (TSI track), candidate selection, institutional relations" }
+      - period: { fr: "2021 – 2022", en: "2021 – 2022" }
+        title: { fr: "Référent de 3e année — département ITS, EPISEN", en: "Year-3 academic advisor — ITS department, EPISEN" }
+        detail: { fr: "Suivi pédagogique du cycle ingénieur, bilans enseignants, accompagnement des étudiants en difficulté", en: "Academic follow-up of the engineering programme, teaching reviews, support for students in difficulty" }
+
+memberships:
+  - fr: "IEEE Senior Member (depuis 2026)"
+    en: "IEEE Senior Member (since 2026)"

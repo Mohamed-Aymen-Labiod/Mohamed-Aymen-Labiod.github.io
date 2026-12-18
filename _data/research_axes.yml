@@ -1,0 +1,154 @@
+# AXES DE RECHERCHE — trois axes structurants (accueil, page Recherche, relations).
+#
+# Schéma :
+#   - id: axe-01 · number: "01"
+#     fr / en:
+#       title:    titre de l'axe
+#       text:     description courte (accueil)
+#       summary:  présentation développée (page Recherche)
+#       question: problématique directrice, une phrase
+#     keywords: { fr: [...], en: [...] }
+#     contributions:            # TRAVAUX RÉALISÉS — chaque entrée renvoie à des publications existantes
+#       - fr: "..." · en: "..." · pubs: [id, ...]
+#     ongoing:                  # TRAVAUX EN COURS — thèses et projets effectivement engagés
+#       - fr: "..." · en: "..." · students: [] · projects: []
+#     perspectives:             # PERSPECTIVES — d'après le manuscrit HDR (§ 2.8, 3.5, 4.6.3) ; affichées si renseignées
+#       - fr: "..." · en: "..."
+#
+# Les relations (doctorants, projets, plateformes, publications) sont calculées à partir
+# des champs « axes » des autres fichiers : il n'y a rien à dupliquer ici.
+
+- id: axe-01
+  number: "01"
+  fr:
+    title: "Réseaux dynamiques et orchestration multi-accès"
+    text: "Architectures SDN/NFV et Edge Computing, réseaux 5G-NTN et véhiculaires (V2X), slicing, ordonnancement multi-accès et approches cross-layer, y compris pour la transmission vidéo adaptative."
+    question: "Comment garantir la continuité et la qualité des services critiques lorsque la mobilité, les accès radio et la charge évoluent en permanence ?"
+    summary: "Point de départ de mes travaux, cet axe prolonge ma thèse sur la transmission vidéo cross-layer en environnement véhiculaire. Il porte sur la continuité de service dans des réseaux mobiles hétérogènes — cellulaire, Wi-Fi, satellite — où terminaux, liens et charge changent en permanence : migration de services en périphérie, multi-connectivité MPQUIC, sélection apprise d'ordonnanceurs, intégration des réseaux non terrestres pour la télémédecine et, plus récemment, contrôle en boucle fermée pour des services à SLA stricts. Les résultats sont passés de la simulation à des campagnes en environnement urbain réel, puis à une plateforme 5G commune."
+  en:
+    title: "Intelligent Networking & Multi-Access Orchestration"
+    text: "SDN/NFV and Edge Computing architectures, 5G-NTN and vehicular (V2X) networks, slicing, multi-access scheduling and cross-layer approaches, including adaptive video transmission."
+    question: "How can critical services remain continuous and of high quality when mobility, radio access and load change all the time?"
+    summary: "The starting point of my work, this area extends my PhD on cross-layer video transmission in vehicular environments. It addresses service continuity in heterogeneous mobile networks — cellular, Wi-Fi, satellite — where terminals, links and load change constantly: edge service migration, MPQUIC multi-connectivity, learned scheduler selection, integration of non-terrestrial networks for telemedicine and, more recently, closed-loop control for services with strict SLAs. Results have moved from simulation to real urban campaigns, then to a shared 5G platform."
+  keywords:
+    fr: ["SDN/NFV", "Edge Computing", "Multipath", "5G-NTN", "V2X", "Cross-layer", "QUIC"]
+    en: ["SDN/NFV", "Edge Computing", "Multipath", "5G-NTN", "V2X", "Cross-layer", "QUIC"]
+  contributions:
+    - fr: "Schémas cross-layer pour la diffusion vidéo HEVC à faible latence dans les réseaux véhiculaires (VANET)."
+      en: "Cross-layer schemes for low-latency HEVC video streaming in vehicular networks (VANETs)."
+      pubs: [labiod2019vehcom, labiod2019aeu]
+    - fr: "Sélection adaptative de l'ordonnanceur multipath par apprentissage profond (GADaM) et évaluation en mobilité urbaine réelle."
+      en: "Deep-learning-based adaptive multipath scheduler selection (GADaM) and evaluation under real urban mobility."
+      pubs: [chu2022icc, chu2023wcnc, diakhate2022soict]
+    - fr: "Infrastructure définie par logiciel (SDI) pour le transport sanitaire : migration de services en périphérie fondée sur QUIC et SDN, infrastructure auto-gérable, ouvrage de synthèse."
+      en: "Software-defined infrastructure (SDI) for healthcare transport: QUIC- and SDN-based edge service migration, a self-manageable infrastructure, and a reference book."
+      pubs: [chu2024hpsr, chu2025jnsm, chu2025tvt, chu2025book]
+    - fr: "Multi-connectivité terrestre / non terrestre pour la télémédecine : codage à descriptions multiples, MPQUIC et priorisation par régions d'intérêt."
+      en: "Terrestrial / non-terrestrial multi-connectivity for telemedicine: multiple description coding, MPQUIC and region-of-interest prioritisation."
+      pubs: [elhachi2024ijcs, elhachi2025comnet, elhachi2024iceeca, elhachi2024iwt]
+    - fr: "Synthèse de référence sur les communications multi-RAT pour l'Internet des objets de santé."
+      en: "Reference survey of multi-RAT communications for the healthcare Internet of Things."
+      pubs: [chu2026comst]
+  ongoing:
+    - fr: "Orchestration pilotée par intentions et gestion zero-touch des réseaux B5G/6G à contraintes de SLA."
+      en: "Intent-based orchestration and zero-touch management of B5G/6G networks under SLA constraints."
+      students: [harima]
+    - fr: "Placement et déchargement de services en environnement Fog–Cloud par apprentissage par renforcement profond, appliqués à la surveillance ECG."
+      en: "Service placement and offloading in Fog–Cloud environments with deep reinforcement learning, applied to ECG monitoring."
+      students: [allaoui]
+    - fr: "Réseaux de capteurs intelligents et apprentissage profond pour la céréaliculture."
+      en: "Smart sensor networks and deep learning for cereal farming."
+      students: [abdelaziz]
+    - fr: "Intelligence distribuée en périphérie du réseau pour la surveillance agro-environnementale méditerranéenne."
+      en: "Distributed edge intelligence for Mediterranean agro-environmental monitoring."
+      projects: [med-edge-ai]
+  perspectives:
+    - fr: "Intégrer la confiance aux politiques de pilotage multi-accès (steering, switching, splitting), comme une dimension de la fonction d'utilité au même titre que la latence ou le débit."
+      en: "Integrate trust into multi-access steering, switching and splitting policies, as a dimension of the utility function alongside latency and throughput."
+    - fr: "Faire entrer la QoE mesurée dans la boucle d'orchestration."
+      en: "Bring measured QoE into the orchestration loop."
+    - fr: "Valider sur une chaîne complète associant srsRAN ou OpenAirInterface, un émulateur de segment satellitaire et des terminaux réellement multi-connectés."
+      en: "Validate on a complete chain combining srsRAN or OpenAirInterface, a satellite segment emulator and truly multi-connected terminals."
+
+- id: axe-02
+  number: "02"
+  fr:
+    title: "Qualité d'expérience et informatique affective"
+    text: "Prédiction de la qualité d'expérience à partir de signaux physiologiques (EEG, ECG) par apprentissage profond multi-tâches, au service d'un contrôle réseau en boucle fermée."
+    question: "Peut-on mesurer objectivement l'expérience vécue par l'usager et s'en servir pour piloter le réseau ?"
+    summary: "Les mesures de qualité de service ne disent pas ce que perçoit l'usager. Mené au sein d'une équipe qui travaille de longue date sur la qualité d'expérience, et structuré par le partenariat avec le CHU Henri-Mondor, cet axe fait de la perception de l'utilisateur un critère d'optimisation à part entière : la QoE y est mesurée puis prédite à partir de signaux physiologiques (EEG, ECG, respiration). Un choix méthodologique le guide : accompagner chaque prédiction d'une quantification de son incertitude, par une fusion multimodale fondée sur les fonctions de croyance."
+  en:
+    title: "Quality of Experience & Affective Computing"
+    text: "Quality of experience prediction from physiological signals (EEG, ECG) with multi-task deep learning, enabling closed-loop network control."
+    question: "Can the experience actually felt by users be measured objectively and used to steer the network?"
+    summary: "Quality of service metrics do not capture what users perceive. Carried out within a team with a long track record in quality of experience, and shaped by the partnership with CHU Henri-Mondor, this area makes user perception an optimisation criterion in its own right: QoE is measured and then predicted from physiological signals (EEG, ECG, respiration). One methodological choice guides it: every prediction comes with a quantification of its uncertainty, through multimodal fusion based on belief functions."
+  keywords:
+    fr: ["QoE", "EEG/ECG", "Informatique affective", "LSTM multi-tâches", "Fusion multimodale"]
+    en: ["QoE", "EEG/ECG", "Affective computing", "Multi-task LSTM", "Multimodal fusion"]
+  contributions:
+    - fr: "Modèle de prédiction de la QoE fondé sur l'informatique affective."
+      en: "An affective-computing-driven QoE prediction model."
+      pubs: [begue2023commag]
+    - fr: "Prédiction multi-tâches et en temps réel des facteurs de QoE à partir de données physiologiques, puis fusion multimodale et apprentissage d'ensemble."
+      en: "Real-time multi-task prediction of QoE factors from physiological data, followed by multimodal fusion and ensemble learning."
+      pubs: [begue2023globecom, begue2025globecom]
+    - fr: "Neurofeedback EEG personnalisé et attention des étudiants en enseignement à distance."
+      en: "Personalised EEG neurofeedback and student attention in online teaching."
+      pubs: [senova2026neurocomputing]
+    - fr: "Estimation de la vigilance du conducteur à partir de signaux EEG/EOG."
+      en: "Driver vigilance estimation from EEG/EOG signals."
+      pubs: [zeghlache2022ifac]
+    - fr: "Confiance dans les grands modèles de langage fondée sur la qualité d'expérience."
+      en: "Quality-of-experience-based trustworthiness for large language models."
+      pubs: [heroucha2025icc]
+  ongoing:
+    - fr: "Fusion multimodale fondée sur les fonctions de croyance (Dempster–Shafer), pour associer à chaque prédiction une mesure de son incertitude."
+      en: "Multimodal fusion based on belief functions (Dempster–Shafer), attaching an uncertainty measure to every prediction."
+      students: [begue]
+  perspectives:
+    - fr: "Fermer la boucle : coupler la prédiction physiologique de la QoE aux mécanismes d'adaptation de flux et de gestion des ressources, en conciliant latence d'inférence et échelle de temps des décisions réseau."
+      en: "Close the loop: couple physiological QoE prediction with stream adaptation and resource management, reconciling inference latency with the time scale of network decisions."
+    - fr: "Étendre la prédiction aux services immersifs (VR, AR, cloud gaming) et à la cybercinétose."
+      en: "Extend prediction to immersive services (VR, AR, cloud gaming) and cybersickness."
+    - fr: "Entraîner les modèles par apprentissage fédéré, les biosignaux ne pouvant pas toujours être centralisés, et contribuer à des jeux de données ouverts, anonymisés et conformes au RGPD."
+      en: "Train models with federated learning, since biosignals cannot always be centralised, and contribute open, anonymised, GDPR-compliant datasets."
+
+- id: axe-03
+  number: "03"
+  fr:
+    title: "Sécurité collaborative et confiance numérique"
+    text: "Détection d'intrusion collaborative fondée sur la blockchain et l'IA pour l'IoT et le V2X, et détection de contenus synthétiques générés par IA."
+    question: "Comment des entités qui ne se font pas a priori confiance peuvent-elles se protéger ensemble ?"
+    summary: "Cet axe est né d'un constat fait sur le terrain des applications critiques : ni la performance ni l'expérience n'ont de valeur si les communications et les contenus transportés peuvent être falsifiés. La confiance y est traitée comme une propriété distribuée et apprise. Elle se décline en intégrité des communications — détection d'intrusion collaborative pour le V2X 6G, associant blockchain permissionnée et apprentissage par renforcement, validée sur un banc 5G autonome virtualisé — et en intégrité des contenus, de la détection d'images générées par IA à la protection de l'imagerie médicale par apprentissage fédéré."
+  en:
+    title: "Collaborative Security & Digital Trust"
+    text: "Blockchain- and AI-based collaborative intrusion detection for IoT and V2X, and detection of AI-generated synthetic content."
+    question: "How can entities that do not trust each other a priori protect themselves together?"
+    summary: "This area grew out of an observation made on critical applications: neither performance nor experience has value if the communications and contents they carry can be falsified. Trust is treated as a distributed, learned property. It covers communication integrity — collaborative intrusion detection for 6G V2X, combining a permissioned blockchain with reinforcement learning, validated on a virtualised 5G standalone testbed — and content integrity, from the detection of AI-generated images to the protection of medical imaging through federated learning."
+  keywords:
+    fr: ["Détection d'intrusion collaborative", "Blockchain", "Apprentissage par renforcement", "6G", "Deepfakes"]
+    en: ["Collaborative intrusion detection", "Blockchain", "Reinforcement learning", "6G", "Deepfakes"]
+  contributions:
+    - fr: "Système de détection d'intrusion collaboratif fondé sur la blockchain et l'IA pour l'IoT 6G, étendu au V2X avec gestion de la confiance par apprentissage par renforcement."
+      en: "Blockchain- and AI-based collaborative intrusion detection for 6G IoT, extended to V2X with reinforcement-learning-based trust management."
+      pubs: [chelghoum2024hpsr, chelghoum2025comnet]
+    - fr: "Validation expérimentale de la détection d'intrusion collaborative sur un banc 5G SA virtualisé (srsRAN, Open5GS) : coût du consensus et bénéfice de sécurité mesurés."
+      en: "Experimental validation of collaborative intrusion detection on a virtualised 5G SA testbed (srsRAN, Open5GS): consensus overhead and security benefit measured."
+      pubs: [labiod2026icc]
+    - fr: "Identification et attribution d'images synthétiques (DeepGuard) et jeu de données associé."
+      en: "Identification and attribution of synthetic images (DeepGuard) and the associated dataset."
+      pubs: [namani2025electronics]
+    - fr: "Apprentissage fédéré contre les deepfakes en imagerie médicale dans les hôpitaux connectés 6G."
+      en: "Federated learning against deepfakes in medical imaging for 6G smart hospitals."
+      pubs: [perales2025csr]
+  ongoing:
+    - fr: "Sécurisation des réseaux 5G par l'intelligence artificielle sur la plateforme 5G expérimentale du laboratoire."
+      en: "AI-based 5G security on the laboratory's experimental 5G platform."
+      projects: [serenity]
+  perspectives:
+    - fr: "Étendre la détection collaborative aux attaques adversariales visant les modèles de détection eux-mêmes."
+      en: "Extend collaborative detection to adversarial attacks targeting the detection models themselves."
+    - fr: "Évaluer conjointement mécanismes de sécurité et politiques d'orchestration sur la plateforme 5G SA convergée."
+      en: "Jointly evaluate security mechanisms and orchestration policies on the converged 5G SA platform."
+    - fr: "Étendre l'apprentissage fédéré au-delà de l'imagerie médicale — contenus vidéo, modèles de QoE physiologique — et poursuivre le jeu de données ouvert DeepGuardDB."
+      en: "Extend federated learning beyond medical imaging — video content, physiological QoE models — and continue the open DeepGuardDB dataset."

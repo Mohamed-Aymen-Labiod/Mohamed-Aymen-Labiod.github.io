@@ -1,0 +1,72 @@
+# PROGRAMME DE RECHERCHE — perspectives à 1–10 ans, d'après le manuscrit HDR (chapitre 6).
+# Ce sont des PERSPECTIVES : la page les présente comme telles, distinctes des travaux réalisés.
+central_question:
+  fr: "Comment concevoir et évaluer des infrastructures réseau intelligentes, auto-adaptatives et sécurisées, capables de garantir une qualité d'expérience optimale dans des environnements hétérogènes et contraints ?"
+  en: "How can we design and evaluate intelligent, self-adaptive and secure network infrastructures that guarantee optimal quality of experience in heterogeneous and constrained environments?"
+vision:
+  fr: "Les trois axes convergent vers un même objectif : orchestrer des réseaux critiques qui s'adaptent en tenant compte à la fois de l'expérience réelle de l'utilisateur et de la confiance dans les échanges. Les couplages entre axes sont aujourd'hui argumentés mais pas encore démontrés ; les rendre démontrables est l'objet du programme."
+  en: "The three areas converge on one objective: orchestrating critical networks that adapt while accounting for both the user's actual experience and the trustworthiness of exchanges. The couplings between areas are argued today but not yet demonstrated; making them demonstrable is the purpose of the programme."
+programmes:
+  - id: p1
+    fr:
+      title: "Orchestration QoE-aware et trust-aware des réseaux 6G critiques"
+      role: "Cœur scientifique"
+      horizons:
+        - label: "1–2 ans"
+          text: "Fermer les boucles : la QoE physiologique comme entrée d'orchestration, la confiance comme contrainte des politiques de pilotage multi-accès."
+        - label: "3–5 ans"
+          text: "Une fonction d'arbitrage unifiée intégrant QoE prédite et incertitude, score de confiance et budget temporel de SLA ; IA explicable et sobre ; convergence terrestre, non terrestre et drones."
+        - label: "5–10 ans"
+          text: "Des réseaux capables de s'auto-optimiser et de s'auto-protéger, à condition de rester explicables et gouvernables."
+    en:
+      title: "QoE-aware and trust-aware orchestration of critical 6G networks"
+      role: "Scientific core"
+      horizons:
+        - label: "1–2 years"
+          text: "Close the loops: physiological QoE as an orchestration input, trust as a constraint on multi-access steering policies."
+        - label: "3–5 years"
+          text: "A unified arbitration function combining predicted QoE and its uncertainty, trust score and SLA time budget; explainable, frugal AI; terrestrial, non-terrestrial and UAV convergence."
+        - label: "5–10 years"
+          text: "Networks able to self-optimise and self-protect, provided they remain explainable and governable."
+  - id: p2
+    fr:
+      title: "Plateformes expérimentales, jumeaux numériques et edge intelligence"
+      role: "Socle expérimental"
+      horizons:
+        - label: "Plateforme"
+          text: "Consolider la plateforme 5G SA convergée comme infrastructure commune, instrumentée et reproductible d'une thèse à l'autre."
+        - label: "Jumeaux"
+          text: "Des micro-jumeaux numériques exécutés en périphérie pour anticiper la qualité de service et la QoE d'un flux."
+        - label: "Fédéré"
+          text: "Étendre l'apprentissage fédéré aux modèles de QoE physiologique puis à des scénarios multi-sites, avec une attention à la sobriété énergétique."
+    en:
+      title: "Experimental platforms, digital twins and edge intelligence"
+      role: "Experimental foundation"
+      horizons:
+        - label: "Platform"
+          text: "Consolidate the converged 5G SA platform as a shared, instrumented infrastructure, reproducible from one PhD to the next."
+        - label: "Twins"
+          text: "Lightweight digital twins running at the edge to anticipate a stream's quality of service and QoE."
+        - label: "Federated"
+          text: "Extend federated learning to physiological QoE models and then to multi-site scenarios, with attention to energy frugality."
+  - id: p3
+    fr:
+      title: "Verticalisation : santé, transport intelligent, agriculture connectée"
+      role: "Terrains de validation"
+      horizons:
+        - label: "Santé"
+          text: "Le terrain historique : télémédecine en mobilité, QoE physiologique, imagerie médicale de confiance."
+        - label: "Transport"
+          text: "De la transmission à la confiance : sécurité collaborative V2X et surveillance multimodale du conducteur."
+        - label: "Agriculture"
+          text: "Une ouverture en construction, portée par une thèse en cours et par le projet MED-EDGE-AI."
+    en:
+      title: "Verticals: healthcare, intelligent transportation, connected agriculture"
+      role: "Validation grounds"
+      horizons:
+        - label: "Health"
+          text: "The historical ground: mobile telemedicine, physiological QoE, trustworthy medical imaging."
+        - label: "Transport"
+          text: "From transmission to trust: collaborative V2X security and multimodal driver monitoring."
+        - label: "Agriculture"
+          text: "An opening under construction, carried by an ongoing PhD and the MED-EDGE-AI project."

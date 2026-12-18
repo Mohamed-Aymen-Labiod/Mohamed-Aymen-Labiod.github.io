@@ -1,0 +1,16 @@
+# DOMAINES D'APPLICATION — ligne transversale sous les trois axes.
+#
+# Schéma d'une entrée :
+#   - id: sante-connectee
+#     fr: { title: "...", text: "" }    # text facultatif (non affiché sur l'accueil)
+#     en: { title: "...", text: "" }
+#     axes: []                          # facultatif : id des axes liés
+- id: sante-connectee
+  fr: { title: "Santé connectée" }
+  en: { title: "Connected Healthcare" }
+- id: transport-intelligent
+  fr: { title: "Transport intelligent" }
+  en: { title: "Intelligent Transportation" }
+- id: agriculture-intelligente
+  fr: { title: "Agriculture intelligente" }
+  en: { title: "Smart Agriculture" }

@@ -1,0 +1,67 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+{%- assign T = site.data.teaching -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.teaching_title }}</h1>
+    <p class="page-lead">{{ T.intro[L] }}</p>
+  </div>
+</header>
+
+{%- if T.approach.size > 0 %}
+<section class="section section--tight" aria-labelledby="approach-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="approach-title">{{ t.teaching_approach }}</h2>
+    </header>
+    <ol class="approach-list">
+      {%- for a in T.approach %}
+      <li>
+        <h3>{{ a.title[L] }}</h3>
+        <p>{{ a.text[L] }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{%- endif %}
+
+{%- for g in T.groups %}
+<section class="section" aria-labelledby="tg-{{ g.id }}">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="tg-{{ g.id }}">{{ g[L] }}</h2>
+    </header>
+    <ul class="course-list">
+      {%- for c in g.courses %}
+      <li class="course{% if c.highlight %} course--highlight{% endif %}">
+        <p class="course-code">{% if c.code != "" %}{{ c.code }}{% else %}<span aria-hidden="true">—</span>{% endif %}</p>
+        <div class="course-body">
+          <h3>{{ c.title[L] }}</h3>
+          <p class="course-meta">{{ c.level[L] }} · {{ c.format[L] }}</p>
+          {%- if c.tools %}<p class="course-tools">{% if L == "en" and c.tools_en %}{{ c.tools_en }}{% else %}{{ c.tools }}{% endif %}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endfor %}
+
+<section class="section" aria-labelledby="teng-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <h2 id="teng-title">{{ t.teaching_engagement }}</h2>
+      <a class="more-link" href="{{ site.data.navigation[7][L].url | relative_url }}">{{ t.teaching_link_platforms }}<span aria-hidden="true"> →</span></a>
+    </header>
+    <ul class="service-list">
+      {%- for e in T.engagement %}
+      <li class="service-item">
+        <p class="service-period">{{ e.year }}</p>
+        <p class="service-title">{{ e[L] }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

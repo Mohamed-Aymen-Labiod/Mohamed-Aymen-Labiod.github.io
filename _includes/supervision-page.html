@@ -1,0 +1,111 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+{%- assign sup = site.data.supervision -%}
+{%- assign y0 = 2021 -%}{%- assign y1 = 2027 -%}{%- assign span = y1 | minus: y0 -%}
+{%- assign now = site.time | date: "%Y" | plus: 0 -%}{%- assign now_m = site.time | date: "%m" | plus: 0 -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.supervision_title }}</h1>
+    <p class="page-lead">{{ t.supervision_intro }}</p>
+  </div>
+</header>
+
+<section class="section section--tight" aria-labelledby="phd-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="phd-title">{{ t.phd_title }}</h2>
+    </header>
+
+    {%- comment -%} Chronologie : positions en % sur l'intervalle [y0, y1] {%- endcomment -%}
+    <figure class="phd-timeline" aria-labelledby="phd-tl-caption">
+      <div class="tl-scale" aria-hidden="true">
+        {%- for y in (y0..y1) %}
+        {%- assign pos = y | minus: y0 | times: 100.0 | divided_by: span %}
+        <span style="left: {{ pos }}%">{{ y }}</span>
+        {%- endfor %}
+      </div>
+      <ol class="tl-rows">
+        {%- for s in sup.phd %}{% if s.draft != true %}{% if s.status == "defended" and s.defense.year == nil %}{% continue %}{% endif %}{% if s.status == "ongoing" and s.start == nil %}{% continue %}{% endif %}
+        {%- assign end_y = now | plus: 0.0 -%}{%- assign end_m = now_m -%}
+        {%- if s.status == "defended" %}{% assign end_y = s.defense.year | plus: 0.0 %}{% assign end_m = s.defense.month | default: 6 %}{% endif -%}
+        {%- assign end_pos = end_y | minus: y0 | plus: 0.0 | times: 12 | plus: end_m | minus: 0.5 | divided_by: 12.0 | times: 100 | divided_by: span -%}
+        {%- if s.start %}{% assign start_pos = s.start | minus: y0 | plus: 0.75 | times: 100.0 | divided_by: span %}{% endif -%}
+        <li class="tl-row tl-row--{{ s.status }}">
+          <a class="tl-name" href="#{{ s.id }}">{{ s.name }}</a>
+          <span class="tl-track">
+            {%- if s.start %}<span class="tl-bar" style="left: {{ start_pos }}%; width: {{ end_pos | minus: start_pos }}%"></span><span class="tl-start" style="left: {{ start_pos }}%"></span>{% endif %}
+            <span class="tl-end" style="left: {{ end_pos }}%"></span>
+          </span>
+          <span class="visually-hidden">{% if s.start %}{{ t.started_in }} {{ s.start }}. {% endif %}{% if s.status == "defended" %}{{ t.defended_on }} {{ s.defense.year }}.{% else %}{{ t.status_labels.ongoing }}.{% endif %}</span>
+        </li>
+        {%- endif %}{% endfor %}
+      </ol>
+      <figcaption id="phd-tl-caption">{{ t.phd_timeline }} — {{ t.phd_timeline_caption }}
+        <span class="tl-legend"><span class="tl-key tl-key--defended"></span>{{ t.phd_defended }} <span class="tl-key tl-key--ongoing"></span>{{ t.phd_ongoing }}</span></figcaption>
+    </figure>
+
+    {%- assign statuses = "defended,ongoing" | split: "," %}
+    {%- for st in statuses %}
+    <h3 class="block-title">{% if st == "defended" %}{{ t.phd_defended }}{% else %}{{ t.phd_ongoing }}{% endif %}</h3>
+    <ol class="phd-list">
+      {%- for s in sup.phd %}{% if s.draft != true and s.status == st %}
+      <li class="phd" id="{{ s.id }}">
+        <p class="phd-status">{% if st == "defended" %}{% if s.defense.year %}{{ t.defended_on }} {% if s.defense.month %}{% assign mi = s.defense.month | minus: 1 %}{{ t.months[mi] }} {% endif %}{{ s.defense.year }}{% else %}{{ t.phd_defended_nodate }}{% endif %}{% else %}{{ t.status_labels.ongoing }}{% if s.start %} · {{ t.since }} {{ s.start }}{% endif %}{% endif %}</p>
+        <h4 class="phd-name">{% if st == "defended" %}Dr {% endif %}{{ s.name }}</h4>
+        <p class="phd-title" lang="fr">{{ s.title }}</p>
+        {%- if L == "en" and s.title_en %}<p class="phd-title-en">{{ s.title_en }}</p>{% endif %}
+        {%- if s.title_note[L] %}<p class="phd-note">{{ s.title_note[L] }}</p>{% endif %}
+        {%- if s.summary[L] %}<p class="phd-summary">{{ s.summary[L] }}</p>{% endif %}
+        <p class="phd-meta">
+          {%- if s.share %}<span>{{ t.share }}{{ t.colon }} {{ s.share }}</span>{% endif %}
+          {%- if s.supervision[L] %}<span>{{ s.supervision[L] }}</span>{% endif %}
+          {%- if s.funding[L] %}<span>{{ s.funding[L] }}</span>{% endif %}
+          {%- if s.institution[L] %}<span>{{ s.institution[L] }}</span>{% endif %}
+        </p>
+        {%- capture rel -%}
+          {%- for ax in s.axes -%}{%- for a in site.data.research_axes -%}{%- if a.id == ax -%}<a class="rel-tag" href="{{ site.data.navigation[1][L].url | append: '#' | append: a.id | relative_url }}" title="{{ a[L].title }}">{{ t.axis_label }} {{ a.number }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+          {%- for prid in s.projects -%}{%- for pr in site.data.projects -%}{%- if pr.id == prid and pr.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[3][L].url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+        {%- endcapture -%}
+        {%- assign rel = rel | strip -%}
+        {%- if rel != "" %}<p class="project-rel">{{ rel }}</p>{% endif %}
+        {%- capture spubs -%}{%- for pub in site.data.publications -%}{%- if pub.students contains s.id -%}<li><a href="{{ site.data.navigation[2][L].url | append: '#' | append: pub.id | relative_url }}">{{ pub.title | xml_escape }}</a> <span class="aside-meta">{{ pub.venue | xml_escape }}, {{ pub.year }}</span></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- assign spubs = spubs | strip -%}
+        {%- if spubs != "" %}
+        <details class="phd-pubs">
+          <summary>{{ t.fields.publications }}</summary>
+          <ul>{{ spubs }}</ul>
+        </details>
+        {%- endif %}
+      </li>
+      {%- endif %}{% endfor %}
+    </ol>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="masters-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="masters-title">{{ t.masters_title }}</h2>
+    </header>
+    <ul class="people-list">
+      {%- for m in sup.masters %}
+      <li><span class="people-name">{{ m.name }}</span> <span class="people-meta">{% if L == "en" and m.program_en %}{{ m.program_en }}{% else %}{{ m.program }}{% endif %}{% if m.with %} · {{ t.co_supervised_with }} {{ m.with }}{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ug-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="ug-title">{{ t.undergrad_title }}</h2>
+    </header>
+    <ul class="people-list people-list--compact">
+      {%- for u in sup.undergraduates %}
+      <li><span class="people-name">{{ u.name }}</span> <span class="people-meta">{{ u.program }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

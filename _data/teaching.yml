@@ -1,0 +1,111 @@
+# ENSEIGNEMENT — repris de l'ancienne page (sans volumes horaires, règle éditoriale).
+# Chaque bloc = un établissement / département ; chaque cours peut être relié à un axe ou une plateforme.
+intro:
+  fr: "J'enseigne depuis 2020 au département Réseaux et Télécommunications et au département Informatique de l'IUT de Créteil-Vitry, ainsi qu'au département Ingénierie et Technologies pour la Santé de l'EPISEN. Mes enseignements de réseaux mobiles s'appuient directement sur les plateformes de recherche du laboratoire : Open5GS, OpenAirInterface, srsRAN, la radio logicielle et les cartes USRP entrent progressivement dans les travaux pratiques et les projets étudiants."
+  en: "Since 2020 I have taught in the Networks and Telecommunications and Computer Science departments of IUT de Créteil-Vitry, and in the Health Engineering and Technologies department of EPISEN. My mobile networking courses build directly on the laboratory's research platforms: Open5GS, OpenAirInterface, srsRAN, software-defined radio and USRP boards are progressively brought into lab sessions and student projects."
+
+# Démarche pédagogique (d'après le manuscrit HDR, § 1.5).
+approach:
+  - title: { fr: "Les plateformes de recherche au service de la formation", en: "Research platforms in the classroom" }
+    text:
+      fr: "Les SAÉ, projets tutorés et stages permettent aux étudiants de concevoir, déployer et tester des services de bout en bout sur les mêmes bancs que ceux de la recherche. En SAÉ 5.01, ils comparent Open5GS, OpenAirInterface et srsRAN, déploient un cœur de réseau et des stations radio sur USRP, puis expérimentent la mobilité et le handover entre cellules."
+      en: "SAÉ projects, tutored projects and internships let students design, deploy and test end-to-end services on the same testbeds as research. In SAÉ 5.01 they compare Open5GS, OpenAirInterface and srsRAN, deploy a core network and radio stations on USRP boards, then experiment with mobility and handover between cells."
+  - title: { fr: "Une continuité BUT – master – doctorat", en: "A path from BUT to master's to PhD" }
+    text:
+      fr: "Les SAÉ de BUT introduisent les méthodes expérimentales, les stages de master ou d'école d'ingénieurs les approfondissent sur des questions de recherche, et certaines deviennent des sujets de thèse. Un projet de fin d'études EPISEN sur la QoE par signaux physiologiques s'est ainsi prolongé en doctorat, puis en une plateforme de mesure partagée."
+      en: "BUT projects introduce experimental methods, master's and engineering internships deepen them on research questions, and some become PhD topics. An EPISEN final-year project on physiological QoE thus grew into a PhD, then into a shared measurement platform."
+  - title: { fr: "Former par la recherche", en: "Learning through research" }
+    text:
+      fr: "Les étudiants participent à des revues de littérature, contribuent à des démonstrateurs et à des articles, et présentent leurs travaux lors de journées d'étude ; les doctorants interviennent en tutorat et accompagnent les étudiants sur les plateformes."
+      en: "Students take part in literature reviews, contribute to demonstrators and papers, and present their work at study days; PhD students act as tutors and support students on the platforms."
+
+groups:
+  - id: iut-rt
+    fr: "IUT de Créteil-Vitry — Département Réseaux et Télécommunications"
+    en: "IUT de Créteil-Vitry — Networks and Telecommunications Department"
+    courses:
+      - code: "R4.04"
+        level: { fr: "BUT R&T, 2e année", en: "BUT Networks & Telecom., year 2" }
+        title: { fr: "Réseaux cellulaires (4G–5G)", en: "Cellular Networks (4G–5G)" }
+        format: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+        tools: "srsRAN · Open5GS · GNU Radio · Wireshark"
+        highlight: true
+      - code: "R5.03"
+        level: { fr: "BUT R&T, 3e année", en: "BUT Networks & Telecom., year 3" }
+        title: { fr: "Ingénierie des systèmes télécoms", en: "Telecommunication Systems Engineering" }
+        format: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+        tools: "Radio logicielle · 5G/OAI"
+        tools_en: "Software-defined radio · 5G/OAI"
+        highlight: true
+      - code: "R5.09"
+        level: { fr: "BUT R&T, 3e année", en: "BUT Networks & Telecom., year 3" }
+        title: { fr: "Services multimédias", en: "Multimedia Services" }
+        format: { fr: "Responsable du module · cours, TD, TP — convention avec l'IUT de Villetaneuse", en: "Module leader · lectures, tutorials, labs — in partnership with IUT Villetaneuse" }
+        tools: "Streaming adaptatif · QoS/QoE · protocoles temps réel"
+        tools_en: "Adaptive streaming · QoS/QoE · real-time protocols"
+        highlight: true
+      - code: "R2.06"
+        level: { fr: "BUT R&T, 1re année", en: "BUT Networks & Telecom., year 1" }
+        title: { fr: "Numérisation de l'information", en: "Digital Information Processing" }
+        format: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+      - code: "R3.05"
+        level: { fr: "BUT R&T, 2e année", en: "BUT Networks & Telecom., year 2" }
+        title: { fr: "Chaînes de transmission numériques", en: "Digital Transmission Chains" }
+        format: { fr: "TP", en: "Labs" }
+      - code: "R3.07"
+        level: { fr: "BUT R&T, 2e année", en: "BUT Networks & Telecom., year 2" }
+        title: { fr: "Réseaux d'accès", en: "Access Networks" }
+        format: { fr: "TP", en: "Labs" }
+      - code: "R1.02"
+        level: { fr: "BUT R&T, 1re année", en: "BUT Networks & Telecom., year 1" }
+        title: { fr: "Principes et architecture des réseaux", en: "Network Principles and Architectures" }
+        format: { fr: "TP", en: "Labs" }
+
+  - id: iut-rt-sae
+    fr: "Situations d'apprentissage et d'évaluation (SAÉ) — BUT R&T"
+    en: "Project-based learning and assessment (SAÉ) — BUT Networks & Telecom."
+    courses:
+      - code: "SAÉ 3.01"
+        level: { fr: "BUT R&T, 2e année", en: "BUT Networks & Telecom., year 2" }
+        title: { fr: "Mettre en œuvre un système de transmission", en: "Deploying a Communication System" }
+        format: { fr: "Référent principal", en: "Lead coordinator" }
+        tools: "Radio logicielle (SDR)"
+        tools_en: "Software-defined radio (SDR)"
+      - code: "SAÉ 5.01"
+        level: { fr: "BUT R&T, 3e année", en: "BUT Networks & Telecom., year 3" }
+        title: { fr: "Concevoir, réaliser et présenter une solution technique", en: "Designing, Implementing and Presenting a Technical Solution" }
+        format: { fr: "Référent principal", en: "Lead coordinator" }
+        tools: "Open5GS · OpenAirInterface · srsRAN · USRP · mobilité et handover"
+        tools_en: "Open5GS · OpenAirInterface · srsRAN · USRP · mobility and handover"
+        highlight: true
+
+  - id: iut-info
+    fr: "IUT de Créteil-Vitry — Département Informatique"
+    en: "IUT de Créteil-Vitry — Computer Science Department"
+    courses:
+      - code: ""
+        level: { fr: "BUT Informatique, 1re année", en: "BUT Computer Science, year 1" }
+        title: { fr: "Communication et fonctionnement bas niveau", en: "Low-Level Communication and Computer Architecture" }
+        format: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+
+  - id: episen
+    fr: "EPISEN — Département Ingénierie et Technologies pour la Santé (ITS)"
+    en: "EPISEN — Health Engineering and Technologies Department (ITS)"
+    courses:
+      - code: ""
+        level: { fr: "Cycle ingénieur, 5e année", en: "Engineering programme, year 5" }
+        title: { fr: "Dispositifs embarqués pour la santé", en: "Embedded Systems for Healthcare" }
+        format: { fr: "Cours, TD, TP — pédagogie par projet", en: "Lectures, tutorials, labs — project-based learning" }
+      - code: ""
+        level: { fr: "Cycle ingénieur, 3e année", en: "Engineering programme, year 3" }
+        title: { fr: "Capteurs et signaux physiologiques", en: "Physiological Sensors and Signals" }
+        format: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+
+# Engagement pédagogique au-delà des cours (repris des actualités et responsabilités).
+engagement:
+  - year: "2026"
+    fr: "Animation d'une journée de formation sur l'utilisation de srsRAN dans la pédagogie en BUT R&T (ressource Réseaux cellulaires), ACD 2026, Saint-Malo."
+    en: "Led a training day on using srsRAN in BUT R&T teaching (Cellular Networks module), ACD 2026, Saint-Malo."
+  - year: "2024 –"
+    fr: "Co-responsable du groupe de travail national « parcours ROM » de l'ACD R&T."
+    en: "Co-chair of the national “ROM pathway” working group of the R&T ACD."

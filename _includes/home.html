@@ -1,0 +1,120 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign p = site.data.profile[page.lang] -%}
+{%- assign news_visible = 4 -%}
+{%- assign project_slots = 3 -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <figure class="portrait">
+      <img src="{{ site.author.portrait | relative_url }}" alt="{{ site.author.name }}" width="{{ site.author.portrait_width }}" height="{{ site.author.portrait_height }}" fetchpriority="high">
+    </figure>
+
+    <div class="hero-head">
+      <h1 id="hero-title"><span class="nowrap">{{ site.author.first_name }}</span> {{ site.author.last_name }}</h1>
+      <p class="hero-position">{{ p.position }}{% if p.distinction %}<span class="hero-distinction">{{ p.distinction }}</span>{% endif %}</p>
+    </div>
+
+    <div class="hero-body">
+      <ul class="affiliations">
+        {%- for a in p.affiliations %}
+        <li>{{ a.name }}</li>
+        {%- endfor %}
+      </ul>
+      {%- if p.signature and p.signature != "" %}
+      <p class="hero-signature">{{ p.signature }}</p>
+      {%- endif %}
+      <p class="hero-summary">{{ p.summary }}</p>
+    </div>
+
+    <ul class="profile-links" aria-label="{{ t.contact_label }}">
+      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      {%- for link in site.profiles %}
+      <li><a href="{{ link.url }}" rel="noopener">{{ link.label }}</a></li>
+      {%- endfor %}
+      {%- assign cv_key = "cv_" | append: page.lang -%}
+      {%- assign cv = site.author[cv_key] -%}
+      {%- if cv and cv != "" %}
+      <li><a href="{{ cv | relative_url }}">{{ t.cv }}</a></li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--news" id="{{ page.news_anchor }}" aria-labelledby="news-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="news-title">{{ t.news }}</h2>
+    </header>
+    <ol class="timeline">
+      {%- for n in site.data.news limit: news_visible %}
+      {% include news-item.html item=n %}
+      {%- endfor %}
+    </ol>
+    <p class="section-foot"><a class="more-link" href="{{ page.news_page | relative_url }}">{{ t.news_all }}<span aria-hidden="true"> →</span></a></p>
+  </div>
+</section>
+
+<section class="section" id="{{ page.research_anchor }}" aria-labelledby="research-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="research-title">{{ t.research }}</h2>
+    </header>
+    {% include research-areas.html links=true %}
+  </div>
+</section>
+
+<section class="section" id="{{ page.projects_anchor }}" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <h2 id="projects-title">{{ t.projects }}</h2>
+      <a class="more-link" href="{{ site.data.navigation[3][page.lang].url | relative_url }}">{{ t.projects_all }}<span aria-hidden="true"> →</span></a>
+    </header>
+    <ul class="project-list">
+      {%- assign shown = 0 %}
+      {%- for pr in site.data.projects %}
+      {%- if pr.featured and pr.draft != true and pr.category == "funded" and shown < project_slots %}
+      {%- assign shown = shown | plus: 1 %}
+      <li>{% include project.html item=pr kind="project" mode="summary" %}</li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="publications" aria-labelledby="pubs-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <h2 id="pubs-title">{{ t.publications }}</h2>
+      <a class="more-link" href="{{ site.data.navigation[2][page.lang].url | relative_url }}">{{ t.publications_all }}<span aria-hidden="true"> →</span></a>
+    </header>
+    <ol class="pub-list pub-list--compact">
+      {%- for pub in site.data.publications %}{% if pub.selected %}
+      {% include pub-item.html pub=pub compact=true %}
+      {%- endif %}{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="{{ page.career_anchor }}" aria-labelledby="career-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="career-title">{{ t.career }}</h2>
+    </header>
+    <ol class="career">
+      {%- for step in p.career %}
+      <li class="career-step{% if forloop.last %} is-current{% endif %}">
+        <p class="career-period">{% if step.period and step.period != "" %}{{ step.period }}{% else %}<span aria-hidden="true">—</span>{% endif %}</p>
+        <h3 class="career-role">{{ step.role }}</h3>
+        <p class="career-place">{{ step.place }}</p>
+        {%- if step.thesis and step.thesis != "" %}
+        <details class="career-thesis">
+          <summary>{{ t.thesis_label }}</summary>
+          <p><em>{{ step.thesis }}</em></p>
+          {%- if step.supervision and step.supervision != "" %}<p>{{ step.supervision }}</p>{% endif %}
+        </details>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

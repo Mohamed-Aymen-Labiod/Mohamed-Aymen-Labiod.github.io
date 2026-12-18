@@ -1,0 +1,211 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+{%- assign pubs_url = site.data.navigation[2][L].url -%}
+{%- assign projects_url = site.data.navigation[3][L].url -%}
+{%- assign sup_url = site.data.navigation[4][L].url -%}
+{%- assign platforms_url = site.data.navigation[7][L].url -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.research_page_title }}</h1>
+    <p class="page-signature">{{ site.data.profile[L].signature }}</p>
+    <p class="page-lead">{{ t.research_intro }}</p>
+    {%- assign prog = site.data.research_programme %}
+    <blockquote class="central-question">
+      <p class="label-heading">{{ t.central_question }}</p>
+      <p>{{ prog.central_question[L] }}</p>
+    </blockquote>
+    <p class="page-note">{{ t.research_hdr }}</p>
+  </div>
+</header>
+
+{%- comment -%} Schéma d'ensemble : domaines / axes / socle expérimental {%- endcomment -%}
+<section class="section section--tight" aria-labelledby="map-title">
+  <div class="container">
+    <h2 id="map-title" class="label-heading">{{ t.research_map }}</h2>
+    <figure class="research-map">
+      <div class="map-band map-band--domains">
+        <span class="map-band-label">{{ t.domains }}</span>
+        <ul>{% for d in site.data.application_domains %}<li>{{ d[L].title }}</li>{% endfor %}</ul>
+      </div>
+      <ol class="map-axes">
+        {%- for a in site.data.research_axes %}
+        <li>
+          <a href="#{{ a.id }}">
+            <span class="map-axis-number">{{ a.number }}</span>
+            <span class="map-axis-title">{{ a[L].title }}</span>
+            <span class="map-axis-keywords">{{ a.keywords[L] | join: " · " }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+      <div class="map-band map-band--platforms">
+        <span class="map-band-label">{{ t.platforms_label }}</span>
+        <ul>{% for pf in site.data.platforms %}{% unless pf.draft %}<li><a href="{{ platforms_url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[L] }}</a></li>{% endunless %}{% endfor %}</ul>
+      </div>
+      <figcaption>{{ t.research_map_caption }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+{%- for a in site.data.research_axes %}
+{%- assign ax = a[L] %}
+<section class="section axis-section" id="{{ a.id }}" aria-labelledby="{{ a.id }}-title">
+  <div class="container axis-grid">
+    <div class="axis-main">
+      <p class="axis-number axis-number--large">{{ t.axis_label }} {{ a.number }}</p>
+      <h2 id="{{ a.id }}-title" class="axis-title">{{ ax.title }}</h2>
+      {%- if ax.question %}
+      <p class="axis-question"><span class="visually-hidden">{{ t.research_question }} : </span>{{ ax.question }}</p>
+      {%- endif %}
+      <p class="axis-summary">{{ ax.summary }}</p>
+      {%- if a.keywords[L].size > 0 %}
+      <ul class="keyword-list">{% for k in a.keywords[L] %}<li>{{ k }}</li>{% endfor %}</ul>
+      {%- endif %}
+
+      {%- if a.contributions.size > 0 %}
+      <h3 class="block-title">{{ t.contributions }}</h3>
+      <ol class="contribution-list">
+        {%- for c in a.contributions %}
+        <li>
+          <p>{{ c[L] }}</p>
+          {%- if c.pubs.size > 0 %}
+          <p class="contribution-refs">
+            {%- for pid in c.pubs %}{% for pub in site.data.publications %}{% if pub.id == pid %}
+            {%- assign first = pub.authors | split: ", " | first | split: " (" | first %}
+            <a href="{{ pubs_url | append: '#' | append: pub.id | relative_url }}" title="{{ pub.title | xml_escape }}">{{ first }}{% if pub.authors contains "," %} et al.{% endif %}, {{ pub.year }}</a>
+            {%- endif %}{% endfor %}{% endfor %}
+          </p>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+
+      {%- if a.ongoing.size > 0 %}
+      <h3 class="block-title">{{ t.ongoing }}</h3>
+      <ul class="ongoing-list">
+        {%- for o in a.ongoing %}
+        <li>
+          <p>{{ o[L] }}</p>
+          <p class="contribution-refs">
+            {%- for sid in o.students %}{% for s in site.data.supervision.phd %}{% if s.id == sid and s.draft != true %}<a href="{{ sup_url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{% endif %}{% endfor %}{% endfor %}
+            {%- for prid in o.projects %}{% for pr in site.data.projects %}{% if pr.id == prid and pr.draft != true %}<a href="{{ projects_url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a>{% endif %}{% endfor %}{% endfor %}
+          </p>
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+
+      {%- if a.perspectives.size > 0 %}
+      <h3 class="block-title block-title--perspective">{{ t.perspectives }} <span class="block-tag">{{ t.not_yet_shown }}</span></h3>
+      <ul class="perspective-list">
+        {%- for p in a.perspectives %}<li>{{ p[L] }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+
+    <aside class="axis-aside" aria-label="{{ ax.title }}">
+      {%- capture students -%}{%- for s in site.data.supervision.phd -%}{%- if s.draft != true and s.axes contains a.id -%}<li><a href="{{ sup_url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a> <span class="aside-meta">{% if s.status == "defended" %}{% if s.defense.year %}{{ s.defense.year }}{% else %}{{ t.defended_short }}{% endif %}{% else %}{{ t.status_labels.ongoing | downcase }}{% endif %}</span></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      {%- assign students = students | strip -%}
+      {%- if students != "" %}
+      <h3 class="label-heading">{{ t.related_students }}</h3>
+      <ul class="aside-list">{{ students }}</ul>
+      {%- endif %}
+
+      {%- capture projs -%}{%- for pr in site.data.projects -%}{%- if pr.draft != true and pr.axes contains a.id -%}<li><a href="{{ projects_url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a> <span class="aside-meta">{{ pr.funding[L] }}</span></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      {%- assign projs = projs | strip -%}
+      {%- if projs != "" %}
+      <h3 class="label-heading">{{ t.related_projects }}</h3>
+      <ul class="aside-list">{{ projs }}</ul>
+      {%- endif %}
+
+      {%- capture pfs -%}{%- for pf in site.data.platforms -%}{%- if pf.draft != true and pf.axes contains a.id -%}<li><a href="{{ platforms_url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[L] }}</a></li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      {%- assign pfs = pfs | strip -%}
+      {%- if pfs != "" %}
+      <h3 class="label-heading">{{ t.related_platforms }}</h3>
+      <ul class="aside-list">{{ pfs }}</ul>
+      {%- endif %}
+
+      {%- assign n = 0 -%}{%- for pub in site.data.publications -%}{%- if pub.axes contains a.id -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor %}
+      <p class="aside-more"><a href="{{ pubs_url | append: '?axe=' | append: a.id | relative_url }}">{{ t.pubs_title }} — {{ t.axis_label | downcase }} {{ a.number }} ({{ n }})<span aria-hidden="true"> →</span></a></p>
+    </aside>
+  </div>
+</section>
+{%- endfor %}
+
+{%- comment -%} Programme de recherche — perspectives {%- endcomment -%}
+<section class="section section--programme" id="{{ t.programme_anchor }}" aria-labelledby="programme-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="programme-title">{{ t.programme_title }}</h2>
+      <p class="section-lead">{{ site.data.research_programme.vision[L] }}</p>
+    </header>
+    <ol class="programme-list">
+      {%- for pr in site.data.research_programme.programmes %}
+      {%- assign d = pr[L] %}
+      <li class="programme">
+        <p class="programme-role">{{ d.role }}</p>
+        <h3>{{ d.title }}</h3>
+        <dl class="horizons">
+          {%- for h in d.horizons %}
+          <div><dt>{{ h.label }}</dt><dd>{{ h.text }}</dd></div>
+          {%- endfor %}
+        </dl>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{%- comment -%} Tableau des relations {%- endcomment -%}
+<section class="section" id="relations" aria-labelledby="relations-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="relations-title">{{ t.relations_title }}</h2>
+      <p class="section-lead">{{ t.relations_caption }}</p>
+    </header>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{{ t.relations_caption }}">
+      <table class="relations">
+        <thead>
+          <tr>
+            <th scope="col">{{ t.relations_entity }}</th>
+            <th scope="col">{{ t.relations_type }}</th>
+            {%- for a in site.data.research_axes %}
+            <th scope="col" class="rel-axis"><abbr title="{{ a[L].title }}">{{ a.number }}</abbr></th>
+            {%- endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for pr in site.data.projects %}{% if pr.draft != true %}
+          <tr>
+            <th scope="row"><a href="{{ projects_url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a></th>
+            <td class="rel-type">{{ t.type_project }}{% if pr.category == "submitted" %} ({{ t.status_labels.submitted | downcase }}){% endif %}</td>
+            {%- for a in site.data.research_axes %}
+            <td class="rel-cell">{% if pr.axes contains a.id %}<span class="rel-dot" aria-hidden="true"></span><span class="visually-hidden">{{ t.relations_yes }} {{ a.number }}</span>{% endif %}</td>
+            {%- endfor %}
+          </tr>
+          {%- endif %}{% endfor %}
+          {%- for s in site.data.supervision.phd %}{% if s.draft != true %}
+          <tr>
+            <th scope="row"><a href="{{ sup_url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a></th>
+            <td class="rel-type">{{ t.type_phd }}{% if s.status == "defended" %} ({% if s.defense.year %}{{ s.defense.year }}{% else %}{{ t.defended_short }}{% endif %}){% else %} ({{ t.status_labels.ongoing | downcase }}){% endif %}</td>
+            {%- for a in site.data.research_axes %}
+            <td class="rel-cell">{% if s.axes contains a.id %}<span class="rel-dot" aria-hidden="true"></span><span class="visually-hidden">{{ t.relations_yes }} {{ a.number }}</span>{% endif %}</td>
+            {%- endfor %}
+          </tr>
+          {%- endif %}{% endfor %}
+          {%- for pf in site.data.platforms %}{% if pf.draft != true %}
+          <tr>
+            <th scope="row"><a href="{{ platforms_url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[L] }}</a></th>
+            <td class="rel-type">{{ t.type_platform }}</td>
+            {%- for a in site.data.research_axes %}
+            <td class="rel-cell">{% if pf.axes contains a.id %}<span class="rel-dot" aria-hidden="true"></span><span class="visually-hidden">{{ t.relations_yes }} {{ a.number }}</span>{% endif %}</td>
+            {%- endfor %}
+          </tr>
+          {%- endif %}{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

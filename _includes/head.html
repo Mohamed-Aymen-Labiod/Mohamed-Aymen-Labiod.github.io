@@ -1,0 +1,57 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign page_title = page.title | append: " — " | append: site.author.name -%}
+{%- if page.title == nil or page.title == "" -%}{%- assign page_title = site.author.name -%}{%- endif -%}
+{%- assign canonical = page.url | replace: "/index.html", "/" | absolute_url -%}
+{%- if page.permalink_canonical -%}{%- assign canonical = page.permalink_canonical | absolute_url -%}{%- endif -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page.description | strip | xml_escape }}">
+<meta name="author" content="{{ site.author.name }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if page.alternate_fr and page.alternate_en %}
+<link rel="alternate" hreflang="fr" href="{{ page.alternate_fr | replace: '/index.html', '/' | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ page.alternate_fr | replace: '/index.html', '/' | absolute_url }}">
+{%- endif %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFBFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1724" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page.description | strip | xml_escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta property="og:image" content="{{ site.author.portrait | absolute_url }}">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<script>
+/* Thème appliqué avant l'affichage, pour éviter un flash de couleur. */
+(function () {
+  var d = document.documentElement, saved = null;
+  d.className = d.className.replace('no-js', 'js');
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') d.setAttribute('data-theme', saved);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author.name | jsonify }},
+  "jobTitle": {{ site.data.profile[page.lang].position | jsonify }},
+  "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
+  "image": {{ site.author.portrait | absolute_url | jsonify }},
+  "url": {{ site.url | append: "/" | jsonify }},
+  "affiliation": [
+    { "@type": "CollegeOrUniversity", "name": "Université Paris-Est Créteil" },
+    { "@type": "Organization", "name": "LISSI (EA 3956)" }
+  ],
+  "sameAs": [{% for p in site.profiles %}{{ p.url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>

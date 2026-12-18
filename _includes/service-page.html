@@ -1,0 +1,38 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+{%- assign S = site.data.service -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.service_title }}</h1>
+    <p class="page-lead">{{ t.service_intro }}</p>
+    {%- if S.memberships.size > 0 %}
+    <p class="page-links"><span class="page-links-label">{{ t.memberships }}</span>{% for m in S.memberships %} <span>{{ m[L] }}</span>{% endfor %}</p>
+    {%- endif %}
+  </div>
+</header>
+
+{%- for g in S.groups %}
+{%- capture items -%}
+  {%- for it in g.items -%}{%- if it.draft != true -%}
+  <li class="service-item">
+    <p class="service-period">{{ it.period[L] }}</p>
+    <div>
+      <p class="service-title">{{ it.title[L] }}</p>
+      {%- if it.detail[L] %}<p class="service-detail">{{ it.detail[L] }}</p>{% endif %}
+    </div>
+  </li>
+  {%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- assign items = items | strip -%}
+{%- if items != "" %}
+<section class="section{% if forloop.first %} section--tight{% endif %}" aria-labelledby="sg-{{ g.id }}">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="sg-{{ g.id }}">{{ g[L] }}</h2>
+    </header>
+    <ul class="service-list">{{ items }}</ul>
+  </div>
+</section>
+{%- endif %}
+{%- endfor %}

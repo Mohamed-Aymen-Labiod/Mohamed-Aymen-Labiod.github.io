@@ -1,0 +1,64 @@
+# Identité, affiliations, signature, présentation et parcours.
+# « summary » est PROVISOIRE : rédigé à partir du site et des données confirmées,
+# à remplacer par la biographie définitive fournie par M.-A. Labiod.
+fr:
+  position: "Maître de conférences"
+  distinction: "IEEE Senior Member"
+  affiliations:
+    - name: "Université Paris-Est Créteil (UPEC)"
+    - name: "IUT de Créteil-Vitry — Département Réseaux et Télécommunications"
+    - name: "Laboratoire LISSI (EA 3956) — Équipe CIR"
+  signature: "Réseaux critiques adaptatifs et de confiance"
+  summary: >-
+    Mes recherches portent sur les réseaux de communication au service d'usages critiques —
+    santé connectée, transport intelligent, agriculture. Elles s'organisent en trois axes :
+    l'orchestration de réseaux dynamiques et multi-accès, la qualité d'expérience estimée par
+    l'informatique affective, et la sécurité collaborative. J'ai co-encadré quatre thèses soutenues,
+    j'en co-encadre trois en cours, et j'assure la coordination internationale du projet MED-EDGE-AI,
+    sélectionné par le programme PRIMA en 2026.
+  # Parcours, du plus ancien au plus récent (chronologie de gauche à droite).
+  career:
+    - period: "2015"
+      role: "Master Télécommunications, Réseaux et Multimédia"
+      place: "Major de promotion · stage de fin d'études à l'IEMN (UPHF) sur une bourse d'excellence"
+    - period: "2016 – 2019"
+      role: "Doctorat, en cotutelle internationale"
+      place: "Université Polytechnique Hauts-de-France — IEMN-DOAE (UMR CNRS 8520)"
+      thesis: "Contribution à l'amélioration des transmissions vidéo dans les réseaux ad-hoc véhiculaires (VANET)"
+      supervision: "Direction : Pr François-Xavier Coudoux · Supervision : Dr Mohamed Gharbi"
+    - period: "2018 – 2020"
+      role: "Attaché temporaire d'enseignement et de recherche"
+      place: "INSA Hauts-de-France, puis IUT de Valenciennes"
+    - period: "depuis 2020"
+      role: "Maître de conférences"
+      place: "Université Paris-Est Créteil — IUT de Créteil-Vitry, LISSI"
+en:
+  position: "Associate Professor"
+  distinction: "IEEE Senior Member"
+  affiliations:
+    - name: "Université Paris-Est Créteil (UPEC)"
+    - name: "IUT de Créteil-Vitry — Networks and Telecommunications Department"
+    - name: "LISSI Laboratory (EA 3956) — CIR Team"
+  signature: "Adaptive and Trustworthy Networks for Critical Services"
+  summary: >-
+    My research addresses communication networks serving critical uses — connected healthcare,
+    intelligent transportation, agriculture. It is organised in three areas: the orchestration of
+    dynamic, multi-access networks; quality of experience estimated through affective computing;
+    and collaborative security. I have co-supervised four defended PhD theses, currently co-supervise
+    three more, and act as international coordinator of the MED-EDGE-AI project, selected by the
+    PRIMA programme in 2026.
+  career:
+    - period: "2015"
+      role: "M.Sc. in Telecommunications, Networks and Multimedia"
+      place: "Valedictorian · final-year internship at IEMN (UPHF) on an excellence scholarship"
+    - period: "2016 – 2019"
+      role: "PhD, joint international programme"
+      place: "Université Polytechnique Hauts-de-France — IEMN-DOAE (UMR CNRS 8520)"
+      thesis: "Contribution to the improvement of video transmissions in vehicular ad-hoc networks (VANETs)"
+      supervision: "Supervised by Prof. François-Xavier Coudoux and Dr. Mohamed Gharbi"
+    - period: "2018 – 2020"
+      role: "Temporary Lecturer and Researcher (ATER)"
+      place: "INSA Hauts-de-France, then IUT de Valenciennes"
+    - period: "since 2020"
+      role: "Associate Professor"
+      place: "Université Paris-Est Créteil — IUT de Créteil-Vitry, LISSI"

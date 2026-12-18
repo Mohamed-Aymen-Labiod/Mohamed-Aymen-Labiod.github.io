@@ -1,0 +1,26 @@
+# Menu principal. Les URL historiques sont conservées.
+# « key » sert à marquer la page active (champ « nav » de l'en-tête YAML des pages).
+- key: about
+  fr: { label: "Accueil", url: "/index.html" }
+  en: { label: "About", url: "/index-en.html" }
+- key: research
+  fr: { label: "Recherche", url: "/research.html" }
+  en: { label: "Research", url: "/research-en.html" }
+- key: publications
+  fr: { label: "Publications", url: "/publications.html" }
+  en: { label: "Publications", url: "/publications-en.html" }
+- key: projects
+  fr: { label: "Projets", url: "/projects.html" }
+  en: { label: "Projects", url: "/projects-en.html" }
+- key: supervision
+  fr: { label: "Encadrement", url: "/supervision.html" }
+  en: { label: "Supervision", url: "/supervision-en.html" }
+- key: teaching
+  fr: { label: "Enseignement", url: "/teaching.html" }
+  en: { label: "Teaching", url: "/teaching-en.html" }
+- key: service
+  fr: { label: "Responsabilités", url: "/responsibilities.html" }
+  en: { label: "Academic Service", url: "/responsibilities-en.html" }
+- key: platforms
+  fr: { label: "Plateformes", url: "/software.html" }
+  en: { label: "Platforms", url: "/software-en.html" }

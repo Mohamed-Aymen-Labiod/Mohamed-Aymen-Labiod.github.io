@@ -1,0 +1,428 @@
+# PUBLICATIONS — source unique (page Publications, accueil, recherche, encadrement).
+# Ordre conseillé : du plus récent au plus ancien ; la page trie par année.
+#
+# Schéma d'une entrée :
+#   - id: auteur-annee-motcle          # identifiant unique, réutilisé par projects.yml, research_axes.yml…
+#     type: journal                    # journal | conference | workshop | book | edited | preprint | other
+#     year: 2026
+#     authors: "Chu, Labiod, Augustin, Mellouk"   # « Labiod » est mis en évidence
+#     title: "..."
+#     venue: "IEEE Communications Surveys & Tutorials"
+#     details: "vol. 28, pp. 6727–6756"           # facultatif
+#     location: { fr: "Pise, Italie", en: "Pisa, Italy" }   # facultatif (conférences)
+#     rank: "Q1"                       # facultatif
+#     impact: "46.7"                   # facultatif, conservé mais NON affiché (valeur annuelle, varie selon la source)
+#     doi: ""                          # facultatif → lien https://doi.org/…
+#     url: ""                          # facultatif, lien complémentaire (arXiv, éditeur…)
+#     note: { fr: "", en: "" }         # facultatif
+#     axes: [axe-01]                   # axes de recherche (research_axes.yml)
+#     students: []                     # doctorants co-auteurs (supervision.yml)
+#     selected: true                   # mise en avant sur l'accueil
+#
+# Sources : ancienne page publications.html, manuscrit HDR (septembre 2026) ; DOI ajoutés
+# uniquement lorsqu'ils ont été vérifiés (IEEE Xplore, ACM DL, arXiv).
+# Les manuscrits en cours d'évaluation ne sont pas listés.
+
+# ---------------------------------------------------------------- Revues ----
+- id: chu2026comst
+  type: journal
+  year: 2026
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "Adopting Multi-RAT Communication in Healthcare Internet of Things: Taxonomies, Open Issues, and Research Directions"
+  venue: "IEEE Communications Surveys & Tutorials"
+  details: "vol. 28, pp. 6727–6756"
+  rank: "Q1"
+  impact: "46.7"
+  doi: "10.1109/COMST.2026.3712084"
+  axes: [axe-01]
+  students: [chu]
+  selected: true
+
+- id: senova2026neurocomputing
+  type: journal
+  year: 2026
+  authors: "Senova, Palfi, Cretenoud, Bègue, Labiod, Mellouk et al."
+  title: "Real-time and Personalized dry EEG Neurofeedback Increased Students' Attention During Online Teaching"
+  venue: "Neurocomputing"
+  details: "vol. 664, 132045"
+  rank: "Q1"
+  impact: "6.1"
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: chu2025tvt
+  type: journal
+  year: 2025
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "A Self-Manageable Network Infrastructure Towards Supporting Healthcare Transport Communication"
+  venue: "IEEE Transactions on Vehicular Technology"
+  details: "vol. 74(3), pp. 4639–4655"
+  rank: "Q1"
+  impact: "6.1"
+  axes: [axe-01]
+  students: [chu]
+  selected: true
+
+- id: chelghoum2025comnet
+  type: journal
+  year: 2025
+  authors: "Chelghoum, Bendiab, Benmohammed, Labiod, Bousalem, Mellouk"
+  title: "Securing 6G-enabled V2X communications: A blockchain-enabled collaborative intrusion detection framework with reinforcement learning"
+  venue: "Computer Networks"
+  details: "vol. 270, 111568"
+  rank: "Q1"
+  impact: "4.4"
+  axes: [axe-03]
+  students: [chelghoum]
+  selected: true
+
+- id: elhachi2025comnet
+  type: journal
+  year: 2025
+  authors: "Elhachi, Labiod, Boumehrez, Redadaa"
+  title: "Enhancing Real-Time Mobile Health Video Streams: A Cross-Layer Region-of-Interest Based Approach"
+  venue: "Computer Networks"
+  details: "vol. 257, 111014"
+  rank: "Q1"
+  impact: "4.4"
+  axes: [axe-01]
+  students: [elhachi]
+  selected: false
+
+- id: chu2025jnsm
+  type: journal
+  year: 2025
+  authors: "Chu, Labiod, Augustin, Mathialahan, Mellouk"
+  title: "Empirical Evaluation of QUIC-Based Software-Defined Service Migration in MEC over 5G Networks"
+  venue: "Journal of Network and Systems Management"
+  details: "33(2)"
+  rank: "Q1"
+  impact: "4.1"
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: namani2025electronics
+  type: journal
+  year: 2025
+  authors: "Namani, Reghioua, Bendiab, Labiod, Shiaeles"
+  title: "DeepGuard: Identification and Attribution of AI-Generated Synthetic Images"
+  venue: "Electronics"
+  details: "14(4), 665"
+  rank: "Q1"
+  impact: "2.6"
+  axes: [axe-03]
+  selected: false
+
+- id: elhachi2024ijcs
+  type: journal
+  year: 2024
+  authors: "Elhachi, Boumehrez, Labiod, Redadaa, Mellouk"
+  title: "Smart cross-layer approach to multi-access terrestrial and non-terrestrial networks (NTNs): Real-time mobile-health use case"
+  venue: "International Journal of Communication Systems (Wiley)"
+  details: "e5941"
+  rank: "Q2"
+  axes: [axe-01]
+  students: [elhachi]
+  selected: false
+
+- id: begue2023commag
+  type: journal
+  year: 2023
+  authors: "Bègue, Labiod, Mellouk"
+  title: "New Approach for an Affective Computing-Driven Quality of Experience (QoE) Prediction"
+  venue: "IEEE Communications Magazine"
+  details: "vol. 61(10), pp. 54–60"
+  rank: "Q1"
+  impact: "10.9"
+  url: "https://arxiv.org/abs/2311.02647"
+  axes: [axe-02]
+  students: [begue]
+  selected: true
+
+- id: labiod2019vehcom
+  type: journal
+  year: 2019
+  authors: "Labiod, Gharbi, Coudoux, Corlay, Doghmane"
+  title: "Enhanced adaptive cross-layer scheme for low latency HEVC streaming over vehicular ad-hoc networks (VANETs)"
+  venue: "Vehicular Communications"
+  details: "vol. 15, pp. 28–39"
+  rank: "Q1"
+  impact: "8.4"
+  axes: [axe-01]
+  selected: false
+
+- id: labiod2019aeu
+  type: journal
+  year: 2019
+  authors: "Labiod, Gharbi, Coudoux, Corlay, Doghmane"
+  title: "Cross-layer scheme for low latency multiple description video streaming over Vehicular Ad-hoc NETworks (VANETs)"
+  venue: "International Journal of Electronics and Communications (AEÜ)"
+  details: "vol. 104, pp. 23–34"
+  rank: "Q1"
+  impact: "3.2"
+  axes: [axe-01]
+  selected: false
+
+# --------------------------------------------------------------- Ouvrage ----
+- id: chu2025book
+  type: book
+  year: 2025
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "Software-defined Infrastructure: A Novel Concept of Advanced Network Infrastructure"
+  venue: "ISTE Ltd / John Wiley & Sons"
+  details: "208 p., ISBN 978-1-83669-053-5"
+  note:
+    fr: "Gestion d'infrastructures réseau pour l'IoT en e-santé : SDN, 5G/6G, Edge Computing, multipath. Issu de la thèse de T.-T. Chu (UPEC, 2023)."
+    en: "Network infrastructure management for eHealth IoT: SDN, 5G/6G, Edge Computing, multipath. Based on T.-T. Chu's PhD (UPEC, 2023)."
+  axes: [axe-01]
+  students: [chu]
+  selected: true
+
+# ---------------------------------------------------------- Conférences ----
+- id: labiod2026icc
+  type: conference
+  year: 2026
+  authors: "Labiod, Bendiab"
+  title: "Experimental Evaluation of Blockchain-Based Collaborative Intrusion Detection on a Virtual 5G Testbed"
+  venue: "IEEE International Conference on Communications (ICC 2026)"
+  location: { fr: "Glasgow, Royaume-Uni", en: "Glasgow, United Kingdom" }
+  doi: "10.1109/ICC59461.2026.11587267"
+  axes: [axe-03]
+  selected: false
+
+- id: begue2025globecom
+  type: conference
+  year: 2025
+  authors: "Bègue, Labiod, Mellouk"
+  title: "Advancing Quality of Experience Prediction for Next-Generation Networks via Multimodal Physiological Data and Ensemble Learning"
+  venue: "IEEE GLOBECOM 2025"
+  location: { fr: "Taipei, Taïwan", en: "Taipei, Taiwan" }
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: heroucha2025icc
+  type: conference
+  year: 2025
+  authors: "Heroucha, Derradji, Abreu, Labiod, Mellouk"
+  title: "Quality of Experience Based Trustworthiness for LLMs: New Approach and Use Case"
+  venue: "IEEE ICC 2025"
+  location: { fr: "Montréal, Canada", en: "Montréal, Canada" }
+  axes: [axe-02, axe-03]
+  selected: false
+
+- id: perales2025csr
+  type: conference
+  year: 2025
+  authors: "Perales, Verdy-Ricard, Labiod, Bendiab, Chenoune"
+  title: "Federated Learning for Securing Medical Imaging Against Deepfakes in 6G Smart Hospitals"
+  venue: "IEEE International Conference on Cyber Security and Resilience (CSR 2025)"
+  location: { fr: "La Canée, Grèce", en: "Chania, Greece" }
+  axes: [axe-03]
+  selected: false
+
+- id: chu2024hpsr
+  type: conference
+  year: 2024
+  authors: "Chu, Augustin, Labiod, Mellouk"
+  title: "Software-defined Service Migration: Towards a Seamless and Transparent Network for Healthcare Transport Communication"
+  venue: "IEEE HPSR 2024"
+  location: { fr: "Pise, Italie", en: "Pisa, Italy" }
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: chelghoum2024hpsr
+  type: conference
+  year: 2024
+  authors: "Chelghoum, Bendiab, Labiod, Benmohammed, Shiaeles, Mellouk"
+  title: "Blockchain and AI for Collaborative Intrusion Detection in 6G-enabled IoT Networks"
+  venue: "IEEE HPSR 2024"
+  location: { fr: "Pise, Italie", en: "Pisa, Italy" }
+  doi: "10.1109/HPSR62440.2024.10635989"
+  axes: [axe-03]
+  students: [chelghoum]
+  selected: false
+
+- id: elhachi2024iwt
+  type: workshop
+  year: 2024
+  authors: "Elhachi, Boumehrez, Labiod, Redadaa"
+  title: "Real time video transmission with terrestrial and non-terrestrial Networks"
+  venue: "1st International Workshop on Telecommunications (IWT'2024)"
+  location: { fr: "Guelma, Algérie", en: "Guelma, Algeria" }
+  axes: [axe-01]
+  students: [elhachi]
+  selected: false
+
+- id: elhachi2024iceeca
+  type: conference
+  year: 2024
+  authors: "Elhachi, Boumehrez, Labiod, Sahour, Redadaa"
+  title: "Comparative Analysis of QUIC, Unreliable QUIC, and MPQUIC for Video Streaming in VANETs"
+  venue: "ICEECA 2024"
+  location: { fr: "Khenchela, Algérie", en: "Khenchela, Algeria" }
+  axes: [axe-01]
+  students: [elhachi]
+  selected: false
+
+- id: begue2023globecom
+  type: conference
+  year: 2023
+  authors: "Bègue, Labiod, Mellouk"
+  title: "A Multi-Task Approach for Real-Time Quality of Experience Factors Prediction from Physiological Data"
+  venue: "IEEE GLOBECOM 2023"
+  location: { fr: "Kuala Lumpur, Malaisie", en: "Kuala Lumpur, Malaysia" }
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: chu2023wcnc
+  type: conference
+  year: 2023
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "GADaM on the road — Smart Approach to Multi-Access Networks: Analytical and Practical Evaluation in Various Urban Mobile Environments"
+  venue: "IEEE WCNC 2023"
+  location: { fr: "Glasgow, Royaume-Uni", en: "Glasgow, United Kingdom" }
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: diakhate2022soict
+  type: conference
+  year: 2022
+  authors: "Diakhate, Chu, Labiod, Augustin, Tran, Mellouk"
+  title: "Experimental Evaluation of Multiple Multipath Schedulers over Various Urban Mobile Environments"
+  venue: "SoICT 2022 — 11th International Symposium on Information and Communication Technology (ACM)"
+  details: "pp. 201–207"
+  location: { fr: "Hanoï, Viêt Nam", en: "Hanoi, Vietnam" }
+  doi: "10.1145/3568562.3568655"
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: chu2022icc
+  type: conference
+  year: 2022
+  authors: "Chu, Labiod, Tran, Mellouk"
+  title: "GADaM: Generic Adaptive Deep-learning-based Multipath Scheduler Selector for Dynamic Heterogeneous Environment"
+  venue: "IEEE ICC 2022"
+  details: "pp. 4908–4913"
+  location: { fr: "Séoul, Corée du Sud", en: "Seoul, South Korea" }
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: zeghlache2022ifac
+  type: conference
+  year: 2022
+  authors: "Zeghlache, Labiod, Mellouk"
+  title: "Driver vigilance estimation with Bayesian LSTM Auto-encoder and XGBoost using EEG/EOG data"
+  venue: "6th IFAC Symposium on Telematics Applications"
+  details: "pp. 89–94"
+  location: { fr: "Nancy, France", en: "Nancy, France" }
+  axes: [axe-02]
+  selected: false
+
+# --------------------------------------------------- Édition scientifique ----
+- id: mellouk2024electronics-si
+  type: edited
+  year: 2024
+  authors: "Mellouk, Labiod (éditeurs invités / guest editors)"
+  title: "Special Issue “Wireless Networks and Resources Management”"
+  venue: "Electronics (MDPI, ISSN 2079-9292)"
+  rank: "Q1"
+  axes: [axe-01]
+  selected: false
+
+# ------------------------------------------------------------- Préprint ----
+- id: labiod2023arxiv
+  type: preprint
+  year: 2023
+  authors: "Labiod, Gharbi, Coudoux, Corlay"
+  title: "Region of Interest (ROI) based adaptive cross-layer system for real-time video streaming over Vehicular Ad-hoc Networks (VANETs)"
+  venue: "arXiv (cs.CV)"
+  details: "arXiv:2311.02656"
+  url: "https://arxiv.org/abs/2311.02656"
+  axes: [axe-01]
+  selected: false
+
+# ----------------------------------------- Autres communications (nationales, bulletins) ----
+- id: begue2024newsletter
+  type: other
+  year: 2024
+  authors: "Bègue, Labiod, Mellouk"
+  title: "User-Centric QoE Prediction through Affective Computing and Machine Learning"
+  venue: "IEEE ComSoc TC-CSR Newsletter"
+  details: "vol. 5, issue 1"
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: begue2024cnriut
+  type: other
+  year: 2024
+  authors: "Bègue, Labiod, Mellouk"
+  title: "Approche basée sur l'électrocardiographie pour une étude statistique de l'attention et de la qualité d'expérience utilisateur"
+  venue: "CNRIUT 2024"
+  location: { fr: "Mulhouse", en: "Mulhouse, France" }
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: chu2023sagip
+  type: other
+  year: 2023
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "Towards a flexible, responsive and adaptive network infrastructure in crisis context"
+  venue: "1er Congrès annuel SAGIP 2023"
+  location: { fr: "Marseille", en: "Marseille, France" }
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: begue2023sagip
+  type: other
+  year: 2023
+  authors: "Bègue, Labiod, Mellouk"
+  title: "Prédiction de qualité d'expérience (QoE) basée sur les signaux physiologiques pour les technologies multimédia de nouvelle génération"
+  venue: "1er Congrès annuel SAGIP 2023"
+  location: { fr: "Marseille", en: "Marseille, France" }
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: chu2022newsletter
+  type: other
+  year: 2022
+  authors: "Chu, Labiod, Augustin, Mellouk"
+  title: "Multi-Access Networks Management in Dynamic Heterogeneous Environment"
+  venue: "IEEE ComSoc TC-CSR Newsletter"
+  details: "vol. 3, issue 1"
+  axes: [axe-01]
+  students: [chu]
+  selected: false
+
+- id: begue2022cnriut
+  type: other
+  year: 2022
+  authors: "Bègue, Labiod, Mellouk"
+  title: "Analyse statistique pilotée par la QoE sur des données encéphalographiques"
+  venue: "CNRIUT 2022"
+  location: { fr: "Roanne", en: "Roanne, France" }
+  axes: [axe-02]
+  students: [begue]
+  selected: false
+
+- id: labiod2021coresa
+  type: other
+  year: 2021
+  authors: "Labiod, Gharbi, Coudoux, Corlay"
+  title: "A Region of Interest (ROI) based cross-layer system for low latency video streaming over Vehicular Ad-hoc Networks (VANETs)"
+  venue: "CORESA 2021"
+  location: { fr: "Nice", en: "Nice, France" }
+  axes: [axe-01]
+  selected: false
+

@@ -1,0 +1,57 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.projects_title }}</h1>
+    <p class="page-lead">{{ t.projects_intro }}</p>
+  </div>
+</header>
+
+{%- assign cats = "funded,submitted" | split: "," -%}
+{%- for cat in cats %}
+{%- capture block -%}
+  {%- for pr in site.data.projects -%}{%- if pr.draft != true and pr.category == cat -%}
+  <li>{% include project.html item=pr kind="project" mode="full" %}</li>
+  {%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- assign block = block | strip -%}
+{%- if block != "" %}
+<section class="section{% if forloop.first %} section--tight{% endif %}" aria-labelledby="cat-{{ cat }}">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="cat-{{ cat }}">{% if cat == "funded" %}{{ t.projects_funded }}{% else %}{{ t.projects_submitted }}{% endif %}</h2>
+    </header>
+    <ul class="project-list project-list--full">{{ block }}</ul>
+  </div>
+</section>
+{%- endif %}
+{%- endfor %}
+
+{%- capture collabs -%}
+  {%- for co in site.data.collaborations -%}{%- if co.draft != true -%}
+  <li class="collab" id="collaboration-{{ co.id }}">
+    <p class="collab-type">{{ co.type[L] }}{% if co.country[L] %} · {{ co.country[L] }}{% endif %}</p>
+    <h3>{{ co.name }}</h3>
+    {%- if co.description[L] %}<p>{{ co.description[L] }}</p>{% endif %}
+    {%- capture rel -%}
+      {%- for ax in co.axes -%}{%- for a in site.data.research_axes -%}{%- if a.id == ax -%}<a class="rel-tag" href="{{ site.data.navigation[1][L].url | append: '#' | append: a.id | relative_url }}" title="{{ a[L].title }}">{{ t.axis_label }} {{ a.number }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {%- for sid in co.students -%}{%- for s in site.data.supervision.phd -%}{%- if s.id == sid and s.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[4][L].url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {%- for pid in co.platforms -%}{%- for pf in site.data.platforms -%}{%- if pf.id == pid -%}<a class="rel-tag" href="{{ site.data.navigation[7][L].url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[L] }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- endcapture -%}
+    {%- assign rel = rel | strip -%}
+    {%- if rel != "" %}<p class="project-rel">{{ rel }}</p>{% endif %}
+  </li>
+  {%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- assign collabs = collabs | strip -%}
+{%- if collabs != "" %}
+<section class="section" id="collaborations" aria-labelledby="collab-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="collab-title">{{ t.collaborations }}</h2>
+    </header>
+    <ul class="collab-list">{{ collabs }}</ul>
+  </div>
+</section>
+{%- endif %}

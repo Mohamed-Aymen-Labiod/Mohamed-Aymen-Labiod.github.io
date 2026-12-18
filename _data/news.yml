@@ -1,0 +1,74 @@
+# Actualités — la plus récente EN PREMIER. Pour en ajouter une, copier un bloc en haut du fichier.
+# type : paper | phd | project | workshop | talk | teaching | distinction
+# link : { fr: url, en: url } facultatif
+# year : année (4 chiffres) ; month : numéro du mois (1-12), facultatif.
+# Les 4 premières sont affichées sur l'accueil ; toutes figurent sur news.html.
+- year: 2026
+  month: 12
+  type: project
+  fr: "Le projet <strong>MED-EDGE-AI</strong> (PRIMA 2026, Section 2), dont j'assure la coordination internationale, est sélectionné pour financement."
+  en: "The <strong>MED-EDGE-AI</strong> project (PRIMA 2026, Section 2), which I coordinate internationally, has been selected for funding."
+  link: { fr: "/projects.html#project-med-edge-ai", en: "/projects-en.html#project-med-edge-ai" }
+- year: 2026
+  month: 8
+  type: distinction
+  fr: "Élévation au grade d'<strong>IEEE Senior Member</strong>."
+  en: "Elevated to <strong>IEEE Senior Member</strong>."
+- year: 2026
+  month: 7
+  type: paper
+  fr: "Parution dans <strong>IEEE Communications Surveys &amp; Tutorials</strong> (vol. 28) de la synthèse sur les communications multi-RAT pour l'IoT de santé."
+  en: "Publication in <strong>IEEE Communications Surveys &amp; Tutorials</strong> (vol. 28) of the survey on multi-RAT communications for the healthcare IoT."
+  link: { fr: "/publications.html#chu2026comst", en: "/publications-en.html#chu2026comst" }
+- year: 2026
+  month: 6
+  type: teaching
+  fr: "Participation à l'<strong>ACD 2026</strong>, Saint-Malo — animation d'une journée de formation sur l'utilisation de srsRAN dans la pédagogie en BUT R&amp;T, dans la ressource Réseaux cellulaires."
+  en: "Participation in <strong>ACD 2026</strong>, Saint-Malo — led a training day on the use of srsRAN in BUT R&amp;T teaching, within the Cellular Networks module."
+- year: 2026
+  month: 5
+  type: paper
+  fr: "Article accepté et présenté à <strong>IEEE ICC 2026</strong> — <em>Experimental Evaluation of Blockchain-Based Collaborative Intrusion Detection on a Virtual 5G Testbed</em>."
+  en: "Paper accepted and presented at <strong>IEEE ICC 2026</strong> — <em>Experimental Evaluation of Blockchain-Based Collaborative Intrusion Detection on a Virtual 5G Testbed</em>."
+- year: 2026
+  month: 4
+  type: paper
+  fr: "Article accepté dans <strong>IEEE Communications Surveys &amp; Tutorials</strong> — <em>Adopting multi RAT communication in Healthcare Internet of Things: Taxonomies, open issues &amp; research directions</em> (Chu, Labiod, Augustin, Mellouk)."
+  en: "Paper accepted in <strong>IEEE Communications Surveys &amp; Tutorials</strong> — <em>Adopting multi RAT communication in Healthcare Internet of Things: Taxonomies, open issues &amp; research directions</em> (Chu, Labiod, Augustin, Mellouk)."
+- year: 2026
+  month: 4
+  type: paper
+  fr: "Article accepté dans <strong>Neurocomputing</strong> — neurofeedback EEG pour l'attention des étudiants."
+  en: "Paper accepted in <strong>Neurocomputing</strong> — EEG neurofeedback for student attention."
+- year: 2026
+  type: workshop
+  fr: "Co-organisation du workshop <strong>Next-Gen Vehicular Communications</strong> — ACM MSWiM 2026, Paris."
+  en: "Co-organising the <strong>Next-Gen Vehicular Communications</strong> workshop — ACM MSWiM 2026, Paris."
+- year: 2025
+  month: 5
+  type: phd
+  fr: "Soutenance de thèse du Dr Joshua Bègue — <em>QoE subjective et signaux physiologiques</em>."
+  en: "PhD defence of Dr Joshua Bègue — <em>Subjective QoE and physiological signals</em>."
+- year: 2025
+  type: paper
+  fr: "Article accepté dans <strong>IEEE Transactions on Vehicular Technology</strong>."
+  en: "Paper accepted in <strong>IEEE Transactions on Vehicular Technology</strong>."
+- year: 2025
+  type: project
+  fr: "Financement AAP UPEC PMS 2025 — projet <strong>SERENITY</strong> : sécurisation 5G par IA sur OAI."
+  en: "UPEC PMS 2025 grant — <strong>SERENITY</strong> project: AI-based 5G security on OAI."
+- year: 2025
+  month: 1
+  type: phd
+  fr: "Soutenance de thèse du Dr Hana El-Hachi — <em>5G-NTN pour la santé mobile en temps réel</em>."
+  en: "PhD defence of Dr Hana El-Hachi — <em>5G-NTN for real-time mobile health</em>."
+- year: 2024
+  month: 11
+  type: talk
+  fr: "Intervention à la journée « Blockchain &amp; Networking Day » — Université Paris Cité."
+  en: "Invited talk at “Blockchain &amp; Networking Day” — Université Paris Cité."
+- year: 2023
+  month: 12
+  type: phd
+  fr: "Soutenance de thèse du Dr Tran-Tuan Chu — <em>SDN et Edge Computing pour l'e-santé</em>."
+  en: "PhD defence of Dr Tran-Tuan Chu — <em>SDN and Edge Computing for eHealth</em>."

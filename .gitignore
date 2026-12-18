@@ -1,0 +1,7 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.DS_Store
+# Notes internes : jamais dans le dépôt public
+A_CONFIRMER.md
+private/

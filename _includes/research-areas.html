@@ -1,0 +1,41 @@
+{%- comment -%}
+  Synthèse des trois axes : colonnes numérotées, domaines d'application, socle expérimental.
+  Paramètre : links = true pour afficher « Voir l'axe en détail » (accueil)
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign research_url = site.data.navigation[1][page.lang].url -%}
+{%- assign platforms_url = site.data.navigation[7][page.lang].url -%}
+<ol class="axes">
+  {%- for a in site.data.research_axes %}
+  {%- assign item = a[page.lang] %}
+  <li class="axis">
+    <p class="axis-number"><span class="visually-hidden">{{ t.axis_label }} </span>{{ a.number }}</p>
+    <h3>{{ item.title }}</h3>
+    {%- if item.text and item.text != "" %}
+    <p class="axis-text">{{ item.text }}</p>
+    {%- endif %}
+    {%- if include.links %}
+    <a class="axis-link" href="{{ research_url | append: '#' | append: a.id | relative_url }}">{{ t.axis_more }}<span class="visually-hidden"> : {{ item.title }}</span><span aria-hidden="true"> →</span></a>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+
+<div class="research-transversal">
+  {%- if site.data.application_domains.size > 0 %}
+  <div class="transversal-row">
+    <h3 class="transversal-label">{{ t.domains }}</h3>
+    <ul class="transversal-list">
+      {%- for d in site.data.application_domains %}
+      <li>{{ d[page.lang].title }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  <div class="transversal-row">
+    <h3 class="transversal-label">{{ t.platforms_label }}</h3>
+    <p class="transversal-text">
+      {%- for pf in site.data.platforms %}{% unless pf.draft %}<a href="{{ platforms_url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[page.lang] }}</a>{% unless forloop.last %}<span class="sep" aria-hidden="true"> · </span>{% endunless %}{% endunless %}{% endfor -%}
+    </p>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-id">
+      <p class="footer-name">{{ site.author.name }}</p>
+      <p>{{ site.data.profile[page.lang].position }} · Université Paris-Est Créteil</p>
+      <p>{{ t.footer_lab }} · IUT de Créteil-Vitry</p>
+    </div>
+    <div class="footer-meta">
+      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      <p>{{ t.footer_updated }}
+        <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{% if page.lang == "fr" %}{{ site.time | date: "%d/%m/%Y" }}{% else %}{{ site.time | date: "%-d %B %Y" }}{% endif %}</time>
+      </p>
+      <p>© {{ site.time | date: "%Y" }} {{ site.author.name }}</p>
+    </div>
+  </div>
+</footer>

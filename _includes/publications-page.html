@@ -1,0 +1,54 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign L = page.lang -%}
+{%- assign years = site.data.publications | map: "year" | uniq | sort | reverse -%}
+
+<header class="page-head">
+  <div class="container">
+    <h1>{{ t.pubs_title }}</h1>
+    <p class="page-lead">{{ t.pubs_intro }}</p>
+    <p class="page-links"><span class="page-links-label">{{ t.pubs_external }}</span>
+      {%- for link in site.profiles %}{% unless link.label == "LinkedIn" %} <a href="{{ link.url }}" rel="noopener">{{ link.label }}</a>{% endunless %}{% endfor %}
+    </p>
+  </div>
+</header>
+
+<section class="section section--tight" aria-label="{{ t.pubs_filter }}">
+  <div class="container">
+    <form class="pub-filters js-only" data-pub-filters role="search" aria-label="{{ t.pubs_filter }}" onsubmit="return false">
+      <div class="filter-field filter-field--search">
+        <label for="pub-q">{{ t.pubs_search }}</label>
+        <input id="pub-q" name="q" type="search" autocomplete="off" data-filter="q">
+      </div>
+      <div class="filter-field">
+        <label for="pub-type">Type</label>
+        <select id="pub-type" name="type" data-filter="type">
+          <option value="">{{ t.pubs_all_types }}</option>
+          {%- assign types = "journal,conference,workshop,book,edited,preprint,other" | split: "," %}
+          {%- for ty in types %}<option value="{{ ty }}">{{ t.pub_types_plural[ty] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="pub-axis">{{ t.axis_label }}</label>
+        <select id="pub-axis" name="axe" data-filter="axe">
+          <option value="">{{ t.pubs_all_axes }}</option>
+          {%- for a in site.data.research_axes %}<option value="{{ a.id }}">{{ a.number }} — {{ a[L].title }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="reset" class="filter-reset">{{ t.pubs_reset }}</button>
+      <p class="filter-count" aria-live="polite" data-count data-one="{{ t.pubs_count_one }}" data-many="{{ t.pubs_count_many }}"></p>
+    </form>
+
+    <p class="pub-empty" data-empty hidden>{{ t.pubs_none }}</p>
+
+    {%- for y in years %}
+    <section class="pub-year-group" data-year-group aria-labelledby="y{{ y }}">
+      <h2 class="pub-year-heading" id="y{{ y }}">{{ y }}</h2>
+      <ol class="pub-list">
+        {%- for pub in site.data.publications %}{% if pub.year == y %}
+        {% include pub-item.html pub=pub %}
+        {%- endif %}{% endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+  </div>
+</section>

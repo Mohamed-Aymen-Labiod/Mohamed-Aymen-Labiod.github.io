@@ -1,0 +1,33 @@
+{%- comment -%}
+  Une publication. Paramètres : pub (entrée de publications.yml), compact (true sur l'accueil)
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign research_url = site.data.navigation[1][page.lang].url -%}
+{%- assign loc = pub.location[page.lang] -%}
+{%- assign note = pub.note[page.lang] -%}
+<li class="pub" id="{{ pub.id }}" data-type="{{ pub.type }}" data-axes="{{ pub.axes | join: ' ' }}" data-year="{{ pub.year }}" data-search="{{ pub.title | append: ' ' | append: pub.authors | append: ' ' | append: pub.venue | downcase | xml_escape }}">
+  <span class="pub-year">{{ pub.year }}</span>
+  <div class="pub-body">
+    {%- unless include.compact %}
+    <p class="pub-type">{{ t.pub_types[pub.type] }}</p>
+    {%- endunless %}
+    <p class="pub-title">{% if pub.doi and pub.doi != "" %}<a href="https://doi.org/{{ pub.doi }}" rel="noopener">{{ pub.title | xml_escape }}</a>{% else %}{{ pub.title | xml_escape }}{% endif %}</p>
+    <p class="pub-authors">{{ pub.authors | xml_escape | replace: "Labiod", '<span class="me">Labiod</span>' }}</p>
+    <p class="pub-venue"><span class="pub-venue-name">{{ pub.venue | xml_escape }}</span>{% if pub.details and pub.details != "" %}, {{ pub.details | xml_escape }}{% endif %}{% if loc and loc != "" %}, {{ loc }}{% endif %}</p>
+    {%- unless include.compact %}
+    {%- if note and note != "" %}
+    <p class="pub-note">{{ note }}</p>
+    {%- endif %}
+    <div class="pub-meta">
+      {%- if pub.rank and pub.rank != "" %}<span class="pub-rank" title="{{ t.rank_title }}">{{ pub.rank }}</span>{% endif %}
+      {%- for ax in pub.axes %}{% for a in site.data.research_axes %}{% if a.id == ax %}
+      <a class="pub-axis" href="{{ research_url | append: '#' | append: a.id | relative_url }}" title="{{ a[page.lang].title }}">{{ t.axis_label }} {{ a.number }}</a>
+      {%- endif %}{% endfor %}{% endfor %}
+      {%- if pub.doi and pub.doi != "" %}<a class="pub-link" href="https://doi.org/{{ pub.doi }}" rel="noopener">DOI</a>{% endif %}
+      {%- if pub.url and pub.url != "" %}<a class="pub-link" href="{{ pub.url }}" rel="noopener">{% if pub.url contains "arxiv" %}arXiv{% else %}{{ t.read_more }}{% endif %}</a>{% endif %}
+      <button class="pub-cite" type="button" data-cite data-label-done="{{ t.copied }}">{{ t.cite }}</button>
+    </div>
+    {%- endunless %}
+  </div>
+</li>

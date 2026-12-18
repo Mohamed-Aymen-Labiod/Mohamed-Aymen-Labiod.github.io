@@ -1,0 +1,72 @@
+# PLATEFORMES EXPÉRIMENTALES, LOGICIELS ET JEUX DE DONNÉES — support transversal des trois axes.
+# Sources : ancienne page Plateformes, manuscrit HDR. Reliés aux axes, projets, doctorants, publications.
+- id: plateforme-5g-oai
+  name: { fr: "Plateforme 5G SA convergée", en: "Converged 5G SA platform" }
+  kind: { fr: "Plateforme expérimentale", en: "Experimental platform" }
+  people: "Mohamed-Aymen Labiod"
+  role: { fr: "Porteur", en: "Principal investigator" }
+  description:
+    fr: "Banc 4G/5G à radio logicielle réunissant srsRAN, Open5GS, OpenAirInterface, GNU Radio et Mininet-WiFi sur cartes USRP. Il permet de faire varier les paramètres réseau en temps réel, d'instrumenter finement le trafic et d'intégrer des objets connectés. Infrastructure commune aux trois axes, il sert à la validation des travaux d'orchestration et de détection d'intrusion collaborative, ainsi qu'aux travaux pratiques et projets étudiants."
+    en: "A software-defined-radio 4G/5G testbed combining srsRAN, Open5GS, OpenAirInterface, GNU Radio and Mininet-WiFi on USRP boards. It supports real-time parameter variation, fine-grained traffic instrumentation and IoT integration. Shared by the three research areas, it is used to validate orchestration and collaborative intrusion detection work, as well as in lab sessions and student projects."
+  technologies: ["5G SA", "srsRAN", "Open5GS", "OpenAirInterface", "GNU Radio", "USRP"]
+  axes: [axe-01, axe-03]
+  projects: [serenity]
+  students: [harima]
+  publications: [labiod2026icc]
+  teaching: true
+
+- id: plateforme-multi-acces
+  name: { fr: "Plateforme de réseaux multi-accès", en: "Multi-access networking platform" }
+  kind: { fr: "Plateforme expérimentale", en: "Experimental platform" }
+  people: "Tran-Tuan Chu, Mohamed-Aymen Labiod, Abdelhamid Mellouk"
+  description:
+    fr: "Déploiement de réseaux multi-accès dans des environnements mobiles urbains variés — rue, métro, RER, véhicule — pour évaluer des approches d'ordonnancement multipath et de gestion de la mobilité en contexte hétérogène."
+    en: "Deployment of multi-access networks across varied urban mobile environments — street, metro, suburban rail, vehicle — to evaluate multipath scheduling and mobility management approaches in heterogeneous settings."
+  technologies: ["Multipath", "SDN", "Mobilité urbaine", "IoT e-santé"]
+  technologies_en: ["Multipath", "SDN", "Urban mobility", "eHealth IoT"]
+  axes: [axe-01]
+  students: [chu]
+  publications: [chu2022icc, chu2023wcnc, diakhate2022soict]
+
+- id: plateforme-sdsm
+  name: { fr: "Migration de services définie par logiciel (SDSM)", en: "Software-Defined Service Migration (SDSM)" }
+  kind: { fr: "Logiciel et banc d'essai", en: "Software and testbed" }
+  people: "Tran-Tuan Chu, Mohamed-Aymen Labiod, Brice Augustin"
+  description:
+    fr: "Migration de services en Multi-Access Edge Computing sur réseau 5G, pilotée par un contrôleur SDN et fondée sur QUIC, afin de préserver la continuité de service en mobilité ; la migration des conteneurs et des connexions est anticipée pour réduire la latence perçue."
+    en: "Service migration in Multi-Access Edge Computing over 5G, driven by an SDN controller and built on QUIC, to preserve service continuity under mobility; container and connection migration is anticipated to reduce perceived latency."
+  technologies: ["MEC", "SDN", "QUIC", "5G"]
+  repository: "https://gitfront.io/r/tuanctob48/43RCwCMmm2hh/SDSM-for-SDI/"
+  axes: [axe-01]
+  students: [chu]
+  publications: [chu2025jnsm, chu2024hpsr]
+
+- id: plateforme-qoe-physio
+  name: { fr: "Évaluation de la QoE par signaux physiologiques", en: "Physiological-signal QoE assessment" }
+  kind: { fr: "Plateforme expérimentale", en: "Experimental platform" }
+  people: "Dr Yann Senova (CHU Henri-Mondor), Mohamed-Aymen Labiod, Abdelhamid Mellouk"
+  description:
+    fr: "Plateforme multimodale développée avec l'équipe de neurochirurgie du CHU Henri-Mondor (AP-HP). Elle combine EEG, ECG et réponse électrodermale pour prédire la qualité d'expérience ; la chaîne de traitement extrait des caractéristiques spectrales (entropie différentielle, densité spectrale de puissance) qui alimentent un modèle LSTM multi-tâches."
+    en: "A multimodal platform developed with the neurosurgery team of CHU Henri-Mondor (AP-HP). It combines EEG, ECG and electrodermal activity to predict quality of experience; the pipeline extracts spectral features (differential entropy, power spectral density) feeding a multi-task LSTM model."
+  technologies: ["EEG/ECG", "QoE", "LSTM", "Informatique affective"]
+  technologies_en: ["EEG/ECG", "QoE", "LSTM", "Affective computing"]
+  axes: [axe-02]
+  students: [begue]
+  projects: [forbath, emo5g]
+  collaborations: [chu-henri-mondor]
+  teaching: true
+  publications: [begue2023commag, begue2023globecom, begue2025globecom, senova2026neurocomputing]
+
+- id: deepguarddb
+  name: { fr: "DeepGuardDB — images réelles et synthétiques", en: "DeepGuardDB — real and synthetic images" }
+  kind: { fr: "Jeu de données (IEEE DataPort, 2024)", en: "Dataset (IEEE DataPort, 2024)" }
+  people: "Ikram Reghioua, Mouna Yasmine Namani, Gueltoum Bendiab, Mohamed-Aymen Labiod, Stavros Shiaeles"
+  description:
+    fr: "Jeu de données d'images réelles et d'images générées par IA (text-to-image), conçu pour la recherche sur la détection et l'attribution de contenus synthétiques."
+    en: "A dataset of real and AI-generated (text-to-image) images, designed for research on the detection and attribution of synthetic content."
+  technologies: ["Dataset", "Deepfakes", "Images générées par IA"]
+  technologies_en: ["Dataset", "Deepfakes", "AI-generated images"]
+  doi: "10.21227/10ap-pk52"
+  axes: [axe-03]
+  students: []
+  publications: [namani2025electronics]

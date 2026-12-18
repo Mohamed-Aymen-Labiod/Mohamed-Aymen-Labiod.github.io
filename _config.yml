@@ -1,0 +1,42 @@
+# Configuration Jekyll — compilée nativement par GitHub Pages (aucun plugin requis).
+# Les pages historiques (*.html sans en-tête YAML) sont copiées telles quelles.
+
+title: "Mohamed-Aymen Labiod"
+url: "https://mohamed-aymen-labiod.github.io"
+baseurl: ""
+
+author:
+  name: "Mohamed-Aymen Labiod"
+  short_name: "M.-A. Labiod"
+  first_name: "Mohamed-Aymen"   # gardé insécable dans le titre
+  last_name: "Labiod"
+  email: "mohamed-aymen.labiod@u-pec.fr"
+  portrait: "/photo.png"          # JPEG enregistré avec l'extension .png (voir audit)
+  portrait_width: 451
+  portrait_height: 700
+  # Laisser vide tant qu'aucun fichier CV n'est déposé dans le dépôt (ex. "/assets/cv/cv-labiod.pdf").
+  cv_fr: ""
+  cv_en: ""
+
+profiles:
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=xykCeIcAAAAJ&hl=fr"
+  - label: "ResearchGate"
+    url: "https://www.researchgate.net/profile/Mohamed-Labiod"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/mohamed-aymen-labiod-a76b3ba3/"
+
+markdown: kramdown
+
+# Toute erreur de syntaxe Liquid ou tout filtre inconnu fait échouer la compilation.
+liquid:
+  error_mode: strict
+  strict_filters: true
+timezone: Europe/Paris
+
+exclude:
+  - README.md
+  - DESIGN.md
+  - tools/
+  - Gemfile
+  - Gemfile.lock

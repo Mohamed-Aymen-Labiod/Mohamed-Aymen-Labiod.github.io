@@ -1,0 +1,16 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}" class="no-js">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip-link" href="#contenu">{{ t.skip }}</a>
+{% include header.html %}
+<main id="contenu" tabindex="-1">
+{{ content }}
+</main>
+{% include footer.html %}
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

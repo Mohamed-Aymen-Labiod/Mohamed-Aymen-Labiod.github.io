@@ -1,0 +1,145 @@
+# ENCADREMENT — doctorants, stagiaires de master/ingénieur, stagiaires de BUT/DUT.
+# Règles éditoriales en vigueur : pas d'heures, stagiaires cités par leur nom et leur formation,
+# sans sujet ni année. Une entrée « draft: true » n'est pas publiée (en attente de validation).
+#
+# Doctorant :
+#   - id: chu                         # réutilisé par publications.yml (champ students)
+#     summary: { fr, en }             # contribution en une phrase (facultatif)
+#     title_note: { fr, en }          # précision sur l'intitulé (facultatif)
+#     name: "Tran-Tuan Chu"
+#     status: defended | ongoing
+#     start: 2023                     # année de début, facultative (non inventée si inconnue)
+#     defense: { year: 2023, month: 12 }
+#     title: "Titre officiel (français)"
+#     title_en: "Traduction anglaise (informative)"
+#     share: "40 %"                   # taux de co-encadrement
+#     supervision: { fr: "...", en: "..." }
+#     funding:     { fr: "...", en: "..." }
+#     institution: { fr: "...", en: "..." }
+#     axes: [axe-01]
+#     draft: false
+
+phd:
+  - id: begue
+    name: "Joshua Bègue"
+    status: defended
+    defense: { year: 2025, month: 5 }
+    title: "Étude de la relation entre la qualité d'expérience (QoE) subjective et les signaux physiologiques lors de l'utilisation d'un service multimédia"
+    title_en: "Relationship between subjective quality of experience (QoE) and physiological signals during multimedia service use"
+    keywords: "EEG/ECG, LSTM multi-tâches"
+    keywords_en: "EEG/ECG, multi-task LSTM"
+    share: "50 %"
+    supervision: { fr: "Direction : Pr A. Mellouk · partenariat CHU Henri-Mondor", en: "Director: Prof. A. Mellouk · partnership with CHU Henri-Mondor" }
+    funding: { fr: "Projet européen Eurostars FORBATH", en: "EU Eurostars project FORBATH" }
+    institution: { fr: "ED MSTIC, UPEC", en: "MSTIC doctoral school, UPEC" }
+    axes: [axe-02]
+    summary:
+      fr: "Les biomarqueurs EEG et ECG comme indicateurs objectifs de la satisfaction des usagers de services multimédias, vers une évaluation de la QoE en temps réel."
+      en: "EEG and ECG biomarkers as objective indicators of user satisfaction with multimedia services, towards real-time QoE assessment."
+    projects: [forbath, educovid, emo5g]
+
+  - id: elhachi
+    name: "Hana El-Hachi"
+    status: defended
+    defense: { year: 2025, month: 1 }
+    title: "Approche intelligente inter-couches pour réseaux terrestres et non terrestres multi-accès : cas d'usage e-santé en temps réel"
+    title_en: "Intelligent cross-layer approach for multi-access terrestrial and non-terrestrial networks: a real-time eHealth use case"
+    share: "30 %"
+    supervision: { fr: "Cotutelle avec l'Université de Guelma (Algérie)", en: "Joint supervision with the University of Guelma (Algeria)" }
+    funding: { fr: "Financement algérien", en: "Algerian funding" }
+    summary:
+      fr: "Transmission vidéo sur réseaux non terrestres en environnement véhiculaire : codage à descriptions multiples et transport multipath (MPQUIC) pour maintenir la QoE malgré les ruptures de connectivité."
+      en: "Video transmission over non-terrestrial networks in vehicular settings: multiple description coding and multipath transport (MPQUIC) to keep QoE stable despite connectivity disruptions."
+    institution: { fr: "Université de Guelma", en: "University of Guelma" }
+    axes: [axe-01]
+
+  - id: chu
+    name: "Tran-Tuan Chu"
+    status: defended
+    defense: { year: 2023, month: 12 }
+    title: "Gestion complexe de l'IoT combinant SDN et Edge Computing : cas d'usage en e-santé"
+    title_en: "Complex IoT management combining SDN and Edge Computing: an eHealth use case"
+    share: "40 %"
+    supervision: { fr: "Co-encadrement : Pr A. Mellouk, Dr B. Augustin", en: "Co-supervisors: Prof. A. Mellouk, Dr B. Augustin" }
+    funding: { fr: "Contrat doctoral ED (MESR)", en: "Doctoral contract (French Ministry of Higher Education)" }
+    summary:
+      fr: "Architecture SDN et Edge Computing pour l'IoT de santé : orchestration dynamique des ressources pour réduire la latence et fiabiliser les communications en situation d'urgence médicale."
+      en: "SDN and Edge Computing architecture for healthcare IoT: dynamic resource orchestration to reduce latency and improve reliability in medical emergencies."
+    institution: { fr: "UPEC", en: "UPEC" }
+    axes: [axe-01]
+
+  - id: abdelaziz
+    name: "Ines Abdelaziz"
+    status: ongoing
+    start: 2023
+    title: "Surveillance des cultures agricoles par réseau de capteurs visuels et scalaires sans fil et deep learning"
+    title_en: "Crop monitoring with visual and scalar wireless sensor networks and deep learning"
+    share: "30 %"
+    supervision: { fr: "Université de Khenchela (Algérie)", en: "University of Khenchela (Algeria)" }
+    funding: { fr: "Financement algérien", en: "Algerian funding" }
+    summary:
+      fr: "Architecture distribuée collectant et analysant des données scalaires et visuelles pour détecter précocement maladies, adventices et défauts d'irrigation en céréaliculture."
+      en: "A distributed architecture collecting and analysing scalar and visual data for early detection of diseases, weeds and irrigation faults in cereal farming."
+    institution: { fr: "Université de Khenchela", en: "University of Khenchela" }
+    axes: [axe-01]
+    domains: [agriculture-intelligente]
+
+  - id: harima
+    name: "Mourad Abdelmohcen Harima"
+    status: ongoing
+    start: 2025
+    title: "Réseaux 5G intelligents et adaptatifs pour la gestion d'urgence par drones : optimisation, résilience et sécurité"
+    title_en: "Intelligent and adaptive 5G networks for drone-based emergency management: optimisation, resilience and security"
+    share: "30 %"
+    summary:
+      fr: "Orchestration pilotée par intentions et gestion zero-touch des réseaux B5G/6G à contraintes de SLA, validées sur la plateforme 5G SA du laboratoire."
+      en: "Intent-based orchestration and zero-touch management of B5G/6G networks under SLA constraints, validated on the laboratory's 5G SA testbed."
+    supervision: { fr: "Co-encadrement avec le LIGM, Université Gustave Eiffel (O. S. Oubbati, A. Rachedi) et le CEA-List (S. Souihi)", en: "Co-supervised with LIGM, Université Gustave Eiffel (O. S. Oubbati, A. Rachedi) and CEA-List (S. Souihi)" }
+    institution: { fr: "ED MSTIC, UPEC", en: "MSTIC doctoral school, UPEC" }
+    axes: [axe-01]
+
+  - id: chelghoum
+    name: "Massinissa Chelghoum"
+    status: defended
+    defense: {}            # À CONFIRMER : date de soutenance
+    title: "Sécurisation des communications véhiculaires dans les réseaux post-5G/6G : détection d'intrusions collaborative fondée sur la blockchain et l'apprentissage par renforcement"
+    title_en: "Securing vehicular communications in beyond-5G/6G networks: collaborative intrusion detection based on blockchain and reinforcement learning"
+    title_note: { fr: "Intitulé descriptif, d'après le manuscrit HDR.", en: "Descriptive title, from the HDR manuscript." }
+    supervision: { fr: "Co-encadrement avec l'Université Constantine 2 (direction : M. Benmohammed) et l'Université de Portsmouth", en: "Co-supervised with Université Constantine 2 (director: M. Benmohammed) and the University of Portsmouth" }
+    institution: { fr: "Université Constantine 2", en: "Université Constantine 2" }
+    axes: [axe-03]
+
+  - id: allaoui
+    name: "Takwa Allaoui"
+    status: ongoing
+    title: "Placement et déchargement de services en environnement Fog–Cloud pour l'IoT par apprentissage par renforcement profond"
+    title_en: "Service placement and offloading in Fog–Cloud environments for IoT with deep reinforcement learning"
+    title_note: { fr: "Intitulé descriptif, d'après le manuscrit HDR.", en: "Descriptive title, from the HDR manuscript." }
+    summary:
+      fr: "Réduction de la latence, de l'énergie et des coûts de communication, avec une application à la surveillance en temps réel de signaux ECG."
+      en: "Reducing latency, energy and communication costs, with an application to real-time ECG monitoring."
+    axes: [axe-01]
+    domains: [sante-connectee]
+
+masters:
+  - { name: "Kajanan Mathialahan", program: "Master 2, Université Paris Cité", program_en: "Master's (M2), Université Paris Cité", with: "H. Moungla" }
+  - { name: "Ikram Reghioua", program: "Master 2, Université Constantine 2 (Algérie)", program_en: "Master's (M2), Université Constantine 2 (Algeria)" }
+  - { name: "Mouna Yasmine Namani", program: "Master 2, Université Constantine 2 (Algérie)", program_en: "Master's (M2), Université Constantine 2 (Algeria)" }
+  - { name: "Papa Bara Diakhate", program: "EPISEN — cycle ingénieur ITS (3A)", program_en: "EPISEN — ITS engineering programme (3rd year)", with: "Pr A. Mellouk" }
+  - { name: "Joshua Bègue", program: "EPISEN — cycle ingénieur ITS (3A)", program_en: "EPISEN — ITS engineering programme (3rd year)", with: "Pr A. Mellouk" }
+  - { name: "Rachid Zeghlach", program: "EPISEN — cycle ingénieur ITS (3A)", program_en: "EPISEN — ITS engineering programme (3rd year)", with: "Pr A. Mellouk" }
+  - { name: "Jordan Doublet", program: "ISECOM Valenciennes", program_en: "ISECOM Valenciennes", with: "Dr M. Gharbi (IEMN)" }
+  - { name: "Olalere Charhabil Amadou", program: "ISECOM Valenciennes", program_en: "ISECOM Valenciennes", with: "Dr M. Gharbi (IEMN)" }
+  - { name: "Chanel Amanimana", program: "Université d'Annaba (Algérie)", program_en: "University of Annaba (Algeria)", with: "Dr Doghmane (LASA)" }
+
+undergraduates:
+  - { name: "Dylan Salim", program: "BUT 2 R&T" }
+  - { name: "Fatou-Binta Mendes", program: "BUT 2 R&T" }
+  - { name: "Kier De Castro", program: "BUT 2 R&T" }
+  - { name: "Kopethan Arudshelvan", program: "BUT 2 R&T" }
+  - { name: "Kajanan Mathialahan", program: "BUT 3 R&T" }
+  - { name: "Elwin Bachelier", program: "BUT 2 R&T" }
+  - { name: "Fabio Da Conceicao", program: "BUT 2 R&T" }
+  - { name: "Benjamin Rousseau", program: "DUT R&T" }
+  - { name: "Paul Heckenauer", program: "DUT R&T" }
+  - { name: "Maeva Razakanaivo", program: "DUT R&T" }
