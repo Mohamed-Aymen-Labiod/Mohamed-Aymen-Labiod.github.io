@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateformes expérimentales — Mohamed-Aymen Labiod</title>
+<meta name="description" content="Plateformes expérimentales utilisées dans les travaux de Mohamed-Aymen Labiod : réseau 5G SA à base de logiciels libres, mesures multi-accès en mobilité, migration de services, QoE et signaux physiologiques, jeu de données DeepGuardDB.">
+<meta name="author" content="Mohamed-Aymen Labiod">
+<link rel="canonical" href="https://mohamed-aymen-labiod.github.io/software.html">
+<link rel="alternate" hreflang="fr" href="https://mohamed-aymen-labiod.github.io/software.html">
+<link rel="alternate" hreflang="en" href="https://mohamed-aymen-labiod.github.io/software-en.html">
+<link rel="alternate" hreflang="x-default" href="https://mohamed-aymen-labiod.github.io/software.html">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFBFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A26" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Plateformes expérimentales — Mohamed-Aymen Labiod">
+<meta property="og:description" content="Plateformes expérimentales utilisées dans les travaux de Mohamed-Aymen Labiod : réseau 5G SA à base de logiciels libres, mesures multi-accès en mobilité, migration de services, QoE et signaux physiologiques, jeu de données DeepGuardDB.">
+<meta property="og:url" content="https://mohamed-aymen-labiod.github.io/software.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://mohamed-aymen-labiod.github.io/photo.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css">
+<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohamed-Aymen Labiod",
+  "jobTitle": "Maître de conférences",
+  "email": "mailto:mohamed-aymen.labiod@u-pec.fr",
+  "image": "https://mohamed-aymen-labiod.github.io/photo.png",
+  "url": "https://mohamed-aymen-labiod.github.io/",
+  "affiliation": [
+    { "@type": "CollegeOrUniversity", "name": "Université Paris-Est Créteil" },
+    { "@type": "Organization", "name": "LISSI (EA 3956)" }
+  ],
+  "sameAs": ["https://scholar.google.com/citations?user=xykCeIcAAAAJ&hl=fr", "https://www.researchgate.net/profile/Mohamed-Labiod", "https://www.linkedin.com/in/mohamed-aymen-labiod-a76b3ba3/"]
+}
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-name" href="/index.html">Mohamed-Aymen Labiod</a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="/index.html">Accueil</a></li>
+        <li><a href="/research.html" aria-current="true">Recherche</a></li>
+        <li><a href="/publications.html">Publications</a></li>
+        <li><a href="/projects.html">Projets et collaborations</a></li>
+        <li><a href="/supervision.html">Encadrement</a></li>
+        <li><a href="/teaching.html">Enseignement</a></li>
+        <li><a href="/responsibilities.html">Responsabilités</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch" href="/software-en.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="container prose page-head">
+  <h1>Plateformes expérimentales</h1>
+  <p>Une bonne partie de nos travaux est évaluée sur des bancs d'essai plutôt qu'en simulation seule. Voici ceux que nous utilisons le plus souvent.</p>
+
+  <h2 id="plateforme-5g-oai">Réseau 5G autonome</h2>
+  <p>Un réseau 4G/5G programmable construit avec des logiciels libres (srsRAN, Open5GS, OpenAirInterface, GNU Radio), en radio émulée ou avec des cartes USRP. On peut y faire varier les paramètres du réseau, instrumenter finement le trafic et ajouter de nouveaux modules, par exemple un système de détection d'intrusion collaboratif. Nous l'utilisons pour la recherche comme pour les travaux pratiques. <span class="cite">(<a href="/publications.html#labiod2026icc">IEEE ICC 2026</a>)</span></p>
+
+  <h2 id="plateforme-multi-acces">Mesures multi-accès en mobilité</h2>
+  <p>Des terminaux utilisant simultanément les réseaux cellulaires et le Wi-Fi, déployés dans la rue, le métro, le RER et en voiture, pour évaluer les ordonnanceurs multipath et la gestion de la mobilité dans des conditions réelles. <span class="cite">(<a href="/publications.html#chu2022icc">IEEE ICC 2022</a>; <a href="/publications.html#chu2023wcnc">IEEE WCNC 2023</a>; <a href="/publications.html#diakhate2022soict">SoICT 2022</a>)</span></p>
+
+  <h2 id="plateforme-sdsm">Migration de services (SDSM)</h2>
+  <p>La migration de services entre serveurs de périphérie d'un réseau 5G, pilotée par un contrôleur SDN et fondée sur QUIC, pour préserver la continuité de service en mobilité. Le <a href="https://gitfront.io/r/tuanctob48/43RCwCMmm2hh/SDSM-for-SDI/" rel="noopener">code est disponible</a>. <span class="cite">(<a href="/publications.html#chu2024hpsr">IEEE HPSR 2024</a>; <a href="/publications.html#chu2025jnsm">JNSM 2025</a>)</span></p>
+
+  <h2 id="plateforme-qoe-physio">Qualité d'expérience et signaux physiologiques</h2>
+  <p>Un dispositif monté avec l'équipe de neurochirurgie du CHU Henri-Mondor pour enregistrer l'EEG, l'ECG, la respiration et, selon les protocoles, le suivi du regard de participants utilisant des services multimédias, afin d'en déduire leur qualité d'expérience. <span class="cite">(<a href="/publications.html#begue2023commag">IEEE Commun. Mag. 2023</a>; <a href="/publications.html#begue2025globecom">IEEE GLOBECOM 2025</a>; <a href="/publications.html#senova2026neurocomputing">Neurocomputing 2026</a>)</span></p>
+
+  <h2 id="deepguarddb">DeepGuardDB</h2>
+  <p>Un jeu de données d'environ 13&nbsp;000 images réelles et générées par IA, pour la détection et l'attribution de contenus synthétiques. Il est disponible sur IEEE DataPort (<a href="https://doi.org/10.21227/10ap-pk52" rel="noopener">doi:10.21227/10ap-pk52</a>). <span class="cite">(<a href="/publications.html#namani2025electronics">Electronics 2025</a>)</span></p>
+
+  <p>Ces dispositifs peuvent servir à des expérimentations communes ; n'hésitez pas à me contacter à ce sujet.</p>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>Mohamed-Aymen Labiod, Université Paris-Est Créteil. <a href="mailto:mohamed-aymen.labiod@u-pec.fr">mohamed-aymen.labiod@u-pec.fr</a></p>
+    <p>Dernière mise à jour le <time datetime="2026-12-20">20/12/2026</time>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
