@@ -1,0 +1,15 @@
+{%- assign L = page.lang -%}{%- assign D = site.data.diagrams.teach -%}
+<svg class="dg" viewBox="0 0 860 200" role="img" aria-labelledby="dgt-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dgt-t">{{ D.title[L] }}</title>
+  <defs><marker id="dgt-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  {%- assign xs = "10,226,442,658" | split: "," -%}
+  {%- for x in xs -%}{%- assign i = forloop.index -%}{%- assign k = "n" | append: i -%}{%- assign kb = k | append: "b" -%}{%- assign cx = x | plus: 96 %}
+  <rect class="dg-box{% if i == 4 %} dg-box--accent{% elsif i == 2 %} dg-box--strong{% endif %}" x="{{ x }}" y="20" width="192" height="70" rx="3"/>
+  <text class="dg-text dg-text--b" x="{{ cx }}" y="50" text-anchor="middle">{{ D[k][L] }}</text>
+  <text class="dg-small" x="{{ cx }}" y="70" text-anchor="middle">{{ D[kb][L] }}</text>
+  <path class="dg-line" d="M{{ cx }},90 L{{ cx }},132"/>
+  {%- unless forloop.last %}<path class="dg-line" d="M{{ x | plus: 192 }},55 L{{ x | plus: 224 }},55" marker-end="url(#dgt-ah)"/>{% endunless %}
+  {%- endfor %}
+  <rect class="dg-band" x="10" y="132" width="840" height="44" rx="3"/>
+  <text class="dg-text" x="430" y="159" text-anchor="middle">{{ D.band[L] }}</text>
+</svg>

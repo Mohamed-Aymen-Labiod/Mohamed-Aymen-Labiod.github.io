@@ -6,19 +6,40 @@
   <div class="container">
     <h1>{{ t.service_title }}</h1>
     <p class="page-lead">{{ t.service_intro }}</p>
-    {%- if S.memberships.size > 0 %}
-    <p class="page-links"><span class="page-links-label">{{ t.memberships }}</span>{% for m in S.memberships %} <span>{{ m[L] }}</span>{% endfor %}</p>
-    {%- endif %}
   </div>
 </header>
+
+{%- if S.highlights.size > 0 %}
+<section class="section section--tight" aria-labelledby="service-highlights">
+  <div class="container">
+    <h2 class="block-title" id="service-highlights">{{ t.service_highlights }}</h2>
+    <ul class="highlights">
+      {%- for h in S.highlights %}
+      <li class="highlight">
+        {%- assign hl = h.link[L] -%}{%- if hl and hl contains "/" -%}{%- assign hl = hl | relative_url -%}{%- endif %}
+        {%- if h.link[L] %}<a class="highlight-title" href="{{ hl }}">{{ h[L] }}</a>{% else %}<span class="highlight-title">{{ h[L] }}</span>{% endif %}
+        {%- if h.detail[L] %}<span class="highlight-detail">{{ h.detail[L] }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <nav class="page-toc page-toc--inline" aria-label="{{ t.on_this_page }}">
+      <p class="page-toc-label">{{ t.on_this_page }}</p>
+      <ol>
+        {%- for g in S.groups %}<li><a href="#sg-{{ g.id }}">{{ g[L] }}</a></li>{% endfor %}
+      </ol>
+    </nav>
+  </div>
+</section>
+{%- endif %}
 
 {%- for g in S.groups %}
 {%- capture items -%}
   {%- for it in g.items -%}{%- if it.draft != true -%}
-  <li class="service-item">
+  <li class="service-item{% if it.highlight %} service-item--key{% endif %}">
     <p class="service-period">{{ it.period[L] }}</p>
     <div>
-      <p class="service-title">{{ it.title[L] }}</p>
+      {%- assign il = it.link[L] -%}{%- if il and il contains "/" -%}{%- assign il = il | relative_url -%}{%- endif %}
+      <p class="service-title">{% if it.link[L] %}<a href="{{ il }}">{{ it.title[L] }}</a>{% else %}{{ it.title[L] }}{% endif %}</p>
       {%- if it.detail[L] %}<p class="service-detail">{{ it.detail[L] }}</p>{% endif %}
     </div>
   </li>
@@ -26,12 +47,19 @@
 {%- endcapture -%}
 {%- assign items = items | strip -%}
 {%- if items != "" %}
-<section class="section{% if forloop.first %} section--tight{% endif %}" aria-labelledby="sg-{{ g.id }}">
+<section class="section" aria-labelledby="sg-{{ g.id }}" id="group-{{ g.id }}">
   <div class="container">
+    {%- if g.secondary %}
+    <details class="service-secondary">
+      <summary><h2 id="sg-{{ g.id }}">{{ g[L] }}</h2></summary>
+      <ul class="service-list">{{ items }}</ul>
+    </details>
+    {%- else %}
     <header class="section-head">
       <h2 id="sg-{{ g.id }}">{{ g[L] }}</h2>
     </header>
     <ul class="service-list">{{ items }}</ul>
+    {%- endif %}
   </div>
 </section>
 {%- endif %}

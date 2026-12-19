@@ -22,6 +22,12 @@
   link: { fr: "/publications.html#chu2026comst", en: "/publications-en.html#chu2026comst" }
 - year: 2026
   month: 6
+  type: distinction
+  fr: "Nomination en tant que <strong>Symposium Co-Chair</strong> de l'IEEE International Conference on Communications (ICC 2028), qui se tiendra à Chengdu, en Chine."
+  en: "Appointed as <strong>Symposium Co-Chair</strong> for the IEEE International Conference on Communications (ICC 2028), to be held in Chengdu, China."
+  link: { fr: "/responsibilities.html#sg-events", en: "/responsibilities-en.html#sg-events" }
+- year: 2026
+  month: 6
   type: teaching
   fr: "Participation à l'<strong>ACD 2026</strong>, Saint-Malo — animation d'une journée de formation sur l'utilisation de srsRAN dans la pédagogie en BUT R&amp;T, dans la ressource Réseaux cellulaires."
   en: "Participation in <strong>ACD 2026</strong>, Saint-Malo — led a training day on the use of srsRAN in BUT R&amp;T teaching, within the Cellular Networks module."
@@ -55,13 +61,13 @@
   en: "Paper accepted in <strong>IEEE Transactions on Vehicular Technology</strong>."
 - year: 2025
   type: project
-  fr: "Financement AAP UPEC PMS 2025 — projet <strong>SERENITY</strong> : sécurisation 5G par IA sur OAI."
+  fr: "Financement AAP UPEC PMS 2025 — projet <strong>SERENITY</strong> : sécurisation 5G par IA sur OAI."
   en: "UPEC PMS 2025 grant — <strong>SERENITY</strong> project: AI-based 5G security on OAI."
 - year: 2025
   month: 1
   type: phd
-  fr: "Soutenance de thèse du Dr Hana El-Hachi — <em>5G-NTN pour la santé mobile en temps réel</em>."
-  en: "PhD defence of Dr Hana El-Hachi — <em>5G-NTN for real-time mobile health</em>."
+  fr: "Soutenance de thèse du Dr Hana Elhachi — <em>5G-NTN pour la santé mobile en temps réel</em>."
+  en: "PhD defence of Dr Hana Elhachi — <em>5G-NTN for real-time mobile health</em>."
 - year: 2024
   month: 11
   type: talk

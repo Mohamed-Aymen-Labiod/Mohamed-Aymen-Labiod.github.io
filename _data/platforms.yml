@@ -9,6 +9,29 @@
     fr: "Banc 4G/5G à radio logicielle réunissant srsRAN, Open5GS, OpenAirInterface, GNU Radio et Mininet-WiFi sur cartes USRP. Il permet de faire varier les paramètres réseau en temps réel, d'instrumenter finement le trafic et d'intégrer des objets connectés. Infrastructure commune aux trois axes, il sert à la validation des travaux d'orchestration et de détection d'intrusion collaborative, ainsi qu'aux travaux pratiques et projets étudiants."
     en: "A software-defined-radio 4G/5G testbed combining srsRAN, Open5GS, OpenAirInterface, GNU Radio and Mininet-WiFi on USRP boards. It supports real-time parameter variation, fine-grained traffic instrumentation and IoT integration. Shared by the three research areas, it is used to validate orchestration and collaborative intrusion detection work, as well as in lab sessions and student projects."
   technologies: ["5G SA", "srsRAN", "Open5GS", "OpenAirInterface", "GNU Radio", "USRP"]
+  group: testbed
+  diagram: true
+  objectives:
+    fr:
+      - "Disposer d'un réseau 5G autonome complet, ouvert et instrumentable, commun aux trois axes."
+      - "Mesurer en conditions réalistes le coût des mécanismes d'orchestration et de sécurité."
+      - "Servir de support aux travaux pratiques et aux projets étudiants."
+    en:
+      - "Provide a complete, open and instrumentable standalone 5G network shared by the three research areas."
+      - "Measure the cost of orchestration and security mechanisms under realistic conditions."
+      - "Support lab sessions and student projects."
+  architecture:
+    fr: "Terminaux, station de base gNB (srsRAN Project) et cœur de réseau 5G SA (Open5GS) ; liaison radio émulée par ZeroMQ ou portée par des cartes USRP ; émulation de liens satellite ; des modules expérimentaux s'y greffent selon les travaux."
+    en: "Terminals, a gNB base station (srsRAN Project) and a 5G SA core (Open5GS); a radio link emulated with ZeroMQ or carried by USRP boards; satellite link emulation; experimental modules are added depending on the work."
+  experiments:
+    fr:
+      - "Validation de la détection d'intrusion collaborative sur blockchain : F1-score porté de 0,87 à 0,92, pour 1 à 4 ms de latence additionnelle (IEEE ICC 2026)."
+      - "Support des travaux de thèse sur le contrôle en boucle fermée sensible aux SLA."
+      - "Formation nationale des enseignants à srsRAN (ACD 2026) et travaux pratiques en BUT R&T."
+    en:
+      - "Validation of blockchain-based collaborative intrusion detection: F1-score raised from 0.87 to 0.92, at a cost of 1 to 4 ms of additional latency (IEEE ICC 2026)."
+      - "Support for PhD work on SLA-aware closed-loop control."
+      - "National teacher training on srsRAN (ACD 2026) and lab sessions in the BUT R&T."
   axes: [axe-01, axe-03]
   projects: [serenity]
   students: [harima]
@@ -24,6 +47,25 @@
     en: "Deployment of multi-access networks across varied urban mobile environments — street, metro, suburban rail, vehicle — to evaluate multipath scheduling and mobility management approaches in heterogeneous settings."
   technologies: ["Multipath", "SDN", "Mobilité urbaine", "IoT e-santé"]
   technologies_en: ["Multipath", "SDN", "Urban mobility", "eHealth IoT"]
+  group: testbed
+  diagram: true
+  objectives:
+    fr:
+      - "Évaluer l'ordonnancement multipath et la gestion de la mobilité dans des conditions urbaines réelles, et non seulement en simulation."
+    en:
+      - "Evaluate multipath scheduling and mobility management under real urban conditions, not only in simulation."
+  architecture:
+    fr: "Un terminal multi-interfaces (cellulaire, Wi-Fi) transporte un trafic multipath vers un serveur distant ; l'ordonnanceur est choisi selon les conditions mesurées sur chaque chemin."
+    en: "A multi-interface terminal (cellular, Wi-Fi) carries multipath traffic to a remote server; the scheduler is chosen according to the conditions measured on each path."
+  experiments:
+    fr:
+      - "Campagnes de mesure dans la rue, le métro, le RER et en véhicule."
+      - "Évaluation de GADaM, sélection adaptative de l'ordonnanceur par apprentissage profond (IEEE ICC 2022, IEEE WCNC 2023)."
+      - "Cas d'usage d'objets connectés de santé (SoICT 2022)."
+    en:
+      - "Measurement campaigns in the street, the metro, suburban rail and vehicles."
+      - "Evaluation of GADaM, adaptive deep-learning-based scheduler selection (IEEE ICC 2022, IEEE WCNC 2023)."
+      - "Healthcare IoT use case (SoICT 2022)."
   axes: [axe-01]
   students: [chu]
   publications: [chu2022icc, chu2023wcnc, diakhate2022soict]
@@ -37,6 +79,21 @@
     en: "Service migration in Multi-Access Edge Computing over 5G, driven by an SDN controller and built on QUIC, to preserve service continuity under mobility; container and connection migration is anticipated to reduce perceived latency."
   technologies: ["MEC", "SDN", "QUIC", "5G"]
   repository: "https://gitfront.io/r/tuanctob48/43RCwCMmm2hh/SDSM-for-SDI/"
+  group: software
+  diagram: true
+  objectives:
+    fr:
+      - "Préserver la continuité de service d'un usager mobile en déplaçant le service vers le serveur edge le plus adapté."
+    en:
+      - "Preserve service continuity for a mobile user by moving the service to the most suitable edge server."
+  architecture:
+    fr: "Un contrôleur SDN pilote des hôtes MEC ; lorsque l'usager se déplace, le conteneur et la connexion QUIC sont migrés de manière anticipée vers l'hôte cible."
+    en: "An SDN controller steers MEC hosts; when the user moves, the container and the QUIC connection are migrated in advance to the target host."
+  experiments:
+    fr:
+      - "Temps de migration de connexion divisé par deux environ (Journal of Network and Systems Management, 2025)."
+    en:
+      - "Connection migration time roughly halved (Journal of Network and Systems Management, 2025)."
   axes: [axe-01]
   students: [chu]
   publications: [chu2025jnsm, chu2024hpsr]
@@ -46,10 +103,31 @@
   kind: { fr: "Plateforme expérimentale", en: "Experimental platform" }
   people: "Dr Yann Senova (CHU Henri-Mondor), Mohamed-Aymen Labiod, Abdelhamid Mellouk"
   description:
-    fr: "Plateforme multimodale développée avec l'équipe de neurochirurgie du CHU Henri-Mondor (AP-HP). Elle combine EEG, ECG et réponse électrodermale pour prédire la qualité d'expérience ; la chaîne de traitement extrait des caractéristiques spectrales (entropie différentielle, densité spectrale de puissance) qui alimentent un modèle LSTM multi-tâches."
-    en: "A multimodal platform developed with the neurosurgery team of CHU Henri-Mondor (AP-HP). It combines EEG, ECG and electrodermal activity to predict quality of experience; the pipeline extracts spectral features (differential entropy, power spectral density) feeding a multi-task LSTM model."
+    fr: "Plateforme multimodale développée avec l'équipe de neurochirurgie du CHU Henri-Mondor (AP-HP). Elle combine des signaux physiologiques — EEG, ECG, respiration — pour prédire la qualité d'expérience ; la chaîne de traitement extrait des caractéristiques spectrales (entropie différentielle, densité spectrale de puissance) qui alimentent un modèle LSTM multi-tâches."
+    en: "A multimodal platform developed with the neurosurgery team of CHU Henri-Mondor (AP-HP). It combines physiological signals — EEG, ECG, respiration — to predict quality of experience; the pipeline extracts spectral features (differential entropy, power spectral density) feeding a multi-task LSTM model."
   technologies: ["EEG/ECG", "QoE", "LSTM", "Informatique affective"]
   technologies_en: ["EEG/ECG", "QoE", "LSTM", "Affective computing"]
+  group: testbed
+  diagram: true
+  objectives:
+    fr:
+      - "Mesurer objectivement la qualité d'expérience à partir de la réponse physiologique de l'usager."
+      - "Constituer des données synchronisées réutilisables pour l'apprentissage de modèles de QoE."
+    en:
+      - "Measure quality of experience objectively from the user's physiological response."
+      - "Build reusable synchronised data for training QoE models."
+  architecture:
+    fr: "Des contenus multimédias sont présentés aux participants ; les signaux physiologiques, les contenus et les traces réseau sont acquis de façon synchronisée, puis rassemblés dans une base annotée qui alimente les modèles de QoE."
+    en: "Multimedia content is presented to participants; physiological signals, content and network traces are acquired synchronously, then gathered in an annotated database feeding the QoE models."
+  experiments:
+    fr:
+      - "Protocoles expérimentaux menés avec le CHU Henri-Mondor."
+      - "Prédiction de la qualité vidéo perçue par fusion EEG + ECG : 86,4 % d'exactitude (IEEE GLOBECOM 2025)."
+      - "Neurofeedback EEG en conditions réelles d'enseignement à distance (Neurocomputing, 2026)."
+    en:
+      - "Experimental protocols conducted with CHU Henri-Mondor."
+      - "Perceived video quality prediction through EEG + ECG fusion: 86.4% accuracy (IEEE GLOBECOM 2025)."
+      - "EEG neurofeedback in real online teaching conditions (Neurocomputing, 2026)."
   axes: [axe-02]
   students: [begue]
   projects: [forbath, emo5g]
@@ -67,6 +145,21 @@
   technologies: ["Dataset", "Deepfakes", "Images générées par IA"]
   technologies_en: ["Dataset", "Deepfakes", "AI-generated images"]
   doi: "10.21227/10ap-pk52"
+  group: dataset
+  diagram: true
+  objectives:
+    fr:
+      - "Fournir une base ouverte pour la détection et l'attribution d'images générées par IA."
+    en:
+      - "Provide an open benchmark for detecting and attributing AI-generated images."
+  architecture:
+    fr: "Environ 13 000 images réelles et synthétiques couvrant plusieurs familles de générateurs text-to-image ; base d'évaluation du détecteur DeepGuard."
+    en: "About 13,000 real and synthetic images covering several families of text-to-image generators; evaluation basis for the DeepGuard detector."
+  experiments:
+    fr:
+      - "Évaluation de DeepGuard : précision supérieure à 90 % sur plusieurs ensembles de test (Electronics, 2025)."
+    en:
+      - "Evaluation of DeepGuard: precision above 90% on several test sets (Electronics, 2025)."
   axes: [axe-03]
   students: []
   publications: [namani2025electronics]

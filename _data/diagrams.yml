@@ -1,0 +1,141 @@
+# LIBELLÉS DES SCHÉMAS (SVG inline, _includes/diagrams/*.html).
+# Les schémas sont des illustrations de principe, dessinées pour ce site à partir des publications
+# et du manuscrit HDR ; ils ne reproduisent aucune figure publiée.
+ax1:
+  title: { fr: "Orchestration multi-accès pour la continuité de service", en: "Multi-access orchestration for service continuity" }
+  desc: { fr: "Un contrôleur SDN/SDI pilote un terminal mobile multi-connecté (5G/4G, Wi-Fi, satellite) et la migration de services entre serveurs edge.", en: "An SDN/SDI controller steers a multi-connected mobile terminal (5G/4G, Wi-Fi, satellite) and service migration between edge servers." }
+  controller: { fr: "Contrôleur SDN / SDI", en: "SDN / SDI controller" }
+  controller_sub: { fr: "orchestration · choix de l'ordonnanceur (GADaM)", en: "orchestration · scheduler selection (GADaM)" }
+  control: { fr: "plan de contrôle", en: "control plane" }
+  terminal: { fr: "Terminal mobile", en: "Mobile terminal" }
+  terminal_sub: { fr: "ambulance, véhicule", en: "ambulance, vehicle" }
+  terminal_sub2: { fr: "multi-connecté", en: "multi-connected" }
+  cell: { fr: "5G / 4G", en: "5G / 4G" }
+  wifi: { fr: "Wi-Fi", en: "Wi-Fi" }
+  ntn: { fr: "Satellite (NTN)", en: "Satellite (NTN)" }
+  multipath: { fr: "MPQUIC · codage à descriptions multiples", en: "MPQUIC · multiple description coding" }
+  edge: { fr: "Edge (MEC)", en: "Edge (MEC)" }
+  edge_sub: { fr: "migration de services (QUIC)", en: "service migration (QUIC)" }
+  edge_a: { fr: "serveur A", en: "server A" }
+  edge_b: { fr: "serveur B", en: "server B" }
+ax2:
+  title: { fr: "Chaîne de prédiction de la QoE à partir de signaux physiologiques", en: "Predicting QoE from physiological signals" }
+  desc: { fr: "Du service multimédia aux signaux EEG, ECG et respiratoires, puis aux caractéristiques, aux modèles par modalité, à la fusion et à une QoE prédite assortie d'une incertitude. La boucle vers l'adaptation du réseau est une perspective.", en: "From the multimedia service to EEG, ECG and respiration signals, then features, per-modality models, fusion and a predicted QoE with its uncertainty. The loop back to network adaptation is a perspective." }
+  s1: { fr: "Service", en: "Service" }
+  s1b: { fr: "multimédia", en: "multimedia" }
+  s1c: { fr: "streaming, jeux", en: "streaming, games" }
+  s2: { fr: "Signaux", en: "Signals" }
+  s2b: { fr: "physiologiques", en: "physiological" }
+  s2c: { fr: "EEG · ECG · respiration", en: "EEG · ECG · respiration" }
+  s3: { fr: "Caractéristiques", en: "Features" }
+  s3b: { fr: "spectrales", en: "spectral" }
+  s3c: { fr: "entropie diff., DSP", en: "diff. entropy, PSD" }
+  s4: { fr: "Modèles", en: "Models" }
+  s4b: { fr: "par modalité", en: "per modality" }
+  s4c: { fr: "LSTM multi-tâches", en: "multi-task LSTM" }
+  s5: { fr: "Fusion", en: "Fusion" }
+  s5b: { fr: "multimodale", en: "multimodal" }
+  s5c: { fr: "ensemble · croyances", en: "ensemble · beliefs" }
+  s6: { fr: "QoE prédite", en: "Predicted QoE" }
+  s6b: { fr: "et incertitude", en: "and uncertainty" }
+  s6c: { fr: "attention, fatigue…", en: "attention, fatigue…" }
+  loop: { fr: "Perspective : adaptation du réseau en boucle fermée", en: "Perspective: closed-loop network adaptation" }
+  partner: { fr: "protocoles expérimentaux menés avec le CHU Henri-Mondor", en: "experimental protocols conducted with CHU Henri-Mondor" }
+ax3:
+  title: { fr: "Détection d'intrusion collaborative et intégrité des contenus", en: "Collaborative intrusion detection and content integrity" }
+  desc: { fr: "Des nœuds dotés d'un IDS local partagent leurs alertes dans une blockchain permissionnée dont les validateurs sont choisis par apprentissage par renforcement ; l'ensemble est validé sur un banc 5G SA virtualisé. À droite, la détection et l'attribution d'images synthétiques en trois niveaux.", en: "Nodes running a local IDS share their alerts through a permissioned blockchain whose validators are selected by reinforcement learning; the whole is validated on a virtualised 5G SA testbed. Right: three-level detection and attribution of synthetic images." }
+  comm: { fr: "Intégrité des communications", en: "Communication integrity" }
+  node: { fr: "IDS local", en: "Local IDS" }
+  node_sub: { fr: "véhicule · RSU", en: "vehicle · RSU" }
+  alerts: { fr: "alertes", en: "alerts" }
+  ledger: { fr: "Blockchain permissionnée — registre d'alertes partagé", en: "Permissioned blockchain — shared alert ledger" }
+  rl: { fr: "Agent RL", en: "RL agent" }
+  rl_sub: { fr: "choix des validateurs", en: "validator selection" }
+  rl_sub2: { fr: "scores de confiance", en: "trust scores" }
+  testbed: { fr: "Banc 5G SA virtualisé — srsRAN Project · Open5GS · GNU Radio · ZeroMQ", en: "Virtualised 5G SA testbed — srsRAN Project · Open5GS · GNU Radio · ZeroMQ" }
+  content: { fr: "Intégrité des contenus", en: "Content integrity" }
+  c0: { fr: "Image reçue", en: "Incoming image" }
+  c1: { fr: "1. réelle ou synthétique ?", en: "1. real or synthetic?" }
+  c2: { fr: "2. famille de générateur", en: "2. generator family" }
+  c3: { fr: "3. version du modèle", en: "3. model version" }
+  c4: { fr: "imagerie médicale :", en: "medical imaging:" }
+  c4b: { fr: "apprentissage fédéré", en: "federated learning" }
+inter:
+  title: { fr: "Interactions entre les trois axes", en: "Interactions between the three areas" }
+  desc: { fr: "Trois axes reliés par des couplages : entre les axes 1 et 3, une plateforme commune et un surcoût de sécurité mesuré, établis par des travaux publiés ; les autres couplages, en pointillés, relèvent du programme de recherche.", en: "Three areas linked by couplings: between areas 1 and 3, a shared platform and a measured security overhead, established by published work; the other couplings, dashed, belong to the research programme." }
+  a1: { fr: "Orchestration multi-accès", en: "Multi-access orchestration" }
+  a2: { fr: "QoE et informatique affective", en: "QoE & affective computing" }
+  a3: { fr: "Sécurité collaborative", en: "Collaborative security" }
+  center: { fr: "Orchestration QoE-aware", en: "QoE-aware and" }
+  center2: { fr: "et trust-aware", en: "trust-aware orchestration" }
+  center3: { fr: "objectif du programme", en: "programme objective" }
+  e12a: { fr: "QoE physiologique", en: "physiological QoE" }
+  e12b: { fr: "comme entrée d'orchestration", en: "as an orchestration input" }
+  e23a: { fr: "apprentissage fédéré", en: "federated learning" }
+  e23b: { fr: "des biosignaux", en: "on biosignals" }
+  e13a: { fr: "plateforme partagée · surcoût mesuré (1 à 4 ms)", en: "shared platform · measured overhead (1–4 ms)" }
+  e13b: { fr: "confiance intégrée aux politiques de pilotage", en: "trust built into steering policies" }
+  platform: { fr: "Plateforme 5G SA convergée (srsRAN + Open5GS)", en: "Converged 5G SA platform (srsRAN + Open5GS)" }
+pf5g:
+  title: { fr: "Architecture fonctionnelle de la plateforme 5G SA convergée", en: "Functional architecture of the converged 5G SA platform" }
+  ue: { fr: "Terminaux (UE)", en: "Terminals (UE)" }
+  gnb: { fr: "gNB", en: "gNB" }
+  gnb_sub: { fr: "srsRAN Project", en: "srsRAN Project" }
+  core: { fr: "Cœur 5G SA", en: "5G SA core" }
+  core_sub: { fr: "Open5GS · AMF, SMF, UPF", en: "Open5GS · AMF, SMF, UPF" }
+  dn: { fr: "Services", en: "Services" }
+  dn_sub: { fr: "edge, applis", en: "edge, apps" }
+  radio: { fr: "radio : ZeroMQ ou USRP", en: "radio: ZeroMQ or USRP" }
+  sat: { fr: "émulation de liens satellite", en: "satellite link emulation" }
+  mods: { fr: "Modules : IDS collaboratif sur blockchain · contrôle en boucle fermée", en: "Modules: blockchain-based collaborative IDS · closed-loop control" }
+pfmulti:
+  title: { fr: "Principe de la plateforme de réseaux multi-accès", en: "Principle of the multi-access networking platform" }
+  env: { fr: "rue · métro · RER · véhicule", en: "street · metro · suburban rail · vehicle" }
+  term: { fr: "Terminal multi-interfaces", en: "Multi-interface terminal" }
+  sched: { fr: "ordonnanceur multipath", en: "multipath scheduler" }
+  sched2: { fr: "choisi par GADaM", en: "selected by GADaM" }
+  p1: { fr: "cellulaire", en: "cellular" }
+  p2: { fr: "Wi-Fi", en: "Wi-Fi" }
+  srv: { fr: "Serveur", en: "Server" }
+  srv_sub: { fr: "mesures par chemin", en: "per-path measurements" }
+pfsdsm:
+  title: { fr: "Principe de la migration de services définie par logiciel", en: "Principle of software-defined service migration" }
+  ctrl: { fr: "Contrôleur SDN", en: "SDN controller" }
+  hostA: { fr: "Hôte MEC A", en: "MEC host A" }
+  hostB: { fr: "Hôte MEC B", en: "MEC host B" }
+  svc: { fr: "service", en: "service" }
+  mig: { fr: "conteneur + connexion QUIC", en: "container + QUIC connection" }
+  ue: { fr: "usager mobile", en: "mobile user" }
+  move: { fr: "déplacement", en: "movement" }
+pfqoe:
+  title: { fr: "Chaîne d'acquisition de la plateforme QoE physiologique", en: "Acquisition chain of the physiological QoE platform" }
+  stim: { fr: "Stimuli", en: "Stimuli" }
+  stim_sub: { fr: "contenus multimédias", en: "multimedia content" }
+  part: { fr: "Participant", en: "Participant" }
+  part_sub: { fr: "EEG · ECG · respiration", en: "EEG · ECG · respiration" }
+  acq: { fr: "Acquisition", en: "Acquisition" }
+  acq_sub: { fr: "synchronisée", en: "synchronised" }
+  net: { fr: "traces réseau", en: "network traces" }
+  db: { fr: "Base de données", en: "Database" }
+  db_sub: { fr: "annotations QoE", en: "QoE annotations" }
+  mod: { fr: "Modèles QoE", en: "QoE models" }
+pfdg:
+  title: { fr: "Constitution et usage du jeu de données DeepGuardDB", en: "Building and using the DeepGuardDB dataset" }
+  real: { fr: "Images réelles", en: "Real images" }
+  gen: { fr: "Images générées", en: "Generated images" }
+  gen_sub: { fr: "modèles text-to-image", en: "text-to-image models" }
+  db: { fr: "DeepGuardDB", en: "DeepGuardDB" }
+  db_sub: { fr: "environ 13 000 images", en: "about 13,000 images" }
+  use: { fr: "DeepGuard", en: "DeepGuard" }
+  use_sub: { fr: "réelle / synthétique → famille → version", en: "real / synthetic → family → version" }
+teach:
+  title: { fr: "Continuité entre enseignement et recherche", en: "Continuity between teaching and research" }
+  n1: { fr: "Cours, TD, TP", en: "Lectures, tutorials, labs" }
+  n1b: { fr: "BUT R&T · EPISEN", en: "BUT R&T · EPISEN" }
+  n2: { fr: "SAÉ et projets", en: "SAÉ and projects" }
+  n2b: { fr: "ex. SAÉ 5.01 (5G)", en: "e.g. SAÉ 5.01 (5G)" }
+  n3: { fr: "Stages", en: "Internships" }
+  n3b: { fr: "BUT, master, ingénieur", en: "BUT, master's, engineering" }
+  n4: { fr: "Thèses", en: "PhDs" }
+  n4b: { fr: "co-encadrement", en: "co-supervision" }
+  band: { fr: "Plateformes partagées — srsRAN · Open5GS · OpenAirInterface · GNU Radio · USRP", en: "Shared platforms — srsRAN · Open5GS · OpenAirInterface · GNU Radio · USRP" }

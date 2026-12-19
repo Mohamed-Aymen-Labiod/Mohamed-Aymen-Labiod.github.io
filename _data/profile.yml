@@ -10,12 +10,15 @@ fr:
     - name: "Laboratoire LISSI (EA 3956) — Équipe CIR"
   signature: "Réseaux critiques adaptatifs et de confiance"
   summary: >-
-    Mes recherches portent sur les réseaux de communication au service d'usages critiques —
-    santé connectée, transport intelligent, agriculture. Elles s'organisent en trois axes :
-    l'orchestration de réseaux dynamiques et multi-accès, la qualité d'expérience estimée par
-    l'informatique affective, et la sécurité collaborative. J'ai co-encadré quatre thèses soutenues,
-    j'en co-encadre trois en cours, et j'assure la coordination internationale du projet MED-EDGE-AI,
-    sélectionné par le programme PRIMA en 2026.
+    Mes recherches portent sur des réseaux capables de s'adapter à des contextes très dynamiques,
+    attentifs à l'expérience réellement vécue par leurs usagers et dignes de confiance, au service
+    d'usages critiques : santé connectée, transport intelligent, agriculture intelligente. Elles
+    s'organisent en trois axes — l'orchestration des réseaux dynamiques et multi-accès, la qualité
+    d'expérience estimée à partir de signaux physiologiques, la sécurité collaborative — et s'appuient
+    sur des plateformes expérimentales ouvertes, de la radio logicielle au cœur de réseau 5G.
+    Je coordonne le projet méditerranéen MED-EDGE-AI, retenu par le programme PRIMA, et contribue
+    à l'animation de la communauté IEEE Communications Society au sein du comité technique
+    Mobile and Wireless Networks.
   # Parcours, du plus ancien au plus récent (chronologie de gauche à droite).
   career:
     - period: "2015"
@@ -41,12 +44,14 @@ en:
     - name: "LISSI Laboratory (EA 3956) — CIR Team"
   signature: "Adaptive and Trustworthy Networks for Critical Services"
   summary: >-
-    My research addresses communication networks serving critical uses — connected healthcare,
-    intelligent transportation, agriculture. It is organised in three areas: the orchestration of
-    dynamic, multi-access networks; quality of experience estimated through affective computing;
-    and collaborative security. I have co-supervised four defended PhD theses, currently co-supervise
-    three more, and act as international coordinator of the MED-EDGE-AI project, selected by the
-    PRIMA programme in 2026.
+    My research addresses networks that adapt to highly dynamic contexts, pay attention to the
+    experience their users actually live, and deserve their trust, in support of critical uses:
+    connected healthcare, intelligent transportation and smart agriculture. It is organised in three
+    areas — the orchestration of dynamic, multi-access networks; quality of experience estimated from
+    physiological signals; and collaborative security — and relies on open experimental platforms,
+    from software-defined radio to the 5G core. I coordinate the Mediterranean MED-EDGE-AI project,
+    selected by the PRIMA programme, and help lead the IEEE Communications Society community within
+    the Mobile and Wireless Networks Technical Committee.
   career:
     - period: "2015"
       role: "M.Sc. in Telecommunications, Networks and Multimedia"

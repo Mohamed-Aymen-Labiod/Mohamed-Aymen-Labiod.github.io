@@ -14,6 +14,57 @@
 
 <section class="section section--tight" aria-label="{{ t.pubs_filter }}">
   <div class="container">
+{%- comment -%} Production annuelle (calculée à partir de publications.yml) {%- endcomment -%}
+{%- assign ymin = years | last -%}{%- assign ymax = years | first -%}
+{%- assign ny = ymax | minus: ymin | plus: 1 -%}
+{%- assign cmax = 1 -%}
+{%- for y in (ymin..ymax) -%}{%- assign c = 0 -%}{%- for pub in site.data.publications -%}{%- if pub.year == y -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if c > cmax -%}{%- assign cmax = c -%}{%- endif -%}{%- endfor -%}
+{%- assign bw = 640 | divided_by: ny -%}{%- assign scale = 140.0 | divided_by: cmax -%}
+<figure class="pub-chart">
+  <figcaption><span class="label-heading">{{ t.pubs_chart_title }}</span> <span class="pub-chart-caption">{{ t.pubs_chart_caption }}</span></figcaption>
+  <svg class="dg" viewBox="0 0 680 200" role="img" aria-labelledby="pc-t" xmlns="http://www.w3.org/2000/svg">
+    <title id="pc-t">{{ t.pubs_chart_title }}</title>
+    <path class="dg-sep" d="M20,170 L660,170"/>
+    {%- for y in (ymin..ymax) %}
+    {%- assign cj = 0 -%}{%- assign cc = 0 -%}{%- assign co = 0 -%}
+    {%- for pub in site.data.publications -%}{%- if pub.year == y -%}
+      {%- if pub.type == "journal" or pub.type == "book" -%}{%- assign cj = cj | plus: 1 -%}{%- elsif pub.type == "conference" or pub.type == "workshop" -%}{%- assign cc = cc | plus: 1 -%}{%- else -%}{%- assign co = co | plus: 1 -%}{%- endif -%}
+    {%- endif -%}{%- endfor -%}
+    {%- assign tot = cj | plus: cc | plus: co -%}
+    {%- assign i = y | minus: ymin -%}
+    {%- assign x = i | times: bw | plus: 20 | plus: 8 -%}{%- assign w = bw | minus: 16 -%}
+    {%- assign hj = cj | times: scale -%}{%- assign hc = cc | times: scale -%}{%- assign ho = co | times: scale -%}
+    {%- assign cx = w | divided_by: 2.0 | plus: x -%}{%- assign yj = 170 | minus: hj -%}{%- assign yc = yj | minus: hc -%}{%- assign yo = yc | minus: ho %}
+    <g>
+      <title>{{ y }} — {{ t.pub_group_journal }} {{ cj }}, {{ t.pub_group_conf }} {{ cc }}, {{ t.pub_group_other }} {{ co }}</title>
+      {%- if cj > 0 %}<rect class="pc-j" x="{{ x }}" y="{{ yj }}" width="{{ w }}" height="{{ hj }}"/>{% endif %}
+      {%- if cc > 0 %}<rect class="pc-c" x="{{ x }}" y="{{ yc }}" width="{{ w }}" height="{{ hc }}"/>{% endif %}
+      {%- if co > 0 %}<rect class="pc-o" x="{{ x }}" y="{{ yo }}" width="{{ w }}" height="{{ ho }}"/>{% endif %}
+      {%- if tot > 0 %}<text class="dg-small" x="{{ cx }}" y="{{ yo | minus: 6 }}" text-anchor="middle">{{ tot }}</text>{% endif %}
+      <text class="dg-small" x="{{ cx }}" y="188" text-anchor="middle">{{ y }}</text>
+    </g>
+    {%- endfor %}
+  </svg>
+  <p class="pub-chart-legend" aria-hidden="true"><span class="pc-key pc-key--j"></span>{{ t.pub_group_journal }} <span class="pc-key pc-key--c"></span>{{ t.pub_group_conf }} <span class="pc-key pc-key--o"></span>{{ t.pub_group_other }}</p>
+  <details class="fold fold--table">
+    <summary><span class="fold-title">{{ t.pubs_chart_table }}</span></summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="{{ t.pubs_chart_title }}">
+      <table class="relations pub-chart-table">
+        <thead><tr><th scope="col">{{ t.pubs_year }}</th><th scope="col">{{ t.pub_group_journal }}</th><th scope="col">{{ t.pub_group_conf }}</th><th scope="col">{{ t.pub_group_other }}</th><th scope="col">{{ t.pubs_chart_total }}</th></tr></thead>
+        <tbody>
+        {%- for y in (ymin..ymax) reversed %}
+        {%- assign cj = 0 -%}{%- assign cc = 0 -%}{%- assign co = 0 -%}
+        {%- for pub in site.data.publications -%}{%- if pub.year == y -%}
+          {%- if pub.type == "journal" or pub.type == "book" -%}{%- assign cj = cj | plus: 1 -%}{%- elsif pub.type == "conference" or pub.type == "workshop" -%}{%- assign cc = cc | plus: 1 -%}{%- else -%}{%- assign co = co | plus: 1 -%}{%- endif -%}
+        {%- endif -%}{%- endfor %}
+          <tr><th scope="row">{{ y }}</th><td>{{ cj }}</td><td>{{ cc }}</td><td>{{ co }}</td><td>{{ cj | plus: cc | plus: co }}</td></tr>
+        {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>
+
     <form class="pub-filters js-only" data-pub-filters role="search" aria-label="{{ t.pubs_filter }}" onsubmit="return false">
       <div class="filter-field filter-field--search">
         <label for="pub-q">{{ t.pubs_search }}</label>
@@ -34,9 +85,22 @@
           {%- for a in site.data.research_axes %}<option value="{{ a.id }}">{{ a.number }} — {{ a[L].title }}</option>{% endfor %}
         </select>
       </div>
+      <div class="filter-field">
+        <label for="pub-year">{{ t.pubs_year }}</label>
+        <select id="pub-year" name="annee" data-filter="year">
+          <option value="">{{ t.pubs_all_years }}</option>
+          {%- for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+        </select>
+      </div>
       <button type="reset" class="filter-reset">{{ t.pubs_reset }}</button>
       <p class="filter-count" aria-live="polite" data-count data-one="{{ t.pubs_count_one }}" data-many="{{ t.pubs_count_many }}"></p>
     </form>
+    <div class="pub-export js-only" data-export-bar data-none="{{ t.export_none }}">
+      <span class="pub-export-label">{{ t.export_label }}</span>
+      <span class="pub-export-group">{{ t.export_shown }}{{ t.colon }} <button type="button" data-export="bib" data-scope="shown">BibTeX</button> <button type="button" data-export="ris" data-scope="shown">RIS</button></span>
+      <span class="pub-export-group">{{ t.export_selected }} (<span data-selcount>0</span>){{ t.colon }} <button type="button" data-export="bib" data-scope="selected">BibTeX</button> <button type="button" data-export="ris" data-scope="selected">RIS</button></span>
+      <span class="pub-export-msg" role="status" data-export-msg></span>
+    </div>
 
     <p class="pub-empty" data-empty hidden>{{ t.pubs_none }}</p>
 
@@ -52,3 +116,10 @@
     {%- endfor %}
   </div>
 </section>
+
+{%- comment -%} Métadonnées pour l'export BibTeX / RIS (sans quartile ni facteur d'impact) {%- endcomment -%}
+<script type="application/json" id="pub-data">[
+{%- for pub in site.data.publications -%}
+{"id":{{ pub.id | jsonify }},"type":{{ pub.type | jsonify }},"year":{{ pub.year | jsonify }},"authors":{{ pub.authors | jsonify }},"title":{{ pub.title | jsonify }},"venue":{{ pub.venue | jsonify }},"details":{{ pub.details | default: "" | jsonify }},"doi":{{ pub.doi | default: "" | jsonify }},"url":{{ pub.url | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]</script>

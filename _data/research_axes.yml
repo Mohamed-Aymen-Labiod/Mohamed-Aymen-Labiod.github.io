@@ -12,6 +12,10 @@
 #       - fr: "..." · en: "..." · pubs: [id, ...]
 #     ongoing:                  # TRAVAUX EN COURS — thèses et projets effectivement engagés
 #       - fr: "..." · en: "..." · students: [] · projects: []
+#     problems: { fr: [...], en: [...] }   # problématique et verrous
+#     methodology: { fr, en }              # démarche
+#     results:                  # RÉSULTATS — uniquement tirés de publications parues (champ pub obligatoire)
+#       - value: "..." · value_en · fr · en · pub: id
 #     perspectives:             # PERSPECTIVES — d'après le manuscrit HDR (§ 2.8, 3.5, 4.6.3) ; affichées si renseignées
 #       - fr: "..." · en: "..."
 #
@@ -33,6 +37,37 @@
   keywords:
     fr: ["SDN/NFV", "Edge Computing", "Multipath", "5G-NTN", "V2X", "Cross-layer", "QUIC"]
     en: ["SDN/NFV", "Edge Computing", "Multipath", "5G-NTN", "V2X", "Cross-layer", "QUIC"]
+  problems:
+    fr:
+      - "Maintenir la continuité des services critiques lorsque la mobilité, l'accès radio et la charge varient en permanence : handovers, zones sans couverture, congestion."
+      - "Choisir à chaque instant l'ordonnanceur multipath et l'accès adaptés aux conditions de chemin, plutôt qu'une configuration statique."
+      - "Intégrer les segments non terrestres (satellite, drone) à la multi-connectivité pour acheminer des flux vitaux."
+    en:
+      - "Keeping critical services continuous when mobility, radio access and load change constantly: handovers, coverage gaps, congestion."
+      - "Choosing, at every moment, the multipath scheduler and access suited to path conditions rather than a static configuration."
+      - "Bringing non-terrestrial segments (satellite, UAV) into multi-connectivity to carry vital flows."
+  methodology:
+    fr: "Conception de mécanismes d'orchestration — infrastructure définie par logiciel (SDI), migration de services fondée sur QUIC et SDN, sélection apprise de l'ordonnanceur multipath, multi-connectivité MPQUIC avec codage à descriptions multiples — puis évaluation par simulation, sur banc d'essai et en mobilité urbaine réelle, dans des scénarios de transport sanitaire."
+    en: "Designing orchestration mechanisms — software-defined infrastructure (SDI), QUIC- and SDN-based service migration, learned multipath scheduler selection, MPQUIC multi-connectivity with multiple description coding — then evaluating them in simulation, on testbeds and under real urban mobility, in healthcare transport scenarios."
+  results:
+    - value: "45 s → < 15 s"
+      fr: "Durée d'interruption de service lors de la panne d'une station de base, grâce à l'intervention d'un véhicule relais SDI."
+      en: "Service interruption time when a base station fails, thanks to an SDI relay vehicle."
+      pub: chu2025tvt
+    - value: "+30 à 40 %"
+      value_en: "+30 to 40%"
+      fr: "Débit dans le scénario de couverture opportuniste (agrégation de liens par un véhicule tiers), avec une latence réduite d'environ 20 %."
+      en: "Throughput in the opportunistic coverage scenario (link aggregation through a third-party vehicle), with latency reduced by about 20%."
+      pub: chu2025tvt
+    - value: "÷ 2"
+      fr: "Temps de migration de connexion avec la migration de services fondée sur QUIC, déclenchée par un acteur tiers."
+      en: "Connection migration time with QUIC-based service migration triggered by a third party."
+      pub: chu2025jnsm
+    - value: "+0,5 MOS"
+      value_en: "+0.5 MOS"
+      fr: "Qualité perçue avec l'approche cross-layer associant MPQUIC, codage à descriptions multiples et sélection multi-accès, avec une latence réduite d'environ 35 %."
+      en: "Perceived quality with the cross-layer approach combining MPQUIC, multiple description coding and multi-access selection, with latency reduced by about 35%."
+      pub: elhachi2024ijcs
   contributions:
     - fr: "Schémas cross-layer pour la diffusion vidéo HEVC à faible latence dans les réseaux véhiculaires (VANET)."
       en: "Cross-layer schemes for low-latency HEVC video streaming in vehicular networks (VANETs)."
@@ -85,6 +120,28 @@
   keywords:
     fr: ["QoE", "EEG/ECG", "Informatique affective", "LSTM multi-tâches", "Fusion multimodale"]
     en: ["QoE", "EEG/ECG", "Affective computing", "Multi-task LSTM", "Multimodal fusion"]
+  problems:
+    fr:
+      - "Les indicateurs de qualité de service et les questionnaires (MOS) ne renseignent l'expérience vécue qu'indirectement et a posteriori."
+      - "Les signaux physiologiques sont bruités, variables d'un sujet à l'autre et parfois incomplets."
+      - "Pour être utile au réseau, une prédiction doit être rapide et accompagnée d'une mesure de sa fiabilité."
+    en:
+      - "Quality-of-service indicators and questionnaires (MOS) reflect the lived experience only indirectly and after the fact."
+      - "Physiological signals are noisy, vary between subjects and are sometimes incomplete."
+      - "To be useful to the network, a prediction must be fast and come with a measure of its reliability."
+  methodology:
+    fr: "Protocoles expérimentaux menés avec le CHU Henri-Mondor, synchronisant signaux physiologiques (EEG, ECG, respiration), contenus multimédias et traces réseau ; extraction de caractéristiques spectrales ; modèles d'apprentissage profond multi-tâches par modalité ; fusion multimodale par apprentissage d'ensemble, puis par fonctions de croyance pour représenter l'incertitude."
+    en: "Experimental protocols conducted with CHU Henri-Mondor, synchronising physiological signals (EEG, ECG, respiration), multimedia content and network traces; spectral feature extraction; per-modality multi-task deep learning models; multimodal fusion through ensemble learning, then belief functions to represent uncertainty."
+  results:
+    - value: "86,4 %"
+      value_en: "86.4%"
+      fr: "Exactitude de la prédiction de la qualité vidéo perçue par fusion EEG + ECG et apprentissage d'ensemble (empilement)."
+      en: "Accuracy of perceived video quality prediction with EEG + ECG fusion and ensemble learning (stacking)."
+      pub: begue2025globecom
+    - value: ""
+      fr: "Hausse de l'attention des étudiants avec un neurofeedback EEG sec, personnalisé et en temps réel, en conditions réelles d'enseignement à distance."
+      en: "Increased student attention with real-time, personalised dry-EEG neurofeedback in everyday online teaching conditions."
+      pub: senova2026neurocomputing
   contributions:
     - fr: "Modèle de prédiction de la QoE fondé sur l'informatique affective."
       en: "An affective-computing-driven QoE prediction model."
@@ -128,6 +185,39 @@
   keywords:
     fr: ["Détection d'intrusion collaborative", "Blockchain", "Apprentissage par renforcement", "6G", "Deepfakes"]
     en: ["Collaborative intrusion detection", "Blockchain", "Reinforcement learning", "6G", "Deepfakes"]
+  problems:
+    fr:
+      - "Des entités qui ne se font pas a priori confiance doivent partager des alertes sans autorité centrale."
+      - "Le coût de la sécurité — consensus, validation des blocs — doit rester compatible avec les exigences temps réel du V2X."
+      - "Les contenus générés par IA, jusque dans l'imagerie médicale, menacent l'intégrité des données transportées."
+    en:
+      - "Entities that do not trust each other a priori must share alerts without a central authority."
+      - "The cost of security — consensus, block validation — must remain compatible with the real-time requirements of V2X."
+      - "AI-generated content, including in medical imaging, threatens the integrity of the data being carried."
+  methodology:
+    fr: "Détection d'intrusion collaborative combinant apprentissage d'ensemble, blockchain permissionnée et sélection des validateurs par apprentissage par renforcement ; validation en simulation puis sur un banc 5G SA virtualisé (srsRAN Project, Open5GS) ; détection et attribution d'images synthétiques par réseaux convolutifs et apprentissage d'ensemble, transposées à l'imagerie médicale par apprentissage fédéré."
+    en: "Collaborative intrusion detection combining ensemble learning, a permissioned blockchain and reinforcement-learning-based validator selection; validation in simulation and then on a virtualised 5G SA testbed (srsRAN Project, Open5GS); detection and attribution of synthetic images with convolutional networks and ensemble learning, carried over to medical imaging through federated learning."
+  results:
+    - value: "0,87 → 0,92"
+      value_en: "0.87 → 0.92"
+      fr: "F1-score du système de détection d'intrusion grâce au partage collaboratif des alertes, mesuré sur banc 5G SA virtualisé."
+      en: "F1-score of the intrusion detection system thanks to collaborative alert sharing, measured on a virtualised 5G SA testbed."
+      pub: labiod2026icc
+    - value: "+1 à 4 ms"
+      value_en: "+1 to 4 ms"
+      fr: "Latence de bout en bout ajoutée par les opérations de consensus de la blockchain permissionnée."
+      en: "End-to-end latency added by the permissioned blockchain's consensus operations."
+      pub: labiod2026icc
+    - value: "99,0 %"
+      value_en: "99.0%"
+      fr: "Exactitude du détecteur collaboratif par apprentissage d'ensemble, pour un taux de faux positifs de 2,3 %."
+      en: "Accuracy of the collaborative ensemble-learning detector, with a 2.3% false-positive rate."
+      pub: chelghoum2025comnet
+    - value: "> 90 %"
+      value_en: "> 90%"
+      fr: "Précision de DeepGuard sur plusieurs ensembles de test, y compris face à des modèles génératifs absents de l'apprentissage."
+      en: "DeepGuard precision on several test sets, including against generative models absent from training."
+      pub: namani2025electronics
   contributions:
     - fr: "Système de détection d'intrusion collaboratif fondé sur la blockchain et l'IA pour l'IoT 6G, étendu au V2X avec gestion de la confiance par apprentissage par renforcement."
       en: "Blockchain- and AI-based collaborative intrusion detection for 6G IoT, extended to V2X with reinforcement-learning-based trust management."

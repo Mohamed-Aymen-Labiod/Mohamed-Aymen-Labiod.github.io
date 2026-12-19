@@ -107,5 +107,9 @@ engagement:
     fr: "Animation d'une journée de formation sur l'utilisation de srsRAN dans la pédagogie en BUT R&T (ressource Réseaux cellulaires), ACD 2026, Saint-Malo."
     en: "Led a training day on using srsRAN in BUT R&T teaching (Cellular Networks module), ACD 2026, Saint-Malo."
   - year: "2024 –"
-    fr: "Co-responsable du groupe de travail national « parcours ROM » de l'ACD R&T."
-    en: "Co-chair of the national “ROM pathway” working group of the R&T ACD."
+    fr: "Co-responsable du groupe de travail national « Sécu-ROM » de l'ACD R&T, depuis 2024."
+    en: "Co-lead of the national “Sécu-ROM” working group within ACD R&T, since 2024."
+
+# RESSOURCES PÉDAGOGIQUES TÉLÉCHARGEABLES — section affichée seulement si la liste n'est pas vide.
+# Format : - code: "R4.04" · title: { fr, en } · url: "/assets/teaching/xxx.pdf" · detail: { fr, en }
+resources: []

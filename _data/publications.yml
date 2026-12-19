@@ -10,17 +10,19 @@
 #     venue: "IEEE Communications Surveys & Tutorials"
 #     details: "vol. 28, pp. 6727–6756"           # facultatif
 #     location: { fr: "Pise, Italie", en: "Pisa, Italy" }   # facultatif (conférences)
-#     rank: "Q1"                       # facultatif
+#     rank: "Q1"                       # facultatif, conservé mais NON affiché pour l'instant
 #     impact: "46.7"                   # facultatif, conservé mais NON affiché (valeur annuelle, varie selon la source)
 #     doi: ""                          # facultatif → lien https://doi.org/…
 #     url: ""                          # facultatif, lien complémentaire (arXiv, éditeur…)
+#     hal: ""                          # facultatif, notice HAL (URL complète)
+#     pdf: ""                          # facultatif, PDF auteur autorisé (ex. /assets/pdf/xxx.pdf)
 #     note: { fr: "", en: "" }         # facultatif
 #     axes: [axe-01]                   # axes de recherche (research_axes.yml)
 #     students: []                     # doctorants co-auteurs (supervision.yml)
 #     selected: true                   # mise en avant sur l'accueil
 #
 # Sources : ancienne page publications.html, manuscrit HDR (septembre 2026) ; DOI ajoutés
-# uniquement lorsqu'ils ont été vérifiés (IEEE Xplore, ACM DL, arXiv).
+# uniquement lorsqu'ils ont été vérifiés (IEEE Xplore, ACM DL, arXiv ; Crossref le 18/12/2026).
 # Les manuscrits en cours d'évaluation ne sont pas listés.
 
 # ---------------------------------------------------------------- Revues ----
@@ -60,6 +62,7 @@
   details: "vol. 74(3), pp. 4639–4655"
   rank: "Q1"
   impact: "6.1"
+  doi: "10.1109/TVT.2024.3458836"
   axes: [axe-01]
   students: [chu]
   selected: true
@@ -73,6 +76,7 @@
   details: "vol. 270, 111568"
   rank: "Q1"
   impact: "4.4"
+  doi: "10.1016/j.comnet.2025.111568"
   axes: [axe-03]
   students: [chelghoum]
   selected: true
@@ -86,6 +90,7 @@
   details: "vol. 257, 111014"
   rank: "Q1"
   impact: "4.4"
+  doi: "10.1016/j.comnet.2024.111014"
   axes: [axe-01]
   students: [elhachi]
   selected: false
@@ -99,6 +104,7 @@
   details: "33(2)"
   rank: "Q1"
   impact: "4.1"
+  doi: "10.1007/s10922-025-09909-0"
   axes: [axe-01]
   students: [chu]
   selected: false
@@ -112,6 +118,7 @@
   details: "14(4), 665"
   rank: "Q1"
   impact: "2.6"
+  doi: "10.3390/electronics14040665"
   axes: [axe-03]
   selected: false
 
@@ -123,6 +130,7 @@
   venue: "International Journal of Communication Systems (Wiley)"
   details: "e5941"
   rank: "Q2"
+  doi: "10.1002/dac.5941"
   axes: [axe-01]
   students: [elhachi]
   selected: false
@@ -137,6 +145,7 @@
   rank: "Q1"
   impact: "10.9"
   url: "https://arxiv.org/abs/2311.02647"
+  doi: "10.1109/MCOM.002.2200870"
   axes: [axe-02]
   students: [begue]
   selected: true
@@ -150,6 +159,7 @@
   details: "vol. 15, pp. 28–39"
   rank: "Q1"
   impact: "8.4"
+  doi: "10.1016/j.vehcom.2018.11.004"
   axes: [axe-01]
   selected: false
 
@@ -162,6 +172,7 @@
   details: "vol. 104, pp. 23–34"
   rank: "Q1"
   impact: "3.2"
+  doi: "10.1016/j.aeue.2019.03.001"
   axes: [axe-01]
   selected: false
 
@@ -176,6 +187,7 @@
   note:
     fr: "Gestion d'infrastructures réseau pour l'IoT en e-santé : SDN, 5G/6G, Edge Computing, multipath. Issu de la thèse de T.-T. Chu (UPEC, 2023)."
     en: "Network infrastructure management for eHealth IoT: SDN, 5G/6G, Edge Computing, multipath. Based on T.-T. Chu's PhD (UPEC, 2023)."
+  doi: "10.1002/9781394388608"
   axes: [axe-01]
   students: [chu]
   selected: true
@@ -199,6 +211,7 @@
   title: "Advancing Quality of Experience Prediction for Next-Generation Networks via Multimodal Physiological Data and Ensemble Learning"
   venue: "IEEE GLOBECOM 2025"
   location: { fr: "Taipei, Taïwan", en: "Taipei, Taiwan" }
+  doi: "10.1109/GLOBECOM59602.2025.11432228"
   axes: [axe-02]
   students: [begue]
   selected: false
@@ -210,6 +223,7 @@
   title: "Quality of Experience Based Trustworthiness for LLMs: New Approach and Use Case"
   venue: "IEEE ICC 2025"
   location: { fr: "Montréal, Canada", en: "Montréal, Canada" }
+  doi: "10.1109/ICC52391.2025.11161285"
   axes: [axe-02, axe-03]
   selected: false
 
@@ -220,6 +234,7 @@
   title: "Federated Learning for Securing Medical Imaging Against Deepfakes in 6G Smart Hospitals"
   venue: "IEEE International Conference on Cyber Security and Resilience (CSR 2025)"
   location: { fr: "La Canée, Grèce", en: "Chania, Greece" }
+  doi: "10.1109/CSR64739.2025.11130027"
   axes: [axe-03]
   selected: false
 
@@ -275,6 +290,7 @@
   title: "A Multi-Task Approach for Real-Time Quality of Experience Factors Prediction from Physiological Data"
   venue: "IEEE GLOBECOM 2023"
   location: { fr: "Kuala Lumpur, Malaisie", en: "Kuala Lumpur, Malaysia" }
+  doi: "10.1109/GLOBECOM54140.2023.10436753"
   axes: [axe-02]
   students: [begue]
   selected: false
@@ -286,6 +302,7 @@
   title: "GADaM on the road — Smart Approach to Multi-Access Networks: Analytical and Practical Evaluation in Various Urban Mobile Environments"
   venue: "IEEE WCNC 2023"
   location: { fr: "Glasgow, Royaume-Uni", en: "Glasgow, United Kingdom" }
+  doi: "10.1109/WCNC55385.2023.10119112"
   axes: [axe-01]
   students: [chu]
   selected: false
@@ -311,6 +328,7 @@
   venue: "IEEE ICC 2022"
   details: "pp. 4908–4913"
   location: { fr: "Séoul, Corée du Sud", en: "Seoul, South Korea" }
+  doi: "10.1109/ICC45855.2022.9838658"
   axes: [axe-01]
   students: [chu]
   selected: false
@@ -323,6 +341,7 @@
   venue: "6th IFAC Symposium on Telematics Applications"
   details: "pp. 89–94"
   location: { fr: "Nancy, France", en: "Nancy, France" }
+  doi: "10.1016/j.ifacol.2022.08.015"
   axes: [axe-02]
   selected: false
 

@@ -5,7 +5,9 @@
 # Doctorant :
 #   - id: chu                         # réutilisé par publications.yml (champ students)
 #     summary: { fr, en }             # contribution en une phrase (facultatif)
-#     title_note: { fr, en }          # précision sur l'intitulé (facultatif)
+#     topic: { fr, en }               # thématique, quand l'intitulé officiel n'est pas connu
+#     role: co                        # direction | codirection | co (co-encadrement)
+#     career: { fr, en }              # devenir du docteur (facultatif, affiché si renseigné)
 #     name: "Tran-Tuan Chu"
 #     status: defended | ongoing
 #     start: 2023                     # année de début, facultative (non inventée si inconnue)
@@ -23,6 +25,7 @@ phd:
   - id: begue
     name: "Joshua Bègue"
     status: defended
+    role: co
     defense: { year: 2025, month: 5 }
     title: "Étude de la relation entre la qualité d'expérience (QoE) subjective et les signaux physiologiques lors de l'utilisation d'un service multimédia"
     title_en: "Relationship between subjective quality of experience (QoE) and physiological signals during multimedia service use"
@@ -39,13 +42,14 @@ phd:
     projects: [forbath, educovid, emo5g]
 
   - id: elhachi
-    name: "Hana El-Hachi"
+    name: "Hana Elhachi"
     status: defended
+    role: co
     defense: { year: 2025, month: 1 }
     title: "Approche intelligente inter-couches pour réseaux terrestres et non terrestres multi-accès : cas d'usage e-santé en temps réel"
     title_en: "Intelligent cross-layer approach for multi-access terrestrial and non-terrestrial networks: a real-time eHealth use case"
     share: "30 %"
-    supervision: { fr: "Cotutelle avec l'Université de Guelma (Algérie)", en: "Joint supervision with the University of Guelma (Algeria)" }
+    supervision: { fr: "Co-encadrement avec l'Université de Guelma (Algérie)", en: "Co-supervised with the University of Guelma (Algeria)" }
     funding: { fr: "Financement algérien", en: "Algerian funding" }
     summary:
       fr: "Transmission vidéo sur réseaux non terrestres en environnement véhiculaire : codage à descriptions multiples et transport multipath (MPQUIC) pour maintenir la QoE malgré les ruptures de connectivité."
@@ -56,6 +60,7 @@ phd:
   - id: chu
     name: "Tran-Tuan Chu"
     status: defended
+    role: co
     defense: { year: 2023, month: 12 }
     title: "Gestion complexe de l'IoT combinant SDN et Edge Computing : cas d'usage en e-santé"
     title_en: "Complex IoT management combining SDN and Edge Computing: an eHealth use case"
@@ -71,6 +76,7 @@ phd:
   - id: abdelaziz
     name: "Ines Abdelaziz"
     status: ongoing
+    role: co
     start: 2023
     title: "Surveillance des cultures agricoles par réseau de capteurs visuels et scalaires sans fil et deep learning"
     title_en: "Crop monitoring with visual and scalar wireless sensor networks and deep learning"
@@ -87,6 +93,7 @@ phd:
   - id: harima
     name: "Mourad Abdelmohcen Harima"
     status: ongoing
+    role: co
     start: 2025
     title: "Réseaux 5G intelligents et adaptatifs pour la gestion d'urgence par drones : optimisation, résilience et sécurité"
     title_en: "Intelligent and adaptive 5G networks for drone-based emergency management: optimisation, resilience and security"
@@ -101,10 +108,11 @@ phd:
   - id: chelghoum
     name: "Massinissa Chelghoum"
     status: defended
+    role: co
     defense: {}            # À CONFIRMER : date de soutenance
-    title: "Sécurisation des communications véhiculaires dans les réseaux post-5G/6G : détection d'intrusions collaborative fondée sur la blockchain et l'apprentissage par renforcement"
-    title_en: "Securing vehicular communications in beyond-5G/6G networks: collaborative intrusion detection based on blockchain and reinforcement learning"
-    title_note: { fr: "Intitulé descriptif, d'après le manuscrit HDR.", en: "Descriptive title, from the HDR manuscript." }
+    topic:
+      fr: "Sécurisation des communications véhiculaires dans les réseaux post-5G/6G : détection d'intrusions collaborative fondée sur la blockchain et l'apprentissage par renforcement"
+      en: "Securing vehicular communications in beyond-5G/6G networks: collaborative intrusion detection based on blockchain and reinforcement learning"
     supervision: { fr: "Co-encadrement avec l'Université Constantine 2 (direction : M. Benmohammed) et l'Université de Portsmouth", en: "Co-supervised with Université Constantine 2 (director: M. Benmohammed) and the University of Portsmouth" }
     institution: { fr: "Université Constantine 2", en: "Université Constantine 2" }
     axes: [axe-03]
@@ -112,9 +120,10 @@ phd:
   - id: allaoui
     name: "Takwa Allaoui"
     status: ongoing
-    title: "Placement et déchargement de services en environnement Fog–Cloud pour l'IoT par apprentissage par renforcement profond"
-    title_en: "Service placement and offloading in Fog–Cloud environments for IoT with deep reinforcement learning"
-    title_note: { fr: "Intitulé descriptif, d'après le manuscrit HDR.", en: "Descriptive title, from the HDR manuscript." }
+    role: co
+    topic:
+      fr: "Placement et déchargement de services en environnement Fog–Cloud pour l'IoT par apprentissage par renforcement profond"
+      en: "Service placement and offloading in Fog–Cloud environments for IoT with deep reinforcement learning"
     summary:
       fr: "Réduction de la latence, de l'énergie et des coûts de communication, avec une application à la surveillance en temps réel de signaux ECG."
       en: "Reducing latency, energy and communication costs, with an application to real-time ECG monitoring."

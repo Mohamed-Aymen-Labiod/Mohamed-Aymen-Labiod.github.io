@@ -23,6 +23,12 @@
       </li>
       {%- endfor %}
     </ol>
+    <figure class="diagram">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="{{ t.teaching_ecosystem }}">
+        {% include diagrams/teaching.html %}
+      </div>
+      <figcaption>{{ t.teaching_ecosystem }} — {{ t.teaching_ecosystem_caption }}</figcaption>
+    </figure>
   </div>
 </section>
 {%- endif %}
@@ -49,7 +55,29 @@
 </section>
 {%- endfor %}
 
-<section class="section" aria-labelledby="teng-title">
+{%- for g in site.data.service.groups %}{% if g.id == "academic" %}
+<section class="section" aria-labelledby="tresp-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <h2 id="tresp-title">{{ t.teaching_responsibilities }}</h2>
+      <a class="more-link" href="{{ site.data.navigation[6][L].url | append: '#sg-academic' | relative_url }}">{{ t.service_title }}<span aria-hidden="true"> →</span></a>
+    </header>
+    <ul class="service-list">
+      {%- for it in g.items %}{% if it.draft != true %}
+      <li class="service-item">
+        <p class="service-period">{{ it.period[L] }}</p>
+        <div>
+          <p class="service-title">{{ it.title[L] }}</p>
+          {%- if it.detail[L] %}<p class="service-detail">{{ it.detail[L] }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}{% endfor %}
+
+<section class="section anchor-section" id="engagement" aria-labelledby="teng-title">
   <div class="container">
     <header class="section-head section-head--split">
       <h2 id="teng-title">{{ t.teaching_engagement }}</h2>
@@ -65,3 +93,24 @@
     </ul>
   </div>
 </section>
+
+{%- if T.resources.size > 0 %}
+<section class="section" aria-labelledby="tres-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="tres-title">{{ t.teaching_resources }}</h2>
+    </header>
+    <ul class="service-list">
+      {%- for r in T.resources %}
+      <li class="service-item">
+        <p class="service-period">{{ r.code }}</p>
+        <div>
+          <p class="service-title"><a href="{{ r.url | relative_url }}">{{ r.title[L] }}</a></p>
+          {%- if r.detail[L] %}<p class="service-detail">{{ r.detail[L] }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

@@ -1,0 +1,45 @@
+{%- assign L = page.lang -%}{%- assign D = site.data.diagrams.ax1 -%}
+<svg class="dg" viewBox="0 0 860 300" role="img" aria-labelledby="dg1-t dg1-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg1-t">{{ D.title[L] }}</title>
+  <desc id="dg1-d">{{ D.desc[L] }}</desc>
+  <defs>
+    <marker id="dg1-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="dg1-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head dg-head--accent" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <!-- contrôleur -->
+  <rect class="dg-box dg-box--strong" x="290" y="12" width="280" height="54" rx="3"/>
+  <text class="dg-text dg-text--b" x="430" y="35" text-anchor="middle">{{ D.controller[L] }}</text>
+  <text class="dg-small" x="430" y="54" text-anchor="middle">{{ D.controller_sub[L] }}</text>
+  <!-- plan de contrôle -->
+  <path class="dg-line dg-line--accent" d="M350,66 L350,104" marker-end="url(#dg1-aha)"/>
+  <path class="dg-line dg-line--accent" d="M510,66 L510,82 L700,82 L700,118" marker-end="url(#dg1-aha)"/>
+  <text class="dg-small dg-small--accent" x="604" y="76" text-anchor="middle">{{ D.control[L] }}</text>
+  <!-- terminal -->
+  <rect class="dg-box" x="20" y="118" width="160" height="102" rx="3"/>
+  <text class="dg-text dg-text--b" x="100" y="152" text-anchor="middle">{{ D.terminal[L] }}</text>
+  <text class="dg-small" x="100" y="172" text-anchor="middle">{{ D.terminal_sub2[L] }}</text>
+  <text class="dg-small" x="100" y="190" text-anchor="middle">{{ D.terminal_sub[L] }}</text>
+  <!-- accès -->
+  <g class="dg-access">
+    <path class="dg-line" d="M180,138 L600,138"/>
+    <path class="dg-line" d="M180,169 L600,169"/>
+    <path class="dg-line" d="M180,200 L600,200"/>
+    <rect class="dg-pill" x="295" y="125" width="110" height="26" rx="13"/>
+    <text class="dg-text" x="350" y="143" text-anchor="middle">{{ D.cell[L] }}</text>
+    <rect class="dg-pill" x="295" y="156" width="110" height="26" rx="13"/>
+    <text class="dg-text" x="350" y="174" text-anchor="middle">{{ D.wifi[L] }}</text>
+    <rect class="dg-pill" x="295" y="187" width="110" height="26" rx="13"/>
+    <text class="dg-text" x="350" y="205" text-anchor="middle">{{ D.ntn[L] }}</text>
+  </g>
+  <path class="dg-brace" d="M200,232 L200,240 L580,240 L580,232"/>
+  <text class="dg-small" x="390" y="262" text-anchor="middle">{{ D.multipath[L] }}</text>
+  <!-- edge -->
+  <rect class="dg-box dg-box--accent" x="600" y="118" width="240" height="102" rx="3"/>
+  <text class="dg-text dg-text--b" x="720" y="142" text-anchor="middle">{{ D.edge[L] }}</text>
+  <rect class="dg-chip" x="622" y="156" width="74" height="30" rx="2"/>
+  <text class="dg-small" x="659" y="176" text-anchor="middle">{{ D.edge_a[L] }}</text>
+  <rect class="dg-chip" x="744" y="156" width="74" height="30" rx="2"/>
+  <text class="dg-small" x="781" y="176" text-anchor="middle">{{ D.edge_b[L] }}</text>
+  <path class="dg-line dg-line--accent" d="M698,171 L740,171" marker-end="url(#dg1-aha)"/>
+  <text class="dg-small" x="720" y="208" text-anchor="middle">{{ D.edge_sub[L] }}</text>
+</svg>

@@ -70,3 +70,25 @@ programmes:
           text: "From transmission to trust: collaborative V2X security and multimodal driver monitoring."
         - label: "Agriculture"
           text: "An opening under construction, carried by an ongoing PhD and the MED-EDGE-AI project."
+
+# COUPLAGES ENTRE AXES — d'après le manuscrit HDR (§ 5.1). status : demonstrated | planned
+couplings:
+  - axes: "01 – 02"
+    parts:
+      - status: planned
+        fr: "La QoE prédite à partir des signaux physiologiques comme entrée de l'orchestration : déclencher un basculement ou une agrégation de liens lorsque l'expérience se dégrade réellement. Les deux briques existent séparément ; le verrou tient à la compatibilité entre la latence d'inférence et l'échelle de temps des décisions réseau."
+        en: "QoE predicted from physiological signals as an input to orchestration: triggering a switch or link aggregation when the experience actually degrades. Both building blocks exist separately; the challenge lies in reconciling inference latency with the time scale of network decisions."
+  - axes: "01 – 03"
+    parts:
+      - status: demonstrated
+        fr: "Les travaux d'orchestration et de détection d'intrusion collaborative partagent la plateforme 5G SA convergée ; le surcoût du consensus y a été mesuré (1 à 4 ms de latence additionnelle)."
+        en: "Orchestration and collaborative intrusion detection work share the converged 5G SA platform, where the consensus overhead has been measured (1 to 4 ms of additional latency)."
+        pubs: [labiod2026icc]
+      - status: planned
+        fr: "Intégrer un score de confiance, produit par la détection collaborative, aux politiques de pilotage multi-accès (steering, switching, splitting)."
+        en: "Feed a trust score produced by collaborative detection into multi-access steering, switching and splitting policies."
+  - axes: "02 – 03"
+    parts:
+      - status: planned
+        fr: "Appliquer l'apprentissage fédéré, validé sur l'imagerie médicale, à l'entraînement des modèles de QoE physiologique sans centraliser les biosignaux, en préservant la quantification de l'incertitude."
+        en: "Apply federated learning, validated on medical imaging, to training physiological QoE models without centralising biosignals, while preserving uncertainty quantification."

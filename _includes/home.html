@@ -24,6 +24,13 @@
       <p class="hero-signature">{{ p.signature }}</p>
       {%- endif %}
       <p class="hero-summary">{{ p.summary }}</p>
+      {%- assign svc_url = site.data.navigation[6][page.lang].url %}
+      <ul class="hero-roles" aria-label="{{ t.service_highlights }}">
+        {%- for h in site.data.service.highlights %}{% if h.home %}
+        {%- assign hl = h.link[page.lang] -%}{%- if hl and hl contains "/" -%}{%- assign hl = hl | relative_url -%}{%- elsif hl -%}{%- assign hl = svc_url | append: hl | relative_url -%}{%- else -%}{%- assign hl = svc_url | relative_url -%}{%- endif %}
+        <li><a href="{{ hl }}">{{ h[page.lang] }}</a>{% if h.detail[page.lang] %} <span class="hero-role-detail">{{ h.detail[page.lang] }}</span>{% endif %}</li>
+        {%- endif %}{% endfor %}
+      </ul>
     </div>
 
     <ul class="profile-links" aria-label="{{ t.contact_label }}">

@@ -89,3 +89,11 @@ dans le filtre de la page Publications et dans le tableau des relations.
 
 Une entrée portant `draft: true` reste dans les données mais n'apparaît pas sur le site
 (informations en attente de validation).
+
+## Schémas, carte et confidentialité (phase 5)
+
+- `_data/diagrams.yml` : libellés FR/EN des schémas SVG inline (`_includes/diagrams/*.html`), dessinés pour ce site ; ils thématisent clair/sombre via les variables CSS.
+- `_data/geo.yml` + `_includes/diagrams/map-land.html` : carte des collaborations (projection conique conforme, fond Natural Earth via `world-atlas`), générée hors dépôt. Chaque lien correspond à un élément du site ; une co-publication ponctuelle n'est pas représentée comme un partenariat.
+- `research_axes.yml` → `results` : uniquement des valeurs tirées de publications parues (champ `pub` obligatoire).
+- `publications.yml` : `rank` conservé mais non affiché ; `hal` et `pdf` facultatifs. Export BibTeX/RIS côté client.
+- Le dépôt est **public** : `draft: true` masque une entrée du site mais pas du dépôt. Les notes internes (`A_CONFIRMER.md`, `private/`) sont exclues par `.gitignore` et ne doivent jamais être versionnées.

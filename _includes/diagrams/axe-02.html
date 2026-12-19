@@ -1,0 +1,26 @@
+{%- assign L = page.lang -%}{%- assign D = site.data.diagrams.ax2 -%}
+<svg class="dg" viewBox="0 0 924 230" role="img" aria-labelledby="dg2-t dg2-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg2-t">{{ D.title[L] }}</title>
+  <desc id="dg2-d">{{ D.desc[L] }}</desc>
+  <defs>
+    <marker id="dg2-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="dg2-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head dg-head--accent" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <path class="dg-brace" d="M162,34 L162,26 L606,26 L606,34"/>
+  <text class="dg-small" x="384" y="16" text-anchor="middle">{{ D.partner[L] }}</text>
+  {%- assign xs = "6,162,318,474,630,786" | split: "," -%}
+  {%- for x in xs -%}
+  {%- assign i = forloop.index -%}{%- assign k1 = "s" | append: i -%}{%- assign k2 = k1 | append: "b" -%}{%- assign k3 = k1 | append: "c" -%}
+  {%- assign cx = x | plus: 66 %}
+  <rect class="dg-box{% if i == 6 %} dg-box--accent{% elsif i == 5 %} dg-box--strong{% endif %}" x="{{ x }}" y="44" width="132" height="92" rx="3"/>
+  <text class="dg-small dg-num" x="{{ x | plus: 10 }}" y="62">{{ i }}</text>
+  <text class="dg-text dg-text--b" x="{{ cx }}" y="80" text-anchor="middle">{{ D[k1][L] }}</text>
+  <text class="dg-text" x="{{ cx }}" y="98" text-anchor="middle">{{ D[k2][L] }}</text>
+  <text class="dg-small" x="{{ cx }}" y="122" text-anchor="middle">{{ D[k3][L] }}</text>
+  {%- if i < 6 %}
+  <path class="dg-line" d="M{{ x | plus: 133 }},90 L{{ x | plus: 155 }},90" marker-end="url(#dg2-ah)"/>
+  {%- endif %}
+  {%- endfor %}
+  <path class="dg-line dg-line--accent dg-dash" d="M852,136 L852,186 L72,186 L72,140" marker-end="url(#dg2-aha)"/>
+  <text class="dg-small dg-small--accent" x="462" y="208" text-anchor="middle">{{ D.loop[L] }}</text>
+</svg>

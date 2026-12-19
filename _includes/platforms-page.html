@@ -1,49 +1,111 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign L = page.lang -%}
+{%- assign groups = "testbed,software,dataset" | split: "," -%}
 
 <header class="page-head">
   <div class="container">
     <h1>{{ t.platforms_title }}</h1>
     <p class="page-lead">{{ t.platforms_intro }}</p>
+    <nav class="page-toc page-toc--inline" aria-label="{{ t.on_this_page }}">
+      <p class="page-toc-label">{{ t.on_this_page }}</p>
+      <ol>
+        {%- for g in groups %}
+        {%- for pf in site.data.platforms %}{% if pf.draft != true and pf.group == g %}<li><a href="#{{ pf.id }}">{{ pf.name[L] | split: " — " | first }}</a></li>{% endif %}{% endfor %}
+        {%- endfor %}
+      </ol>
+    </nav>
   </div>
 </header>
 
-<section class="section section--tight" aria-label="{{ t.platforms_title }}">
+{%- for g in groups %}
+{%- assign n = 0 -%}{%- for pf in site.data.platforms -%}{%- if pf.draft != true and pf.group == g -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if n > 0 %}
+<section class="section platform-group platform-group--{{ g }}" aria-labelledby="pg-{{ g }}">
   <div class="container">
+    <header class="section-head">
+      <h2 id="pg-{{ g }}">{{ t.platforms_group[g] }}</h2>
+    </header>
     <ol class="platform-list">
-      {%- for pf in site.data.platforms %}{% if pf.draft != true %}
-      <li class="platform" id="{{ pf.id }}">
-        <div class="platform-head">
+      {%- for pf in site.data.platforms %}{% if pf.draft != true and pf.group == g %}
+      <li class="platform platform--{{ g }}" id="{{ pf.id }}">
+        <header class="platform-head">
           <p class="project-kind">{{ pf.kind[L] }}</p>
-          <h2 class="platform-name">{{ pf.name[L] }}</h2>
-          {%- if pf.people %}<p class="platform-people"><span class="visually-hidden">{{ t.contributors }} : </span>{{ pf.people }}{% if pf.role[L] %} — {{ pf.role[L] }}{% endif %}</p>{% endif %}
-        </div>
-        <div class="platform-body">
-          <p>{{ pf.description[L] }}</p>
-          {%- assign techs = pf.technologies %}{% if L == "en" and pf.technologies_en %}{% assign techs = pf.technologies_en %}{% endif %}
-          {%- if techs.size > 0 %}<ul class="keyword-list">{% for k in techs %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
-          {%- capture rel -%}
-            {%- for ax in pf.axes -%}{%- for a in site.data.research_axes -%}{%- if a.id == ax -%}<a class="rel-tag" href="{{ site.data.navigation[1][L].url | append: '#' | append: a.id | relative_url }}" title="{{ a[L].title }}">{{ t.axis_label }} {{ a.number }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
-            {%- for prid in pf.projects -%}{%- for pr in site.data.projects -%}{%- if pr.id == prid and pr.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[3][L].url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
-            {%- for sid in pf.students -%}{%- for s in site.data.supervision.phd -%}{%- if s.id == sid and s.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[4][L].url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
-            {%- if pf.teaching -%}<a class="rel-tag" href="{{ site.data.navigation[5][L].url | relative_url }}">{{ t.used_in_teaching }}</a>{%- endif -%}
-          {%- endcapture -%}
-          {%- assign rel = rel | strip -%}
-          {%- if rel != "" %}<p class="project-rel">{{ rel }}</p>{% endif %}
-          {%- capture ppubs -%}{%- for pid in pf.publications -%}{%- for pub in site.data.publications -%}{%- if pub.id == pid -%}<li><a href="{{ site.data.navigation[2][L].url | append: '#' | append: pub.id | relative_url }}">{{ pub.title | xml_escape }}</a> <span class="aside-meta">{{ pub.year }}</span></li>{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
-          {%- assign ppubs = ppubs | strip -%}
-          {%- if ppubs != "" %}
-          <details class="phd-pubs"><summary>{{ t.fields.publications }}</summary><ul>{{ ppubs }}</ul></details>
-          {%- endif %}
-          {%- capture links -%}
-            {%- if pf.repository -%}<a href="{{ pf.repository }}" rel="noopener">{{ t.repository }}<span aria-hidden="true"> ↗</span></a>{%- endif -%}
-            {%- if pf.doi -%}<a href="https://doi.org/{{ pf.doi }}" rel="noopener">{{ t.dataset_doi }} {{ pf.doi }}<span aria-hidden="true"> ↗</span></a>{%- endif -%}
-          {%- endcapture -%}
-          {%- assign links = links | strip -%}
-          {%- if links != "" %}<p class="project-links">{{ links }}</p>{% endif %}
+          <h3 class="platform-name">{{ pf.name[L] }}</h3>
+          <p class="platform-lead">{{ pf.description[L] }}</p>
+        </header>
+
+        {%- if pf.diagram %}
+        <figure class="diagram diagram--platform">
+          <div class="diagram-scroll" tabindex="0" role="region" aria-label="{{ t.axis_diagram }} — {{ pf.name[L] }}">
+            {%- if pf.id == "plateforme-5g-oai" %}{% include diagrams/plateforme-5g-oai.html %}
+            {%- elsif pf.id == "plateforme-multi-acces" %}{% include diagrams/plateforme-multi-acces.html %}
+            {%- elsif pf.id == "plateforme-sdsm" %}{% include diagrams/plateforme-sdsm.html %}
+            {%- elsif pf.id == "plateforme-qoe-physio" %}{% include diagrams/plateforme-qoe-physio.html %}
+            {%- elsif pf.id == "deepguarddb" %}{% include diagrams/deepguarddb.html %}{% endif %}
+          </div>
+        </figure>
+        {%- endif %}
+
+        <div class="platform-grid">
+          <div class="platform-main">
+            {%- if pf.objectives[L].size > 0 %}
+            <h4 class="block-title">{{ t.platform_fields.objectives }}</h4>
+            <ul class="problem-list">{% for o in pf.objectives[L] %}<li>{{ o }}</li>{% endfor %}</ul>
+            {%- endif %}
+            {%- if pf.architecture[L] %}
+            <h4 class="block-title">{{ t.platform_fields.architecture }}</h4>
+            <p>{{ pf.architecture[L] }}</p>
+            {%- endif %}
+            {%- if pf.experiments[L].size > 0 %}
+            <h4 class="block-title">{{ t.platform_fields.experiments }}</h4>
+            <ul class="experiment-list">{% for e in pf.experiments[L] %}<li>{{ e }}</li>{% endfor %}</ul>
+            {%- endif %}
+            {%- capture ppubs -%}{%- for pid in pf.publications -%}{%- for pub in site.data.publications -%}{%- if pub.id == pid -%}<li><a href="{{ site.data.navigation[2][L].url | append: '#' | append: pub.id | relative_url }}">{{ pub.title | xml_escape }}</a> <span class="aside-meta">{{ pub.year }}</span></li>{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+            {%- assign ppubs = ppubs | strip -%}
+            {%- if ppubs != "" %}
+            <details class="fold">
+              <summary><h4 class="fold-title">{{ t.platform_fields.publications }}</h4></summary>
+              <ul class="aside-list">{{ ppubs }}</ul>
+            </details>
+            {%- endif %}
+          </div>
+
+          <aside class="platform-aside" aria-label="{{ pf.name[L] }}">
+            {%- assign techs = pf.technologies %}{% if L == "en" and pf.technologies_en %}{% assign techs = pf.technologies_en %}{% endif %}
+            {%- if techs.size > 0 %}
+            <h4 class="label-heading">{{ t.platform_fields.technologies }}</h4>
+            <ul class="keyword-list">{% for k in techs %}<li>{{ k }}</li>{% endfor %}</ul>
+            {%- endif %}
+            {%- if pf.people %}
+            <h4 class="label-heading">{{ t.platform_fields.people }}</h4>
+            <p class="platform-people">{{ pf.people }}{% if pf.role[L] %} — {{ pf.role[L] }}{% endif %}</p>
+            {%- endif %}
+            {%- capture rel -%}
+              {%- for ax in pf.axes -%}{%- for a in site.data.research_axes -%}{%- if a.id == ax -%}<a class="rel-tag" href="{{ site.data.navigation[1][L].url | append: '#' | append: a.id | relative_url }}" title="{{ a[L].title }}">{{ t.axis_label }} {{ a.number }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+              {%- for prid in pf.projects -%}{%- for pr in site.data.projects -%}{%- if pr.id == prid and pr.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[3][L].url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+              {%- for sid in pf.students -%}{%- for s in site.data.supervision.phd -%}{%- if s.id == sid and s.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[4][L].url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+              {%- if pf.teaching -%}<a class="rel-tag" href="{{ site.data.navigation[5][L].url | relative_url }}">{{ t.used_in_teaching }}</a>{%- endif -%}
+            {%- endcapture -%}
+            {%- assign rel = rel | strip -%}
+            {%- if rel != "" %}
+            <h4 class="label-heading">{{ t.see_also }}</h4>
+            <p class="project-rel">{{ rel }}</p>
+            {%- endif %}
+            {%- capture links -%}
+              {%- if pf.repository -%}<li><a href="{{ pf.repository }}" rel="noopener">{{ t.repository }}<span aria-hidden="true"> ↗</span></a></li>{%- endif -%}
+              {%- if pf.doi -%}<li><a href="https://doi.org/{{ pf.doi }}" rel="noopener">{{ t.dataset_doi }} {{ pf.doi }}<span aria-hidden="true"> ↗</span></a></li>{%- endif -%}
+            {%- endcapture -%}
+            {%- assign links = links | strip -%}
+            {%- if links != "" %}
+            <h4 class="label-heading">{{ t.platform_fields.resources }}</h4>
+            <ul class="aside-list">{{ links }}</ul>
+            {%- endif %}
+          </aside>
         </div>
       </li>
       {%- endif %}{% endfor %}
     </ol>
   </div>
 </section>
+{%- endif %}
+{%- endfor %}

@@ -1,0 +1,147 @@
+# CARTE DES COLLABORATIONS — généré par un script hors dépôt (projection conique conforme, Natural Earth via world-atlas).
+# Chaque lien correspond à un élément présenté sur le site (projet, proposition, co-encadrement, collaboration).
+# Les co-publications ponctuelles ne sont pas représentées comme des partenariats.
+hub: idf
+sites:
+  - id: idf
+    x: 368
+    y: 122.8
+    label: { fr: "Île-de-France", en: "Île-de-France" }
+    lx: 384
+    ly: 108.8
+    anchor: start
+    types: "hub"
+  - id: artois
+    x: 374.4
+    y: 77.8
+    label: { fr: "Université d'Artois", en: "Université d'Artois" }
+    lx: 362.4
+    ly: 73.8
+    anchor: end
+    types: "funded submitted"
+  - id: valenciennes
+    x: 388.6
+    y: 75.6
+    label: { fr: "IEMN — UPHF", en: "IEMN — UPHF" }
+    lx: 398.6
+    ly: 67.6
+    anchor: start
+    types: "collaboration"
+  - id: nancy
+    x: 441.7
+    y: 124.6
+    label: { fr: "Université de Lorraine — CRAN", en: "Université de Lorraine — CRAN" }
+    lx: 453.7
+    ly: 128.6
+    anchor: start
+    types: "submitted"
+  - id: torino
+    x: 477.1
+    y: 231.8
+    label: { fr: "Politecnico di Torino", en: "Politecnico di Torino" }
+    lx: 489.1
+    ly: 235.8
+    anchor: start
+    types: "submitted"
+  - id: portsmouth
+    x: 300.8
+    y: 60.5
+    label: { fr: "University of Portsmouth", en: "University of Portsmouth" }
+    lx: 292.8
+    ly: 48.5
+    anchor: start
+    types: "cosupervision"
+  - id: constantine
+    x: 466.4
+    y: 493.4
+    label: { fr: "Université Constantine 2", en: "Université Constantine 2" }
+    lx: 458
+    ly: 490
+    anchor: end
+    types: "cosupervision"
+  - id: guelma
+    x: 486.1
+    y: 489.7
+    label: { fr: "Université de Guelma", en: "University of Guelma" }
+    lx: 492
+    ly: 478
+    anchor: start
+    types: "cosupervision funded"
+  - id: khenchela
+    x: 480.7
+    y: 521.2
+    label: { fr: "Université de Khenchela", en: "University of Khenchela" }
+    lx: 474
+    ly: 538
+    anchor: end
+    types: "cosupervision funded"
+  - id: sousse
+    x: 565.6
+    y: 503
+    label: { fr: "Université de Sousse", en: "University of Sousse" }
+    lx: 574
+    ly: 508
+    anchor: start
+    types: "funded"
+links:
+  - to: artois
+    type: funded
+    d: "M368,122.8 Q378.4,101.3 374.4,77.8"
+    via: { fr: "MED-EDGE-AI", en: "MED-EDGE-AI" }
+  - to: guelma
+    type: funded
+    d: "M368,122.8 Q368.3,325.1 486.1,489.7"
+    via: { fr: "MED-EDGE-AI", en: "MED-EDGE-AI" }
+  - to: khenchela
+    type: funded
+    d: "M368,122.8 Q360.6,340.0 480.7,521.2"
+    via: { fr: "MED-EDGE-AI", en: "MED-EDGE-AI" }
+  - to: sousse
+    type: funded
+    d: "M368,122.8 Q406.0,344.5 565.6,503"
+    via: { fr: "MED-EDGE-AI", en: "MED-EDGE-AI" }
+  - to: artois
+    type: submitted
+    d: "M368,122.8 Q364.0,99.3 374.4,77.8"
+    via: { fr: "RIDE-6G (proposition soumise)", en: "RIDE-6G (submitted proposal)" }
+  - to: nancy
+    type: submitted
+    d: "M368,122.8 Q405.1,111.9 441.7,124.6"
+    via: { fr: "RIDE-6G (proposition soumise)", en: "RIDE-6G (submitted proposal)" }
+  - to: torino
+    type: submitted
+    d: "M368,122.8 Q440.0,159.8 477.1,231.8"
+    via: { fr: "RIDE-6G (proposition soumise)", en: "RIDE-6G (submitted proposal)" }
+  - to: guelma
+    type: cosupervision
+    d: "M368,122.8 Q309.6,344.0 486.1,489.7"
+    via: { fr: "Thèse de Hana Elhachi", en: "PhD of Hana Elhachi" }
+  - to: khenchela
+    type: cosupervision
+    d: "M368,122.8 Q296.9,358.1 480.7,521.2"
+    via: { fr: "Thèse d'Ines Abdelaziz", en: "PhD of Ines Abdelaziz" }
+  - to: constantine
+    type: cosupervision
+    d: "M368,122.8 Q298.6,339.6 466.4,493.4"
+    via: { fr: "Thèse de Massinissa Chelghoum", en: "PhD of Massinissa Chelghoum" }
+  - to: portsmouth
+    type: cosupervision
+    d: "M368,122.8 Q354.3,70.1 300.8,60.5"
+    via: { fr: "Thèse de Massinissa Chelghoum", en: "PhD of Massinissa Chelghoum" }
+  - to: valenciennes
+    type: collaboration
+    d: "M368,122.8 Q364.1,93.0 388.6,75.6"
+    via: { fr: "Laboratoire de thèse ; stages co-encadrés", en: "PhD laboratory; co-supervised internships" }
+local:
+  - name: "CHU Henri-Mondor (AP-HP)"
+    type: collaboration
+    via: { fr: "Collaboration clinique (QoE physiologique)", en: "Clinical collaboration (physiological QoE)" }
+  - name: "Université Paris Cité — LIPADE"
+    type: submitted
+    via: { fr: "RIDE-6G (proposition soumise)", en: "RIDE-6G (submitted proposal)" }
+  - name: "CEA-List"
+    type: submitted
+    via: { fr: "RIDE-6G (proposition soumise)", en: "RIDE-6G (submitted proposal)" }
+  - name: "LIGM — Université Gustave Eiffel · CEA-List"
+    type: cosupervision
+    via: { fr: "Thèse de Mourad Abdelmohcen Harima", en: "PhD of Mourad Abdelmohcen Harima" }

@@ -1,0 +1,51 @@
+{%- assign t = site.data.i18n[page.lang] -%}{%- assign L = page.lang -%}{%- assign G = site.data.geo -%}
+{%- assign types = "funded,submitted,cosupervision,collaboration" | split: "," -%}
+<section class="section section--alt anchor-section" id="{{ t.intl_anchor }}" aria-labelledby="intl-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="intl-title">{{ t.intl_title }}</h2>
+      <p class="section-lead">{{ t.intl_intro }}</p>
+    </header>
+    <div class="geo">
+      <fieldset class="geo-filters js-only">
+        <legend class="label-heading">{{ t.intl_filter }}</legend>
+        {%- for ty in types %}
+        <label class="geo-filter geo-filter--{{ ty }}"><input type="checkbox" value="{{ ty }}" data-geo-filter checked><span class="geo-key" aria-hidden="true"></span>{{ t.link_types[ty] }}</label>
+        {%- endfor %}
+      </fieldset>
+      <figure class="geo-map" data-geo>
+        <svg class="dg" viewBox="230 30 470 520" role="img" aria-labelledby="geo-t" xmlns="http://www.w3.org/2000/svg">
+          <title id="geo-t">{{ t.intl_title }}</title>
+          <g class="geo-landmass">{% include diagrams/map-land.html %}</g>
+          {%- for l in G.links %}
+          <path class="geo-link geo-link--{{ l.type }}" data-link-type="{{ l.type }}" d="{{ l.d }}"><title>{{ t.link_types[l.type] }} — {{ l.via[L] }}</title></path>
+          {%- endfor %}
+          {%- for s in G.sites %}
+          <g class="geo-site{% if s.id == G.hub %} geo-site--hub{% endif %}" data-site-types="{% if s.id == G.hub %}funded submitted cosupervision collaboration{% else %}{{ s.types }}{% endif %}">
+            <circle cx="{{ s.x }}" cy="{{ s.y }}" r="{% if s.id == G.hub %}6{% else %}4{% endif %}"/>
+            <text class="geo-label" x="{{ s.lx }}" y="{{ s.ly }}" text-anchor="{{ s.anchor }}">{{ s.label[L] }}</text>
+          </g>
+          {%- endfor %}
+        </svg>
+      </figure>
+      <div class="geo-list">
+        <h3 class="label-heading">{{ t.intl_list }}</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="{{ t.intl_list }}">
+          <table class="relations geo-table">
+            <tbody>
+              {%- for ty in types %}
+              {%- for l in G.links %}{% if l.type == ty %}
+              {%- assign site_ = nil -%}{%- for s in G.sites -%}{%- if s.id == l.to -%}{%- assign site_ = s -%}{%- endif -%}{%- endfor %}
+              <tr data-geo-row="{{ ty }}"><th scope="row">{{ site_.label[L] }}</th><td><span class="geo-key geo-key--{{ ty }}" aria-hidden="true"></span>{{ t.link_types[ty] }}</td><td>{{ l.via[L] }}</td></tr>
+              {%- endif %}{% endfor %}
+              {%- for l in G.local %}{% if l.type == ty %}
+              <tr data-geo-row="{{ ty }}"><th scope="row">{{ l.name }} <span class="aside-meta">({{ t.intl_idf }})</span></th><td><span class="geo-key geo-key--{{ ty }}" aria-hidden="true"></span>{{ t.link_types[ty] }}</td><td>{{ l.via[L] }}</td></tr>
+              {%- endif %}{% endfor %}
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

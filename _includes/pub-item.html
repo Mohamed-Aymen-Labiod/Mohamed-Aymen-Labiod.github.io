@@ -6,8 +6,11 @@
 {%- assign research_url = site.data.navigation[1][page.lang].url -%}
 {%- assign loc = pub.location[page.lang] -%}
 {%- assign note = pub.note[page.lang] -%}
-<li class="pub" id="{{ pub.id }}" data-type="{{ pub.type }}" data-axes="{{ pub.axes | join: ' ' }}" data-year="{{ pub.year }}" data-search="{{ pub.title | append: ' ' | append: pub.authors | append: ' ' | append: pub.venue | downcase | xml_escape }}">
+<li class="pub" id="{{ pub.id }}" data-id="{{ pub.id }}" data-type="{{ pub.type }}" data-axes="{{ pub.axes | join: ' ' }}" data-year="{{ pub.year }}" data-search="{{ pub.title | append: ' ' | append: pub.authors | append: ' ' | append: pub.venue | downcase | xml_escape }}">
   <span class="pub-year">{{ pub.year }}</span>
+  {%- unless include.compact %}
+  <label class="pub-select js-only"><input type="checkbox" data-select value="{{ pub.id }}"><span class="visually-hidden">{{ t.select_pub }}{{ t.colon }} {{ pub.title | xml_escape }}</span></label>
+  {%- endunless %}
   <div class="pub-body">
     {%- unless include.compact %}
     <p class="pub-type">{{ t.pub_types[pub.type] }}</p>
@@ -20,14 +23,25 @@
     <p class="pub-note">{{ note }}</p>
     {%- endif %}
     <div class="pub-meta">
-      {%- if pub.rank and pub.rank != "" %}<span class="pub-rank" title="{{ t.rank_title }}">{{ pub.rank }}</span>{% endif %}
+      {%- comment -%} Quartile (pub.rank) conservé dans les données mais non affiché pour l'instant. {%- endcomment -%}
       {%- for ax in pub.axes %}{% for a in site.data.research_axes %}{% if a.id == ax %}
       <a class="pub-axis" href="{{ research_url | append: '#' | append: a.id | relative_url }}" title="{{ a[page.lang].title }}">{{ t.axis_label }} {{ a.number }}</a>
       {%- endif %}{% endfor %}{% endfor %}
       {%- if pub.doi and pub.doi != "" %}<a class="pub-link" href="https://doi.org/{{ pub.doi }}" rel="noopener">DOI</a>{% endif %}
+      {%- if pub.hal and pub.hal != "" %}<a class="pub-link" href="{{ pub.hal }}" rel="noopener">{{ t.hal }}</a>{% endif %}
+      {%- if pub.pdf and pub.pdf != "" %}<a class="pub-link" href="{{ pub.pdf | relative_url }}">{{ t.pdf }}</a>{% endif %}
       {%- if pub.url and pub.url != "" %}<a class="pub-link" href="{{ pub.url }}" rel="noopener">{% if pub.url contains "arxiv" %}arXiv{% else %}{{ t.read_more }}{% endif %}</a>{% endif %}
       <button class="pub-cite" type="button" data-cite data-label-done="{{ t.copied }}">{{ t.cite }}</button>
+      <button class="pub-cite js-only" type="button" data-export="bib" data-one="{{ pub.id }}">BibTeX</button>
+      <button class="pub-cite js-only" type="button" data-export="ris" data-one="{{ pub.id }}">RIS</button>
     </div>
+    {%- capture related -%}
+      {%- for pr in site.data.projects -%}{%- if pr.draft != true and pr.publications contains pub.id -%}<a class="rel-tag" href="{{ site.data.navigation[3][page.lang].url | append: '#project-' | append: pr.id | relative_url }}">{{ pr.acronym }}</a>{%- endif -%}{%- endfor -%}
+      {%- for pf in site.data.platforms -%}{%- if pf.draft != true and pf.publications contains pub.id -%}<a class="rel-tag" href="{{ site.data.navigation[7][page.lang].url | append: '#' | append: pf.id | relative_url }}">{{ pf.name[page.lang] }}</a>{%- endif -%}{%- endfor -%}
+      {%- for sid in pub.students -%}{%- for s in site.data.supervision.phd -%}{%- if s.id == sid and s.draft != true -%}<a class="rel-tag" href="{{ site.data.navigation[4][page.lang].url | append: '#' | append: s.id | relative_url }}">{{ s.name }}</a>{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- endcapture -%}
+    {%- assign related = related | strip -%}
+    {%- if related != "" %}<p class="pub-related"><span class="pub-related-label">{{ t.pub_related }}{{ t.colon }}</span> {{ related }}</p>{% endif %}
     {%- endunless %}
   </div>
 </li>

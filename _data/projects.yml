@@ -16,6 +16,11 @@
 #     coordinator: ""                                     # personne ou établissement coordinateur
 #     consortium:     { fr: "France, Tunisie", en: "France, Tunisia" }  # résumé du consortium
 #     partners: []                                        # liste de partenaires (texte)
+#     partners_by_country:                                # partenaires regroupés par pays (prioritaire sur partners)
+#       - country: { fr: "France", en: "France" }
+#         names: ["Université Paris-Est Créteil", "..."]
+#     instrument: ""                                      # instrument de financement (ex. PRC)
+#     submitted_on: { fr: "22 octobre 2026", en: "22 October 2026" }  # date de dépôt (propositions)
 #     budget_total: ""                                    # texte libre, ex. "1,2 M€"
 #     budget_partner: ""                                  # part de l'UPEC / du LISSI, texte libre
 #     description:    { fr: "...", en: "..." }
@@ -40,10 +45,16 @@
   period: { start: "", end: "" }
   status: selected
   status_note: { fr: "décembre 2026", en: "December 2026" }
-  role: { fr: "Initiateur et coordinateur international", en: "Initiator and international coordinator" }
+  role: { fr: "Initiateur du projet et coordinateur international", en: "Project initiator and international coordinator" }
   coordinator: "Université Paris-Est Créteil (UPEC)"
-  consortium: { fr: "France, Tunisie, Algérie", en: "France, Tunisia, Algeria" }
-  partners: []
+  consortium: { fr: "France, Tunisie, Algérie — consortium méditerranéen", en: "France, Tunisia, Algeria — a Mediterranean consortium" }
+  partners_by_country:
+    - country: { fr: "France", en: "France" }
+      names: ["Université Paris-Est Créteil (UPEC)", "Université d'Artois"]
+    - country: { fr: "Tunisie", en: "Tunisia" }
+      names: ["Université de Sousse"]
+    - country: { fr: "Algérie", en: "Algeria" }
+      names: ["Université de Khenchela", "Université de Guelma"]
   budget_total: ""
   budget_partner: ""
   description:
@@ -142,15 +153,17 @@
   publications: [senova2026neurocomputing]
   featured: false
 
-# À VALIDER avant publication : projet soumis (ANR PRC, AAPG 2027), dépôt de phase 1 le 22/10/2026.
+# PROPOSITION SOUMISE — informations confirmées par Aymen le 18/12/2026. Ne jamais la présenter comme
+# financée ou acceptée ; aucun budget, élément confidentiel ou détail méthodologique non publié.
 - id: ride-6g
   acronym: "RIDE-6G"
-  funding: { fr: "ANR — Projet de recherche collaborative (AAPG 2027)", en: "ANR — Collaborative research project (AAPG 2027)" }
+  funding: { fr: "ANR — Appel à projets générique 2027", en: "ANR — Generic call for proposals 2027" }
+  instrument: "PRC"
   status: submitted
-  status_note: { fr: "phase 1, octobre 2026", en: "stage 1, October 2026" }
-  role: { fr: "Coordination", en: "Coordinator" }
+  status_note: { fr: "phase 1", en: "stage 1" }
+  submitted_on: { fr: "22 octobre 2026", en: "22 October 2026" }
+  role: { fr: "Coordinateur scientifique", en: "Scientific coordinator" }
+  coordinator: "Université Paris-Est Créteil (UPEC)"
+  partners: ["UPEC — LISSI", "Université d'Artois", "Politecnico di Torino", "Université Paris Cité — LIPADE", "Université de Lorraine — CRAN", "CEA-LIST"]
   category: submitted
-  axes: [axe-01]
-  draft: true
   featured: false
-

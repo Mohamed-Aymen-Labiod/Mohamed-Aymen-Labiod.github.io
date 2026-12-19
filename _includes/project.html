@@ -22,7 +22,7 @@
 {%- capture status -%}{%- if it.status and it.status != "" -%}{{ t.status_labels[it.status] | default: it.status }}{%- assign note = it.status_note[L] -%}{%- if note and note != "" %}, {{ note }}{%- endif -%}{%- endif -%}{%- endcapture -%}
 {%- assign consortium = it.consortium[L] -%}
 {%- assign status = status | strip -%}
-<article class="project{% if full %} project--full{% endif %}"{% if it.id %} id="{{ include.kind }}-{{ it.id }}"{% endif %}>
+<article class="project{% if full %} project--full{% endif %}{% if it.category == 'submitted' %} project--submitted{% endif %}"{% if it.id %} id="{{ include.kind }}-{{ it.id }}"{% endif %}>
   {%- if full and it.logo and it.logo != "" %}
   <img class="project-logo" src="{{ it.logo | relative_url }}" alt="{{ heading }}" loading="lazy">
   {%- endif %}
@@ -42,10 +42,13 @@
 
   {%- if full %}
   {%- capture facts -%}
+    {%- if it.instrument and it.instrument != "" -%}<div><dt>{{ t.fields.instrument }}</dt><dd>{{ it.instrument }}</dd></div>{%- endif -%}
+    {%- if it.submitted_on[L] -%}<div><dt>{{ t.fields.submitted_on }}</dt><dd>{{ it.submitted_on[L] }}</dd></div>{%- endif -%}
     {%- if role and role != "" -%}<div><dt>{{ t.fields.role }}</dt><dd>{{ role }}</dd></div>{%- endif -%}
     {%- if it.coordinator and it.coordinator != "" -%}<div><dt>{{ t.fields.coordinator }}</dt><dd>{{ it.coordinator }}</dd></div>{%- endif -%}
     {%- if consortium and consortium != "" -%}<div><dt>{{ t.fields.consortium }}</dt><dd>{{ consortium }}</dd></div>{%- endif -%}
-    {%- if it.partners.size > 0 -%}<div><dt>{{ t.fields.partners }}</dt><dd>{{ it.partners | join: " · " }}</dd></div>{%- endif -%}
+    {%- if it.partners_by_country.size > 0 -%}<div class="project-facts-wide"><dt>{{ t.fields.partners }}</dt><dd><ul class="partner-groups">{%- for g in it.partners_by_country -%}<li><span class="partner-country">{{ g.country[L] }}</span> {{ g.names | join: " · " }}</li>{%- endfor -%}</ul></dd></div>
+    {%- elsif it.partners.size > 0 -%}<div class="project-facts-wide"><dt>{{ t.fields.partners }}</dt><dd>{{ it.partners | join: " · " }}</dd></div>{%- endif -%}
     {%- if it.contacts.size > 0 -%}<div><dt>{{ t.fields.contacts }}</dt><dd>{{ it.contacts | join: " · " }}</dd></div>{%- endif -%}
     {%- if it.budget_total and it.budget_total != "" -%}<div><dt>{{ t.fields.budget_total }}</dt><dd>{{ it.budget_total }}</dd></div>{%- endif -%}
     {%- if it.budget_partner and it.budget_partner != "" -%}<div><dt>{{ t.fields.budget_partner }}</dt><dd>{{ it.budget_partner }}</dd></div>{%- endif -%}

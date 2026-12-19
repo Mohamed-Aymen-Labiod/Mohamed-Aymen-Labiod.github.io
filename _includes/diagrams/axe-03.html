@@ -1,0 +1,52 @@
+{%- assign L = page.lang -%}{%- assign D = site.data.diagrams.ax3 -%}
+<svg class="dg" viewBox="0 0 860 300" role="img" aria-labelledby="dg3-t dg3-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="dg3-t">{{ D.title[L] }}</title>
+  <desc id="dg3-d">{{ D.desc[L] }}</desc>
+  <defs>
+    <marker id="dg3-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="dg3-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head dg-head--accent" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <text class="dg-label" x="20" y="18">{{ D.comm[L] }}</text>
+  {%- assign xs = "20,150,280,410" | split: "," -%}
+  {%- for x in xs %}
+  {%- assign cx = x | plus: 55 %}
+  <rect class="dg-box" x="{{ x }}" y="32" width="110" height="52" rx="3"/>
+  <text class="dg-text dg-text--b" x="{{ cx }}" y="54" text-anchor="middle">{{ D.node[L] }}</text>
+  <text class="dg-small" x="{{ cx }}" y="72" text-anchor="middle">{{ D.node_sub[L] }}</text>
+  <path class="dg-line" d="M{{ cx }},84 L{{ cx }},122" marker-end="url(#dg3-ah)"/>
+  {%- endfor %}
+  <text class="dg-small" x="530" y="108">{{ D.alerts[L] }}</text>
+  <rect class="dg-box dg-box--accent" x="20" y="124" width="500" height="62" rx="3"/>
+  {%- assign bs = "44,128,212,296,380,464" | split: "," -%}
+  {%- for b in bs %}
+  <rect class="dg-chip" x="{{ b }}" y="136" width="54" height="22" rx="2"/>
+  {%- unless forloop.last %}<path class="dg-line" d="M{{ b | plus: 54 }},147 L{{ b | plus: 84 }},147"/>{% endunless %}
+  {%- endfor %}
+  <text class="dg-small" x="270" y="176" text-anchor="middle">{{ D.ledger[L] }}</text>
+  <!-- agent RL -->
+  <rect class="dg-box dg-box--strong" x="404" y="208" width="116" height="62" rx="3"/>
+  <text class="dg-text dg-text--b" x="462" y="228" text-anchor="middle">{{ D.rl[L] }}</text>
+  <text class="dg-small" x="462" y="245" text-anchor="middle">{{ D.rl_sub[L] }}</text>
+  <text class="dg-small" x="462" y="261" text-anchor="middle">{{ D.rl_sub2[L] }}</text>
+  <path class="dg-line dg-line--accent" d="M462,208 L462,190" marker-end="url(#dg3-aha)"/>
+  <!-- banc -->
+  <rect class="dg-band" x="20" y="208" width="370" height="62" rx="3"/>
+  <text class="dg-small" x="205" y="236" text-anchor="middle">{{ D.testbed[L] | split: " — " | first }}</text>
+  <text class="dg-small" x="205" y="254" text-anchor="middle">{{ D.testbed[L] | split: " — " | last }}</text>
+  <!-- séparateur -->
+  <path class="dg-sep" d="M574,10 L574,290"/>
+  <!-- contenus -->
+  <text class="dg-label" x="600" y="18">{{ D.content[L] }}</text>
+  <rect class="dg-chip" x="600" y="32" width="240" height="32" rx="2"/>
+  <text class="dg-text" x="720" y="53" text-anchor="middle">{{ D.c0[L] }}</text>
+  <path class="dg-line" d="M720,64 L720,80" marker-end="url(#dg3-ah)"/>
+  <rect class="dg-box" x="600" y="82" width="240" height="34" rx="3"/>
+  <text class="dg-text" x="720" y="104" text-anchor="middle">{{ D.c1[L] }}</text>
+  <path class="dg-line" d="M720,116 L720,132" marker-end="url(#dg3-ah)"/>
+  <rect class="dg-box" x="600" y="134" width="240" height="34" rx="3"/>
+  <text class="dg-text" x="720" y="156" text-anchor="middle">{{ D.c2[L] }}</text>
+  <path class="dg-line" d="M720,168 L720,184" marker-end="url(#dg3-ah)"/>
+  <rect class="dg-box dg-box--accent" x="600" y="186" width="240" height="34" rx="3"/>
+  <text class="dg-text" x="720" y="208" text-anchor="middle">{{ D.c3[L] }}</text>
+  <text class="dg-small" x="720" y="248" text-anchor="middle">{{ D.c4[L] }} {{ D.c4b[L] }}</text>
+</svg>

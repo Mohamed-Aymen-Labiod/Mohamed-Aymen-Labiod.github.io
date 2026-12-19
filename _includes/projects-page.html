@@ -21,12 +21,15 @@
   <div class="container">
     <header class="section-head">
       <h2 id="cat-{{ cat }}">{% if cat == "funded" %}{{ t.projects_funded }}{% else %}{{ t.projects_submitted }}{% endif %}</h2>
+      {%- if cat == "submitted" %}<p class="section-intro">{{ t.submitted_intro }}</p>{% endif %}
     </header>
     <ul class="project-list project-list--full">{{ block }}</ul>
   </div>
 </section>
 {%- endif %}
 {%- endfor %}
+
+{% include collab-map.html %}
 
 {%- capture collabs -%}
   {%- for co in site.data.collaborations -%}{%- if co.draft != true -%}

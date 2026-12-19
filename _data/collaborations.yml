@@ -18,10 +18,10 @@
 - id: guelma
   name: "Université de Guelma"
   country: { fr: "Algérie", en: "Algeria" }
-  type: { fr: "Cotutelle de thèse et co-publications", en: "Joint PhD supervision and co-authored papers" }
+  type: { fr: "Co-encadrement doctoral et co-publications", en: "Doctoral co-supervision and co-authored papers" }
   description:
-    fr: "Thèse en cotutelle sur les réseaux terrestres et non terrestres multi-accès pour la e-santé en temps réel, soutenue en 2025, et démonstrateur d'agriculture connectée en préparation."
-    en: "Joint PhD on multi-access terrestrial and non-terrestrial networks for real-time eHealth, defended in 2025, and a connected-agriculture demonstrator in preparation."
+    fr: "Thèse co-encadrée sur les réseaux terrestres et non terrestres multi-accès pour la e-santé en temps réel, soutenue en 2025, et démonstrateur d'agriculture connectée en préparation."
+    en: "Co-supervised PhD on multi-access terrestrial and non-terrestrial networks for real-time eHealth, defended in 2025, and a connected-agriculture demonstrator in preparation."
   axes: [axe-01]
   students: [elhachi]
 

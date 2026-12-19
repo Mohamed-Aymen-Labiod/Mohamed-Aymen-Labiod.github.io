@@ -1,0 +1,20 @@
+{%- assign L = page.lang -%}{%- assign D = site.data.diagrams.pfmulti -%}
+<svg class="dg" viewBox="0 0 600 210" role="img" aria-labelledby="pf2-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="pf2-t">{{ D.title[L] }}</title>
+  <defs><marker id="pf2-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0,0 L10,5 L0,10 z"/></marker><marker id="pf2-aha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head dg-head--accent" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text class="dg-label" x="10" y="20">{{ D.env[L] }}</text>
+  <rect class="dg-box dg-box--strong" x="10" y="38" width="170" height="130" rx="3"/>
+  <text class="dg-text dg-text--b" x="95" y="64" text-anchor="middle">{{ D.term[L] }}</text>
+  <rect class="dg-chip" x="26" y="84" width="138" height="56" rx="2"/>
+  <text class="dg-text" x="95" y="106" text-anchor="middle">{{ D.sched[L] }}</text>
+  <text class="dg-small dg-small--accent" x="95" y="126" text-anchor="middle">{{ D.sched2[L] }}</text>
+  <path class="dg-line" d="M180,90 L410,90" marker-end="url(#pf2-ah)"/>
+  <path class="dg-line" d="M180,134 L410,134" marker-end="url(#pf2-ah)"/>
+  <rect class="dg-pill" x="245" y="77" width="100" height="26" rx="13"/>
+  <text class="dg-text" x="295" y="95" text-anchor="middle">{{ D.p1[L] }}</text>
+  <rect class="dg-pill" x="245" y="121" width="100" height="26" rx="13"/>
+  <text class="dg-text" x="295" y="139" text-anchor="middle">{{ D.p2[L] }}</text>
+  <rect class="dg-box dg-box--accent" x="412" y="62" width="178" height="100" rx="3"/>
+  <text class="dg-text dg-text--b" x="501" y="106" text-anchor="middle">{{ D.srv[L] }}</text>
+  <text class="dg-small" x="501" y="126" text-anchor="middle">{{ D.srv_sub[L] }}</text>
+</svg>
