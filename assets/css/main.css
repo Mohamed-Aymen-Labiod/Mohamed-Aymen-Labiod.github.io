@@ -980,3 +980,9 @@ a.highlight-title:hover { color: var(--accent); text-decoration: underline; }
 .hero-roles a:hover { color: var(--accent); text-decoration: underline; }
 .hero-role-detail { color: var(--muted); }
 .hero-role-detail::before { content: "· "; }
+@media (max-width: 40rem) {
+  .geo-table, .geo-table tbody, .geo-table tr, .geo-table th, .geo-table td { display: block; }
+  .geo-table tr { padding: 0.6rem 0; border-top: 1px solid var(--border); }
+  .geo-table th, .geo-table td { padding: 0.1rem 0; border: 0; }
+  .geo-table td:nth-child(2) { white-space: normal; font-size: 0.8rem; color: var(--muted); }
+}
